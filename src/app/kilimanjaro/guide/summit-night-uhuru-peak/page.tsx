@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
-import PagePlaceholder from "@/components/ui/PagePlaceholder";
+import SummitNightArticle from "@/components/kilimanjaro/guide/SummitNightArticle";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Summit Night and Uhuru Peak | SheRoarsAfricaSafari",
-};
+export const metadata = buildMetadata({
+  title: "Kilimanjaro Summit Night: Hour by Hour to Uhuru Peak",
+  description: "What really happens on Kilimanjaro summit night: wake-up, the climb in the dark, Stella Point, Uhuru Peak at sunrise and the descent, with what to wear, eat and expect.",
+  path: "/kilimanjaro/guide/summit-night-uhuru-peak",
+});
 
 export default function Page() {
-  return (
-    <PagePlaceholder title="Summit Night and Uhuru Peak" path="/kilimanjaro/guide/summit-night-uhuru-peak" section="Kilimanjaro" />
-  );
+  return <SummitNightArticle />;
 }

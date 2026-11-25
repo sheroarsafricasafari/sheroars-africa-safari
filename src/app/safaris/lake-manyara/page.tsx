@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import LakeManyaraPage from "@/components/lake-manyara/LakeManyaraPage";
 import { buildMetadata } from "@/lib/seo";
+import KilimanjaroExtensionCards from "@/components/kilimanjaro/combo/KilimanjaroExtensionCards";
 
 export const metadata: Metadata = buildMetadata({
   title: "Lake Manyara Safari: Lions, Wildlife and Packages",
@@ -10,5 +11,10 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function LakeManyaraDestinationPage() {
-  return <LakeManyaraPage />;
+  return (
+    <>
+      <LakeManyaraPage />
+      <KilimanjaroExtensionCards />
+    </>
+  );
 }

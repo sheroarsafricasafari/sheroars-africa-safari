@@ -22,6 +22,7 @@ import { ngorongoroPackages } from "@/data/ngorongoro-packages";
 import { siteConfig } from "@/data/site";
 import { resolvePublicImage } from "@/lib/ngorongoro-images";
 import { buildMetadata } from "@/lib/seo";
+import KilimanjaroExtensionCards from "@/components/kilimanjaro/combo/KilimanjaroExtensionCards";
 
 const hubHeroImage = resolvePublicImage(
   ngorongoroHub.hero.image,
@@ -71,6 +72,7 @@ export default function NgorongoroHubPage() {
         title={ngorongoroHub.faqSection.title}
         items={ngorongoroHub.faq}
       />
+      <KilimanjaroExtensionCards />
       <CtaBanner
         eyebrow={ngorongoroHub.cta.eyebrow}
         title={ngorongoroHub.cta.title}

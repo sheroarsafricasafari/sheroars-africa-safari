@@ -21,6 +21,7 @@ import { tarangirePackages } from "@/data/tarangire-packages";
 import { PACKAGES } from "@/data/kilimanjaro-packages";
 import { siteConfig } from "@/data/site";
 import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
+import KilimanjaroExtensionCards from "@/components/kilimanjaro/combo/KilimanjaroExtensionCards";
 
 const description = "Browse Tanzania safari packages and Kilimanjaro climbs, including Lake Manyara, Tarangire and Ngorongoro journeys. Compare routes, lengths and travel styles.";
 const tarangireSlugs = new Set(tarangirePackages.map((item) => item.slug));
@@ -171,6 +172,8 @@ export default function SafariPackagesPage() {
           <FaqAccordion items={faqItems} jsonLd />
         </Container>
       </section>
+
+      <KilimanjaroExtensionCards />
 
       <CtaBanner
         title="Let's Find Your Perfect Safari"

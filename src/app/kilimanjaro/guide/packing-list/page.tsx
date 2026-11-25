@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
-import PagePlaceholder from "@/components/ui/PagePlaceholder";
+import PackingArticle from "@/components/kilimanjaro/guide/PackingArticle";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Kilimanjaro Packing List | SheRoarsAfricaSafari",
-};
+export const metadata = buildMetadata({
+  title: "Kilimanjaro Packing List: Complete Checklist (With What to Rent)",
+  description: "The full Kilimanjaro packing list with an interactive checklist: clothing layers, sleeping bag, boots, daypack, health items, what we provide and what you can hire.",
+  path: "/kilimanjaro/guide/packing-list",
+});
 
 export default function Page() {
-  return (
-    <PagePlaceholder title="Kilimanjaro Packing List" path="/kilimanjaro/guide/packing-list" section="Kilimanjaro" />
-  );
+  return <PackingArticle />;
 }

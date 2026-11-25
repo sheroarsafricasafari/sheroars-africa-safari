@@ -123,10 +123,20 @@ export const SEASONS = [
   { id: "nov-dec", label: "November to December", level: "good", text: "The short rains. Fewer climbers and good clear spells between showers. Pack for wet weather." },
 ] as const;
 
-export const MONTH_LEVELS: { m: string; level: "best" | "good" | "wet" }[] = [
-  { m: "Jan", level: "best" }, { m: "Feb", level: "best" }, { m: "Mar", level: "wet" }, { m: "Apr", level: "wet" },
-  { m: "May", level: "wet" }, { m: "Jun", level: "best" }, { m: "Jul", level: "best" }, { m: "Aug", level: "best" },
-  { m: "Sep", level: "best" }, { m: "Oct", level: "best" }, { m: "Nov", level: "wet" }, { m: "Dec", level: "good" },
+// Ordinal planning scores summarize the seasonal descriptions above. They are not forecasts.
+export const MONTH_LEVELS: { m: string; level: "best" | "good" | "wet"; weatherScore: 0 | 1 | 2 | 3; viewScore: 0 | 1 | 2 | 3; crowdScore: 1 | 2 | 3; notes: string }[] = [
+  { m: "Jan", level: "best", weatherScore: 3, viewScore: 3, crowdScore: 2, notes: "Dry-season window with warm lower slopes and cold summit nights." },
+  { m: "Feb", level: "best", weatherScore: 3, viewScore: 3, crowdScore: 2, notes: "A generally dry, warm window with a chance of fresh summit snow." },
+  { m: "Mar", level: "wet", weatherScore: 1, viewScore: 1, crowdScore: 3, notes: "The long rains begin during the month; conditions can change quickly." },
+  { m: "Apr", level: "wet", weatherScore: 0, viewScore: 1, crowdScore: 3, notes: "Long-rain season, with wet and cloudy trail conditions more likely." },
+  { m: "May", level: "wet", weatherScore: 1, viewScore: 1, crowdScore: 3, notes: "Long-rain season continues, with quieter trails and lush lower slopes." },
+  { m: "Jun", level: "best", weatherScore: 2, viewScore: 3, crowdScore: 2, notes: "The main dry season starts; higher camps can be cold." },
+  { m: "Jul", level: "best", weatherScore: 3, viewScore: 3, crowdScore: 1, notes: "A popular dry-season month with busy trails and cold nights." },
+  { m: "Aug", level: "best", weatherScore: 3, viewScore: 3, crowdScore: 1, notes: "A popular dry-season month with busy trails and cold nights." },
+  { m: "Sep", level: "best", weatherScore: 3, viewScore: 3, crowdScore: 1, notes: "A popular dry-season month with clear spells and cold summit conditions." },
+  { m: "Oct", level: "best", weatherScore: 3, viewScore: 3, crowdScore: 1, notes: "The dry season continues; conditions can shift toward the short rains." },
+  { m: "Nov", level: "wet", weatherScore: 1, viewScore: 2, crowdScore: 3, notes: "Short rains can bring showers between clearer spells." },
+  { m: "Dec", level: "good", weatherScore: 2, viewScore: 2, crowdScore: 2, notes: "A mixed month with short-rain showers and clearer periods." },
 ];
 
 export const SUCCESS_BY_DAYS = [

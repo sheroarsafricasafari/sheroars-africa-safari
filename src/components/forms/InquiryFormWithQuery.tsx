@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { getAllSerengetiPackages } from "@/lib/serengeti-packages";
 import { getAllPackages } from "@/data";
 import { PACKAGES as kilimanjaroPackages, type RouteSlug } from "@/data/kilimanjaro-packages";
+import { comboBySlug, comboPrice } from "@/data/kilimanjaro-combos";
+import { departureById, formatDepartureDate } from "@/data/kilimanjaro-group";
 import type { InquiryFormValues } from "@/types/inquiry";
 import InquiryForm from "./InquiryForm";
 
@@ -12,6 +13,7 @@ const monthNames = new Set([
   "January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December",
 ]);
+const monthList = [...monthNames];
 const packageSlugs = new Set([
   ...getAllPackages().map(({ slug }) => slug),
   ...getAllSerengetiPackages().map(({ slug }) => slug),
@@ -35,35 +37,65 @@ export default function InquiryFormWithQuery() {
   const params = new URLSearchParams(query);
   const requestedPackage = params.get("package") ?? "";
   const kilimanjaroPackage = kilimanjaroPackages.find(({ slug }) => slug === requestedPackage);
+  const isMeruKilimanjaroCombo = params.get("combo") === "meru-kili";
+  const requestedCombo = comboBySlug(params.get("combo") ?? "");
+  const requestedDeparture = departureById(params.get("departure") ?? "");
   const requestedRoute = params.get("route");
   const route = kilimanjaroPackage?.route ?? (isRouteSlug(requestedRoute) ? requestedRoute : undefined);
-  const requestedTier = params.get("tier")?.toLowerCase();
-  const tier = requestedTier === "luxury" ? "Luxury" : requestedTier === "midrange" ? "Mid-range" : undefined;
-  const requestedGroup = Number(params.get("group") ?? params.get("adults"));
-  const group = Number.isInteger(requestedGroup) && requestedGroup >= 1 && requestedGroup <= 30 ? requestedGroup : undefined;
   const requestedSeason = params.get("season");
   const season = requestedSeason === "peak" ? "Peak season" : requestedSeason === "green" ? "Green season" : undefined;
-  const initialValues = useMemo<Partial<InquiryFormValues>>(() => {
+  const requestedTier = params.get("tier")?.toLowerCase();
+  const tier = requestedTier === "luxury" ? "Luxury" : requestedTier === "midrange" ? "Mid-range" : undefined;
+  const requestedGroup = Number(params.get("group") ?? params.get("adults") ?? params.get("size"));
+  const group = Number.isInteger(requestedGroup) && requestedGroup >= 1 && requestedGroup <= 30 ? requestedGroup : undefined;
+  const pricePartySize = group ?? 2;
+  const priceBand = pricePartySize <= 1 ? 1 : pricePartySize <= 2 ? 2 : pricePartySize <= 4 ? 4 : 6;
+  const comboPriceUsd = requestedCombo
+    ? comboPrice(requestedCombo.slug, requestedTier === "luxury" ? "luxury" : "midRange", requestedSeason === "green" ? "green" : "peak", priceBand)
+    : undefined;
+  const initialValues: Partial<InquiryFormValues> = (() => {
     const params = new URLSearchParams(query);
+    const requestedDeparture = departureById(params.get("departure") ?? "");
     const slug = params.get("package") ?? "";
-    const travellers = Number(params.get("adults"));
-    const month = params.get("month") ?? "";
+    const travellers = Number(params.get("adults") ?? params.get("group") ?? params.get("size"));
+    const monthValue = params.get("month") ?? requestedDeparture?.start.slice(5, 7) ?? "";
+    const numericMonth = Number(monthValue);
+    const month = Number.isInteger(numericMonth) && numericMonth >= 1 && numericMonth <= 12
+      ? monthList[numericMonth - 1]
+      : monthValue;
     const travelersType = params.get("travelersType") ?? "";
     const accommodation = params.get("accommodation") ?? "";
+    const type = params.get("type")?.toLowerCase();
+    const isMeruKilimanjaroCombo = params.get("combo") === "meru-kili";
+    const combo = comboBySlug(params.get("combo") ?? "");
+    const departure = departureById(params.get("departure") ?? "");
+    const interest = type === "combo"
+      ? (combo?.kind ?? (params.get("kind") === "zanzibar" ? "zanzibar" : "safari")) === "zanzibar" ? "Climb and Zanzibar" : "Climb and Safari"
+      : type === "group" || type === "private" || kilimanjaroPackages.some(({ slug: packageSlug }) => packageSlug === slug) || type === "kilimanjaro"
+        ? "Kilimanjaro Climb"
+        : packageSlugs.has(slug) || type === "safari" ? "Safari" : undefined;
+    const selectionMessage = departure
+      ? `I am interested in the ${routeNames[departure.route]} 2027 group departure starting ${formatDepartureDate(departure.start, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}.`
+      : isMeruKilimanjaroCombo
+        ? "I am interested in combining a Mount Meru climb with a Kilimanjaro climb. Please advise on a suitable itinerary, rest days and current pricing."
+      : combo
+        ? `I am interested in the ${combo.name} combination package.`
+        : undefined;
 
     return {
       ...(packageSlugs.has(slug) ? { package: slug } : {}),
-      ...(kilimanjaroPackages.some(({ slug: packageSlug }) => packageSlug === slug) || params.get("type")?.toLowerCase() === "kilimanjaro" ? { interest: "Kilimanjaro Climb" } : {}),
-      ...(packageSlugs.has(slug) && !kilimanjaroPackages.some(({ slug: packageSlug }) => packageSlug === slug) ? { interest: "Safari" } : {}),
+      ...(interest ? { interest } : {}),
       ...(Number.isInteger(travellers) && travellers > 0 && travellers <= 30 ? { adults: String(travellers) } : {}),
       ...(monthNames.has(month) ? { month } : {}),
+      ...(departure ? { year: departure.start.slice(0, 4) } : {}),
+      ...(combo ? { tripLength: combo.totalDays >= 15 ? "15 days or more" : combo.totalDays >= 11 ? "11 to 14 days" : combo.totalDays >= 8 ? "8 to 10 days" : combo.totalDays >= 6 ? "6 to 7 days" : "4 to 5 days" } : {}),
       ...(new Set(["Solo", "Couple", "Friends", "Family", "Group"]).has(travelersType) ? { travelersType } : {}),
       ...(new Set(["Camping", "Mid-range", "Comfortable lodges", "Luxury"]).has(accommodation) ? { accommodation } : {}),
       ...(params.get("tier")?.toLowerCase() === "luxury" ? { accommodation: "Luxury" } : params.get("tier")?.toLowerCase() === "midrange" ? { accommodation: "Mid-range" } : {}),
       ...(Number.isInteger(Number(params.get("group"))) && Number(params.get("group")) >= 1 && Number(params.get("group")) <= 30 ? { adults: params.get("group") ?? undefined } : {}),
-      ...(params.get("type") === "Safari" ? { interest: "Safari" } : {}),
+      ...(selectionMessage ? { message: selectionMessage } : {}),
     };
-  }, [query]);
+  })();
 
   return (
     <div className="space-y-6">
@@ -77,6 +109,27 @@ export default function InquiryFormWithQuery() {
             {group ? <div><dt className="text-muted">Travellers</dt><dd className="mt-1 font-semibold text-earth">{group} travellers</dd></div> : null}
             {season ? <div><dt className="text-muted">Season</dt><dd className="mt-1 font-semibold text-earth">{season}</dd></div> : null}
           </dl>
+        </section>
+      ) : null}
+      {requestedDeparture ? (
+        <section aria-labelledby="selected-departure-title" className="rounded-3xl border border-gold/50 bg-gold/10 p-5 sm:p-6">
+          <p className="text-eyebrow text-terracotta">Selected group departure</p>
+          <h2 id="selected-departure-title" className="mt-2 font-heading text-2xl text-earth">{routeNames[requestedDeparture.route]} · {requestedDeparture.days} days</h2>
+          <p className="mt-2 text-sm leading-6 text-muted">Starts {formatDepartureDate(requestedDeparture.start, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}; summit sunrise on {formatDepartureDate(requestedDeparture.summit, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}. ${requestedDeparture.priceUsd.toLocaleString("en-US")} per person before any single supplement.</p>
+        </section>
+      ) : null}
+      {requestedCombo && comboPriceUsd !== undefined ? (
+        <section aria-labelledby="selected-combo-title" className="rounded-3xl border border-gold/50 bg-gold/10 p-5 sm:p-6">
+          <p className="text-eyebrow text-terracotta">Selected combination</p>
+          <h2 id="selected-combo-title" className="mt-2 font-heading text-2xl text-earth">{requestedCombo.name}</h2>
+          <p className="mt-2 text-sm leading-6 text-muted">{requestedCombo.totalDays} days · {tier ?? "Mid-range"} · ${comboPriceUsd.toLocaleString("en-US")} per person for the {pricePartySize}-traveller price band. The exact itinerary and total are confirmed in your written quote.</p>
+        </section>
+      ) : null}
+      {isMeruKilimanjaroCombo ? (
+        <section aria-labelledby="selected-meru-kili-title" className="rounded-3xl border border-gold/50 bg-gold/10 p-5 sm:p-6">
+          <p className="text-eyebrow text-terracotta">Selected combination</p>
+          <h2 id="selected-meru-kili-title" className="mt-2 font-heading text-2xl text-earth">Mount Meru and Kilimanjaro</h2>
+          <p className="mt-2 text-sm leading-6 text-muted">Tell us your preferred dates and Kilimanjaro route. We will confirm a suitable itinerary, recovery time and current price in a written quote.</p>
         </section>
       ) : null}
       <InquiryForm key={query} variant="plan" initialValues={initialValues} />

@@ -9,6 +9,7 @@ import SmartImage from "@/components/ui/SmartImage";
 import SplitReveal from "@/components/motion/SplitReveal";
 import AltitudeCounter from "@/components/kilimanjaro/AltitudeCounter";
 import { siteConfig } from "@/data/site";
+import HeroSignal from "@/components/layout/HeroSignal";
 
 const routePaths = [
   { name: "Machame", color: "#d9a441", d: "M80 420 C180 380 265 345 350 280 S470 160 500 70" },
@@ -30,6 +31,7 @@ export default function KilimanjaroHero({ mode = "hub" }: { mode?: "hub" | "rout
 
   return (
     <section id="top" className={`relative isolate flex min-h-[78svh] items-end overflow-hidden bg-earth text-white ${isHub ? "md:min-h-[92svh]" : "md:min-h-[72svh]"}`}>
+      <HeroSignal />
       {isHub ? (
         <>
           <SmartImage src="/images/kilimanjaro/hero-sky.jpg" alt="" sizes="100vw" fill priority className="object-cover" />

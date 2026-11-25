@@ -201,7 +201,7 @@ export const COMMON_FAQS = [
   { question: "How many days should I choose?", answer: "Seven or eight days is the sweet spot for most climbers. Six days is possible for fit, experienced trekkers but gives less time to adapt. More days improve your chances of reaching the summit comfortably." },
   { question: "What is included in the price?", answer: "The written quote confirms the park fees, services, accommodation, meals and transfers included in your package. Flights, visas, insurance, personal gear, tips and drinks are not included unless your quote says otherwise." },
   { question: "How are prices calculated?", answer: "Prices are per person sharing and depend on the route, days, comfort level, group size and season. Larger groups share costs, so the per-person price falls as the group grows. Green season prices are about 8 percent lower. Your written quote confirms the exact amount." },
-  { question: "How much should I tip the crew?", answer: "Tipping is customary and the crew relies on it. Typical guidance is about $250 to $350 per climber for the whole crew, pooled and shared at the end of the climb. We give you a clear guide before you travel." },
+  { question: "How much should I tip the crew?", answer: "Use the per-crew-member daily ranges as a planning guide. Estimate each role for the number of people and climb days, add the whole-group totals, then divide by the number of climbers. The amount depends on crew size and trip length, and is not a fixed fee." },
   { question: "Do I need to be an experienced climber?", answer: "No. Kilimanjaro is a trek, not a technical climb. Good general fitness, enough days and a slow pace make the difference." },
 ];
 

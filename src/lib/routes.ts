@@ -90,6 +90,10 @@ const titleOverrides: Record<string, string> = {
   "/safaris/serengeti/packages": "Serengeti Safari Packages",
   "/kilimanjaro/packages": "Climb Packages",
   "/kilimanjaro/routes": "Kilimanjaro Routes",
+  "/kilimanjaro/group-departures": "Kilimanjaro Group Departures",
+  "/kilimanjaro/private-climbs": "Private Kilimanjaro Climbs",
+  "/kilimanjaro/climb-and-safari": "Kilimanjaro Climb and Safari",
+  "/kilimanjaro/climb-and-zanzibar": "Kilimanjaro Climb and Zanzibar",
   "/team": "Meet the Roarers",
   "/faq": "FAQ",
 };

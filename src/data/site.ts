@@ -16,6 +16,10 @@ export const siteConfig = {
   address: "", // TODO(REPLACE): publish the verified business address.
   hours: "Monday to Saturday, 8:00 to 18:00 East Africa Time", // TODO(CONFIRM): verify business hours.
   responseTime: "within 24 hours", // TODO(CONFIRM): verify the response-time commitment.
+  reviews: {
+    google: "", // TODO(REPLACE): add the real Google review profile URL.
+    tripadvisor: "", // TODO(REPLACE): add the real TripAdvisor review profile URL.
+  },
   mapUrl: "", // TODO(REPLACE): set the Google Maps link for the office.
   credentials: [] as { label: string; href?: string }[], // TODO(REPLACE): add verified credentials before displaying any badges.
   socials: {
@@ -70,7 +74,27 @@ export const navigation: NavItem[] = [
       { label: "Umbwe", href: "/kilimanjaro/routes/umbwe", group: "Routes" },
     ] },
     { label: "Climb Packages", href: "/kilimanjaro/packages" },
-    { label: "Climbing Guide", href: "/kilimanjaro/guide" },
+    { label: "Private Climbs", href: "/kilimanjaro/private-climbs" },
+    { label: "Group Departures", href: "/kilimanjaro/group-departures" },
+    { label: "Climb and Safari", href: "/kilimanjaro/climb-and-safari" },
+    { label: "Climb and Zanzibar", href: "/kilimanjaro/climb-and-zanzibar" },
+    { label: "Climbing Guide", href: "/kilimanjaro/guide", children: [
+      { label: "Training and Fitness", href: "/kilimanjaro/guide/training-and-fitness", group: "Preparation" },
+      { label: "Altitude Sickness", href: "/kilimanjaro/guide/altitude-sickness", group: "Preparation" },
+      { label: "Packing List", href: "/kilimanjaro/guide/packing-list", group: "Gear" },
+      { label: "Gear Rental", href: "/kilimanjaro/guide/gear-rental", group: "Gear" },
+      { label: "Summit Night", href: "/kilimanjaro/guide/summit-night-uhuru-peak", group: "On the mountain" },
+      { label: "Food and Camping", href: "/kilimanjaro/guide/food-and-camping", group: "On the mountain" },
+      { label: "Permits, Fees and Visas", href: "/kilimanjaro/guide/permits-park-fees-and-visas", group: "Planning" },
+      { label: "Women on Kilimanjaro", href: "/kilimanjaro/guide/women-on-kilimanjaro", group: "Planning" },
+      { label: "Tipping Guide", href: "/kilimanjaro/guide/tipping-guide", group: "Planning" },
+      { label: "Success Rates", href: "/kilimanjaro/guide/success-rates", group: "Planning" },
+    ] },
+    { label: "Kilimanjaro FAQ", href: "/kilimanjaro/faq" },
+    { label: "Mount Meru", href: "/kilimanjaro/mount-meru" },
+    { label: "Guides and Porters", href: "/kilimanjaro/guides-and-porters" },
+    { label: "Kilimanjaro Safety", href: "/kilimanjaro/safety" },
+    { label: "Climber Reviews", href: "/kilimanjaro/reviews" },
   ] },
   { label: "Zanzibar", href: "/zanzibar", children: [
     { label: "Beach Escapes", href: "/zanzibar" },
@@ -102,9 +126,21 @@ export const footerLinks = {
     { label: "Safari Packages", href: "/safaris/packages" },
     { label: "Great Migration", href: "/safaris/serengeti/great-migration" },
   ],
-  more: [
+  kilimanjaro: [
     { label: "Kilimanjaro Routes", href: "/kilimanjaro/routes" },
     { label: "Climb Packages", href: "/kilimanjaro/packages" },
+    { label: "Private Climbs", href: "/kilimanjaro/private-climbs" },
+    { label: "Group Departures", href: "/kilimanjaro/group-departures" },
+    { label: "Kilimanjaro Guide", href: "/kilimanjaro/guide" },
+    { label: "Kilimanjaro FAQ", href: "/kilimanjaro/faq" },
+    { label: "Mount Meru", href: "/kilimanjaro/mount-meru" },
+    { label: "Guides and Porters", href: "/kilimanjaro/guides-and-porters" },
+    { label: "Kilimanjaro Safety", href: "/kilimanjaro/safety" },
+    { label: "Climber Reviews", href: "/kilimanjaro/reviews" },
+  ],
+  explore: [
+    { label: "Climb and Safari", href: "/kilimanjaro/climb-and-safari" },
+    { label: "Climb and Zanzibar", href: "/kilimanjaro/climb-and-zanzibar" },
     { label: "Zanzibar", href: "/zanzibar" },
     { label: "Day Trips", href: "/day-trips" },
     { label: "Experiences", href: "/experiences" },

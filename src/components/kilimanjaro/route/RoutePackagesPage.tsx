@@ -5,10 +5,12 @@ import AltitudeProfile from "@/components/kilimanjaro/AltitudeProfile";
 import DaysChart from "@/components/kilimanjaro/DaysChart";
 import RouteStatBars from "@/components/kilimanjaro/RouteStatBars";
 import { StickySectionNav } from "@/components/destinations/Interactive";
+import HeroSignal from "@/components/layout/HeroSignal";
 import Breadcrumbs from "@/components/inner/Breadcrumbs";
 import CtaBanner from "@/components/inner/CtaBanner";
 import FaqAccordion from "@/components/inner/FaqAccordion";
 import Callout from "@/components/inner/Callout";
+import RelatedLinks from "@/components/inner/RelatedLinks";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -24,6 +26,7 @@ import TierCompare from "./TierCompare";
 import CircuitMap from "./CircuitMap";
 import RainShadowPanel from "./RainShadowPanel";
 import UmbweFitCheck from "./UmbweFitCheck";
+import RouteOptionsSection from "./RouteOptionsSection";
 import { ROUTES, SEASONS, MONTH_LEVELS } from "@/data/kilimanjaro";
 import { getRouteFaqs, type RouteCopy } from "@/data/kilimanjaro-route-copy";
 import { DAY_LIBRARY, packagesForRoute, profileOf, SEASON_LABELS, type KiliPackage, type RouteSlug } from "@/data/kilimanjaro-packages";
@@ -57,6 +60,7 @@ function RouteHero({ route, copy }: { route: RouteSlug; copy: RouteCopy }) {
 
   return (
     <section id="top" className="relative isolate min-h-[88svh] overflow-hidden bg-forest text-white">
+      <HeroSignal />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,#172e24_0%,#1f3d2b_47%,#2a1f17_100%)]" />
       <SmartImage src={`${base}/hero-sky.jpg`} alt={copy.hero.imageAlt} sizes="100vw" fill priority className="object-cover opacity-60" />
       <div className="absolute inset-0 bg-gradient-to-t from-earth via-earth/30 to-forest/20" aria-hidden="true" />
@@ -217,6 +221,8 @@ export default function RoutePackagesPage({ route, copy }: { route: RouteSlug; c
         </Container>
       </Section>
 
+      <RouteOptionsSection route={route} routeName={routeName} />
+
       <Section id="itinerary" background="sand">
         <Container>
           <SectionHeading eyebrow="THE JOURNEY" title="What Each Day on the Mountain Feels Like" subtitle="Select a package above to explore every day's route, pace, altitude, meals and notes." />
@@ -366,10 +372,20 @@ export default function RoutePackagesPage({ route, copy }: { route: RouteSlug; c
         primaryCta={{ label: "Request a Quote", href: `/book?type=kilimanjaro&route=${route}` }}
         secondaryCta={{ label: "WhatsApp Us", href: siteConfig.whatsappUrlWithMessage(`Hello She Roars, I would like a quote for the ${routeName} route.`) }}
       />
+      <RelatedLinks items={[
+        { title: "Kilimanjaro packing list", href: "/kilimanjaro/guide/packing-list", description: "Use the interactive checklist to prepare your clothing, camp and summit kit." },
+        { title: "Summit night guide", href: "/kilimanjaro/guide/summit-night-uhuru-peak", description: "See what the summit attempt can involve, hour by hour." },
+        { title: "Training and fitness", href: "/kilimanjaro/guide/training-and-fitness", description: "Build a gradual plan for long walking days and consecutive hikes." },
+        { title: "Altitude sickness guide", href: "/kilimanjaro/guide/altitude-sickness", description: "Learn the warning signs and when to tell your guide." },
+      ]} title="Prepare for your route" />
       <Container className="py-10">
         <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
           <Link href="/kilimanjaro" className="font-semibold text-terracotta underline">Kilimanjaro</Link>
           <Link href="/kilimanjaro/routes" className="font-semibold text-terracotta underline">Kilimanjaro routes</Link>
+          <Link href="/kilimanjaro/mount-meru" className="font-semibold text-terracotta underline">Mount Meru</Link>
+          <Link href="/kilimanjaro/guides-and-porters" className="font-semibold text-terracotta underline">Guides and porters</Link>
+          <Link href="/kilimanjaro/safety" className="font-semibold text-terracotta underline">Kilimanjaro safety</Link>
+          <Link href="/kilimanjaro/reviews" className="font-semibold text-terracotta underline">Climber reviews</Link>
           <Link href="/safaris/packages" className="font-semibold text-terracotta underline">Safari</Link>
           <Link href="/zanzibar" className="font-semibold text-terracotta underline">Zanzibar</Link>
           <Link href="/plan-your-safari" className="font-semibold text-terracotta underline">Plan your safari</Link>

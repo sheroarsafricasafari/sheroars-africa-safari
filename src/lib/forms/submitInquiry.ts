@@ -2,7 +2,7 @@
 
 import { siteConfig } from "@/data/site";
 
-export type FormType = "plan" | "book" | "contact";
+export type FormType = "plan" | "book" | "contact" | "review" | "rental";
 export type InquiryPayload = Record<string, string | string[] | number | boolean | undefined>;
 
 export type SubmitResult =
@@ -41,11 +41,22 @@ const labels: Record<string, string> = {
   medical: "Medical or mobility considerations",
   occasion: "Special occasion",
   subject: "Subject",
+  trip: "Trip",
+  route: "Route",
+  rating: "Rating",
+  reviewTitle: "Review title",
+  reviewBody: "Review",
+  bookingReference: "Booking reference",
+  photo: "Photo link",
+  reviewConsent: "Publication consent",
+  climbers: "Number of climbers",
+  sizes: "Requested sizes",
+  notes: "Additional notes",
 };
 
 function createSummary(payload: InquiryPayload) {
   return Object.entries(payload)
-    .filter(([key, value]) => value !== undefined && value !== "" && !["consent", "bookingTermsConsent", "website"].includes(key))
+    .filter(([key, value]) => value !== undefined && value !== "" && !["consent", "bookingTermsConsent", "reviewConsent", "website"].includes(key))
     .map(([key, value]) => `${labels[key] ?? key}: ${Array.isArray(value) ? value.join(", ") : String(value)}`)
     .join("\n");
 }
@@ -61,7 +72,7 @@ export async function submitInquiry(
 
   const endpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
   if (!endpoint) {
-    const subject = `${formType === "book" ? "Booking request" : formType === "contact" ? "Contact message" : "Trip enquiry"} from ${String(payload.name ?? "website visitor")}`;
+    const subject = `${formType === "book" ? "Booking request" : formType === "contact" ? "Contact message" : formType === "review" ? "Client review submission" : formType === "rental" ? "Gear rental request" : "Trip enquiry"} from ${String(payload.name ?? "website visitor")}`;
     const message = `${subject}\n\n${summary}`;
     return {
       status: "fallback",
@@ -82,7 +93,7 @@ export async function submitInquiry(
         formType,
         ...payload,
         pageUrl: window.location.href,
-        subject: `New trip enquiry from ${String(payload.name ?? "website visitor")}`,
+        subject: `${formType === "review" ? "New client review" : formType === "rental" ? "New gear rental request" : "New trip enquiry"} from ${String(payload.name ?? "website visitor")}`,
       }),
     });
     if (!response.ok) {

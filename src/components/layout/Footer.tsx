@@ -4,15 +4,21 @@ import Logo from "@/components/layout/Logo";
 import SocialIcon from "@/components/layout/SocialIcon";
 import NewsletterForm from "@/components/layout/NewsletterForm";
 import CurrentYear from "@/components/ui/CurrentYear";
+import ReviewPlatformStrip from "@/components/kilimanjaro/reviews/ReviewPlatformStrip";
+import type { SocialName } from "@/components/layout/SocialIcon";
 
-const socials = [
-  ["instagram", siteConfig.socials.instagram],
-  ["facebook", siteConfig.socials.facebook],
-  ["tiktok", siteConfig.socials.tiktok],
-  ["youtube", siteConfig.socials.youtube],
+const footerIcons: { name: SocialName; label: string; href: string }[] = [
+  { name: "instagram", label: "Instagram", href: siteConfig.socials.instagram },
+  { name: "facebook", label: "Facebook", href: siteConfig.socials.facebook },
+  { name: "tiktok", label: "TikTok", href: siteConfig.socials.tiktok },
+  { name: "x", label: "X", href: "" },
+  { name: "youtube", label: "YouTube", href: siteConfig.socials.youtube },
+  { name: "googleMaps", label: "Google Maps", href: siteConfig.mapUrl },
 ] as const;
 
-const configuredSocials = socials.filter(([, href]) => !href.toLowerCase().includes("replace"));
+function configuredHref(href: string) {
+  return href && !href.toLowerCase().includes("replace") ? href : null;
+}
 
 function LinkColumn({ title, links }: { title: string; links: { label: string; href: string }[] }) {
   return (
@@ -29,17 +35,25 @@ export default function Footer() {
   return (
     <footer className="bg-forest text-cream">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 md:py-20">
-        <div className="grid min-w-0 gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+        <div className="grid min-w-0 gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_0.9fr_1fr]">
           <div className="min-w-0">
             <Logo light />
             <p className="mt-5 max-w-sm text-sm leading-6 text-cream/75">A women-led travel company crafting safaris, Kilimanjaro climbs and Zanzibar escapes across Tanzania.</p>
-            <div className="mt-5 flex gap-4">
-              {configuredSocials.map(([name, href]) => <a key={name} href={href} target="_blank" rel="noreferrer" aria-label={`Follow us on ${name}`} className="text-cream/80 hover:text-gold"><SocialIcon name={name} className="size-5" /></a>)}
+            <p className="mt-5 text-xs font-bold uppercase tracking-[0.16em] text-gold">Follow and find us</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {footerIcons.map(({ name, label, href }) => {
+                const icon = <SocialIcon name={name} className={`size-8 object-contain${name === "x" ? " invert" : ""}`} />;
+                const safeHref = configuredHref(href);
+                return safeHref
+                  ? <a key={name} href={safeHref} target="_blank" rel="noopener noreferrer" aria-label={label} className="rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">{icon}</a>
+                  : <span key={name} role="img" title={`${label} link not configured`} aria-label={`${label} link not configured`} className="cursor-not-allowed opacity-75">{icon}</span>;
+              })}
             </div>
             <NewsletterForm />
           </div>
           <LinkColumn title="Safaris" links={footerLinks.safaris} />
-          <LinkColumn title="Kilimanjaro and More" links={footerLinks.more} />
+          <LinkColumn title="Kilimanjaro" links={footerLinks.kilimanjaro} />
+          <LinkColumn title="Explore" links={footerLinks.explore} />
           <div className="min-w-0">
             <LinkColumn title="Company" links={footerLinks.company} />
             <div className="mt-6 grid gap-2 text-sm text-cream/75">
@@ -50,6 +64,7 @@ export default function Footer() {
             </div>
           </div>
         </div>
+        <ReviewPlatformStrip className="mt-10" />
         <div className="flex flex-col gap-4 pt-6 text-xs text-cream/65 md:flex-row md:items-center md:justify-between">
           <p>© <CurrentYear /> SheRoarsAfricaSafari. All rights reserved.</p>
           <div className="flex flex-wrap gap-5">

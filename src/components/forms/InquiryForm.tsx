@@ -36,7 +36,7 @@ const emptyValues: DefaultValues<InquiryFormValues> = {
 
 const inputClass = "min-h-11 w-full rounded-xl border border-earth/15 bg-white px-4 py-2.5 text-sm text-earth outline-none transition placeholder:text-muted/70 focus-visible:border-terracotta focus-visible:ring-2 focus-visible:ring-terracotta/20";
 const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const tripTypes = ["Safari", "Kilimanjaro Climb", "Zanzibar Beach Escape", "Day Trip", "Safari and Zanzibar", "Climb and Safari", "Not sure yet"];
+const tripTypes = ["Safari", "Kilimanjaro Climb", "Zanzibar Beach Escape", "Day Trip", "Safari and Zanzibar", "Climb and Safari", "Climb and Zanzibar", "Not sure yet"];
 const interestOptions = ["Great Migration", "Big Five", "Photography", "Honeymoon or celebration", "Cultural experiences", "Beach and relaxation", "Women-only group", "Kilimanjaro summit"];
 const hearOptions = ["Google", "Instagram", "Facebook", "TikTok", "Friend or family", "Travel blog", "Other"];
 

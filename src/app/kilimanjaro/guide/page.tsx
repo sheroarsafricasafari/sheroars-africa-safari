@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import PagePlaceholder from "@/components/ui/PagePlaceholder";
+import GuideHub from "@/components/kilimanjaro/guide/GuideHub";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Kilimanjaro Climbing Guide | SheRoarsAfricaSafari",
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Kilimanjaro Climbing Guide: Plan Your Climb",
+  description: "Explore practical Kilimanjaro guides to seasons, costs, training, altitude, packing, gear rental and summit night.",
+  path: "/kilimanjaro/guide",
+  keywords: ["Kilimanjaro climbing guide", "Kilimanjaro planning", "Kilimanjaro preparation", "Kilimanjaro travel guide"],
+});
 
 export default function Page() {
-  return (
-    <PagePlaceholder title="Kilimanjaro Climbing Guide" path="/kilimanjaro/guide" section="Kilimanjaro" />
-  );
+  return <GuideHub />;
 }

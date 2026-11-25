@@ -5,6 +5,44 @@
   --navbar-height: 78px;
 }
 
+@keyframes kili-layer-reveal {
+  from {
+    opacity: 0.35;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kili-layer-band.is-visible {
+  animation: kili-layer-reveal 500ms ease-out both;
+}
+
+.summit-profile-line {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: summit-profile-draw 2400ms ease-out forwards;
+}
+
+@keyframes summit-profile-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kili-layer-band,
+  .kili-layer-band.is-visible,
+  .summit-profile-line {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+    stroke-dashoffset: 0;
+  }
+}
+
 @theme inline {
   --color-cream: #fbf6ee;
   --color-sand: #f1e6d3;
@@ -94,6 +132,42 @@ p {
 
 .circuit-stop-label {
   font-size: 16px;
+}
+
+.kili-guide-article h2 {
+  margin-top: 2rem;
+  font-family: var(--font-heading), serif;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.2;
+  color: var(--color-earth);
+}
+
+.kili-guide-article h3 {
+  font-family: var(--font-heading), serif;
+  color: var(--color-earth);
+}
+
+.kili-guide-article p:not([class]) {
+  margin-top: 1rem;
+  color: var(--color-muted);
+  font-size: 1rem;
+  line-height: 2;
+}
+
+.kili-guide-article a:not([class]) {
+  color: var(--color-terracotta);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.kili-guide-article table {
+  border-collapse: collapse;
+}
+
+.kili-guide-article th,
+.kili-guide-article td {
+  vertical-align: top;
 }
 
 @media (max-width: 640px) {
@@ -188,6 +262,12 @@ p {
 
   .tarangire-print-area,
   .tarangire-print-area *,
+  .kili-guide-print-area,
+  .kili-guide-print-area *,
+  .printable-checklist,
+  .printable-checklist *,
+  .insurance-print-area,
+  .insurance-print-area *,
   .safari-itinerary-print-area,
   .safari-itinerary-print-area *,
   .kilimanjaro-print-area,
@@ -196,6 +276,9 @@ p {
   }
 
   .tarangire-print-area,
+  .kili-guide-print-area,
+  .printable-checklist,
+  .insurance-print-area,
   .safari-itinerary-print-area,
   .kilimanjaro-print-area {
     position: absolute;
@@ -207,6 +290,9 @@ p {
 
   .tarangire-print-area button,
   .tarangire-print-area a,
+  .kili-guide-print-area button,
+  .kili-guide-print-area nav,
+  .kili-guide-print-hide,
   .safari-itinerary-print-area button,
   .safari-itinerary-print-area a,
   .kilimanjaro-print-area button,
@@ -221,5 +307,36 @@ p {
     height: auto !important;
     overflow: visible !important;
     opacity: 1 !important;
+  }
+
+  .kili-guide-print-hide {
+    display: none !important;
+  }
+
+  .kili-guide-print-area > img {
+    display: none !important;
+  }
+
+  .kili-guide-article h2,
+  .kili-guide-article h3,
+  .kili-guide-article table {
+    break-inside: avoid;
+  }
+
+  body[data-print-target] * {
+    visibility: hidden !important;
+  }
+
+  body[data-print-target] [data-printable],
+  body[data-print-target] [data-printable] * {
+    visibility: visible !important;
+  }
+
+  body[data-print-target] [data-printable] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    padding: 0;
+    background: white;
   }
 }

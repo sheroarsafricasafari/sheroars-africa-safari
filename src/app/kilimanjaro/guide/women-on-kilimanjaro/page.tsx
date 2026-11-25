@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
-import PagePlaceholder from "@/components/ui/PagePlaceholder";
+import WomenArticle from "@/components/kilimanjaro/guide/WomenArticle";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Women on Kilimanjaro | SheRoarsAfricaSafari",
-};
+export const metadata = buildMetadata({
+  title: "Women on Kilimanjaro: Periods, Toilets, Safety and Packing",
+  description: "Practical planning for women climbing Kilimanjaro, including periods, privacy, safety, packing, life stages and conversations to have with a doctor.",
+  path: "/kilimanjaro/guide/women-on-kilimanjaro",
+  image: "/images/kilimanjaro/routes/machame/story.jpg",
+});
 
 export default function Page() {
-  return (
-    <PagePlaceholder title="Women on Kilimanjaro" path="/kilimanjaro/guide/women-on-kilimanjaro" section="Kilimanjaro" />
-  );
+  return <WomenArticle />;
 }

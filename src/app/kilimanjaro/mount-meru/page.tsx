@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import PagePlaceholder from "@/components/ui/PagePlaceholder";
+import MeruPage from "@/components/kilimanjaro/meru/MeruPage";
 
 export const metadata: Metadata = {
-  title: "Mount Meru | SheRoarsAfricaSafari",
+  title: "Mount Meru Climb Packages | She Roars Africa Safari",
+  description: "Compare three-, four- and five-day Mount Meru climbs, route details, prices and practical planning information.",
 };
 
 export default function Page() {
-  return (
-    <PagePlaceholder title="Mount Meru" path="/kilimanjaro/mount-meru" section="Kilimanjaro" />
-  );
+  return <MeruPage />;
 }

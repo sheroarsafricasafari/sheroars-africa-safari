@@ -84,8 +84,8 @@ const included = [
 const excluded = ["International flights", "Tanzania visa", "Travel and medical insurance", "Personal gear (rental may be available)", "Tips for the mountain crew", "Extra hotel nights, personal expenses and drinks"];
 
 const combinedTrips = [
-  { title: "Kilimanjaro plus Safari", href: "/safaris/packages", image: "/images/kilimanjaro/combine-safari.webp", alt: "Safari vehicle looking across the open Tanzanian plains", text: "Trade boots for a safari vehicle and see the wildlife of the northern circuit." },
-  { title: "Kilimanjaro plus Zanzibar", href: "/zanzibar", image: "/images/kilimanjaro/combine-zanzibar.jpg", alt: "Zanzibar shoreline after a Kilimanjaro climb", text: "Rest your legs on white sand after the summit." },
+  { title: "Kilimanjaro plus Safari", href: "/kilimanjaro/climb-and-safari", image: "/images/kilimanjaro/combine-safari.webp", alt: "Safari vehicle looking across the open Tanzanian plains", text: "Trade boots for a safari vehicle and see the wildlife of the northern circuit." },
+  { title: "Kilimanjaro plus Zanzibar", href: "/kilimanjaro/climb-and-zanzibar", image: "/images/kilimanjaro/combine-zanzibar.jpg", alt: "Zanzibar shoreline after a Kilimanjaro climb", text: "Rest your legs on white sand after the summit." },
   { title: "Kilimanjaro plus Serengeti", href: "/safaris/serengeti", image: "/images/kilimanjaro/combine-serengeti.jpg", alt: "Serengeti plains beneath a wide sky", text: "From the highest point in Africa to the Great Migration." },
 ];
 
@@ -182,6 +182,24 @@ export default function KilimanjaroPage() {
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href="/kilimanjaro/routes" className="inline-flex min-h-12 items-center rounded-full bg-terracotta px-6 font-semibold text-white hover:bg-terracotta-hover">Compare All Routes</Link>
             <Link href="/kilimanjaro/routes#route-finder" className="inline-flex min-h-12 items-center rounded-full border border-terracotta px-6 font-semibold text-terracotta hover:bg-terracotta/10">Help me choose</Link>
+          </div>
+        </Container>
+      </Section>
+
+      <Section id="climb-options" background="sand">
+        <Container>
+          <SectionHeading eyebrow="FIND YOUR CLIMB" title="Fixed departure, private team or a longer journey" subtitle="Compare the way you want to experience Kilimanjaro, then explore the details and prices." />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { title: "2027 group departures", href: "/kilimanjaro/group-departures", description: "Fixed full-moon dates, shared group and per-person prices." },
+              { title: "Private climbs", href: "/kilimanjaro/private-climbs", description: "Compare 18 itineraries, six routes and two service tiers." },
+              { title: "Climb and safari", href: "/kilimanjaro/climb-and-safari", description: "Pair the summit with a private Tanzania safari." },
+              { title: "Climb and Zanzibar", href: "/kilimanjaro/climb-and-zanzibar", description: "Pair the mountain with an island stay." },
+            ].map((item) => <Link key={item.href} href={item.href} className="group rounded-3xl border border-white bg-white p-5 shadow-card transition hover:-translate-y-1 hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta motion-reduce:transform-none">
+              <h3 className="font-heading text-xl text-earth">{item.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-muted">{item.description}</p>
+              <span className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-terracotta">Explore <ArrowRight aria-hidden="true" size={16} /></span>
+            </Link>)}
           </div>
         </Container>
       </Section>
@@ -318,13 +336,21 @@ export default function KilimanjaroPage() {
         </Container>
       </Section>
 
-      <RelatedLinks title="Keep Planning Your Tanzania Journey" limit={6} items={[
+      <RelatedLinks title="Keep Planning Your Tanzania Journey" limit={12} items={[
         { title: "Kilimanjaro routes", href: "/kilimanjaro/routes", description: "Compare the six classic approaches to Uhuru Peak." },
+        { title: "Mount Meru", href: "/kilimanjaro/mount-meru", description: "Compare packages for a wildlife-rich climb and Kilimanjaro warm-up." },
+        { title: "Guides and porters", href: "/kilimanjaro/guides-and-porters", description: "Meet the mountain crew and learn about porter standards." },
+        { title: "Kilimanjaro safety", href: "/kilimanjaro/safety", description: "Understand altitude, monitoring, evacuation and insurance." },
+        { title: "Climber reviews", href: "/kilimanjaro/reviews", description: "Read real climber stories and share your experience." },
         { title: "Safari packages", href: "/safaris/packages", description: "Browse safari journeys across Tanzania." },
         { title: "Serengeti", href: "/safaris/serengeti", description: "Explore the Serengeti's wildlife, regions and seasons." },
         { title: "Zanzibar", href: "/zanzibar", description: "Add time on the coast after your climb." },
         { title: "Plan your safari", href: "/plan-your-safari", description: "Tell us what you have in mind for Tanzania." },
         { title: "Kilimanjaro climbing guide", href: "/kilimanjaro/guide", description: "Read practical guides to preparation and the mountain." },
+        { title: "Kilimanjaro FAQ", href: "/kilimanjaro/faq", description: "Search answers about routes, costs, preparation, altitude and gear." },
+        { title: "Best time to climb", href: "/kilimanjaro/guide/best-time-to-climb", description: "Compare seasons, rain, crowds and 2027 group dates." },
+        { title: "Cost of climbing", href: "/kilimanjaro/guide/cost-of-climbing-kilimanjaro", description: "Understand package prices, fees and crew tips." },
+        { title: "How hard is Kilimanjaro?", href: "/kilimanjaro/guide/how-hard-is-kilimanjaro", description: "Explore altitude, route difficulty and preparation." },
       ]} />
       <CtaBanner eyebrow="Your Next Step" title="Your Summit Is Waiting" description="Tell us your dates, fitness and dreams. We will recommend the right route and send you a clear, honest quote." image={{ src: "/images/kilimanjaro/cta-bg.jpg", alt: "Kilimanjaro summit in dramatic high-altitude light" }} primaryCta={{ label: "Plan My Climb", href: "/plan-your-safari" }} secondaryCta={{ label: "WhatsApp Us", href: siteConfig.whatsappUrlWithMessage("Hello She Roars, I would like help planning a Kilimanjaro climb.") }} trustChips={["Women-led", "Clear park-fee guidance", "Six routes compared", "Personalised planning"]} />
     </main>

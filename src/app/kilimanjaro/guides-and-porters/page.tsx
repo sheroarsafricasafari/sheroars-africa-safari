@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import PagePlaceholder from "@/components/ui/PagePlaceholder";
+import CrewPage from "@/components/kilimanjaro/crew/CrewPage";
 
 export const metadata: Metadata = {
-  title: "Guides and Porters | SheRoarsAfricaSafari",
+  title: "Kilimanjaro Guides and Porters | She Roars Africa Safari",
+  description: "Meet Kilimanjaro crew roles, learn about porter standards, estimate team size and use a transparent tipping calculator.",
 };
 
 export default function Page() {
-  return (
-    <PagePlaceholder title="Guides and Porters" path="/kilimanjaro/guides-and-porters" section="Kilimanjaro" />
-  );
+  return <CrewPage />;
 }
