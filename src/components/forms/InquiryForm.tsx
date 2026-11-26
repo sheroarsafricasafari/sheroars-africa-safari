@@ -43,6 +43,10 @@ const hearOptions = ["Google", "Instagram", "Facebook", "TikTok", "Friend or fam
 type Props = {
   variant?: FormType;
   initialValues?: Partial<InquiryFormValues>;
+  initialZanzibarPreferences?: {
+    coast?: string;
+    combineWith?: string;
+  };
 };
 
 function SectionHeading({ step, title }: { step: string; title: string }) {
@@ -194,13 +198,16 @@ function SelectField({
   );
 }
 
-export default function InquiryForm({ variant = "plan", initialValues }: Props) {
+export default function InquiryForm({ variant = "plan", initialValues, initialZanzibarPreferences }: Props) {
   const router = useRouter();
   const [result, setResult] = useState<SubmitResult | null>(null);
+  const [zanzibarCoast, setZanzibarCoast] = useState(initialZanzibarPreferences?.coast ?? "");
+  const [zanzibarCombineWith, setZanzibarCombineWith] = useState(initialZanzibarPreferences?.combineWith ?? "");
   const {
     register,
     handleSubmit,
     setValue,
+    setError,
     getFieldState,
     control,
     formState: { isSubmitting },
@@ -210,13 +217,28 @@ export default function InquiryForm({ variant = "plan", initialValues }: Props) 
   });
   const values = useWatch({ control });
   const childrenCount = Number(values.children ?? 0);
+  const isZanzibarTrip = ["Zanzibar Beach Escape", "Safari and Zanzibar", "Climb and Zanzibar"].includes(values.interest ?? "");
   const chosenPackage = packages.find((item) => item.slug === values.package);
   const errorFor = (key: FieldPath<InquiryFormValues>) => getFieldState(key).error?.message;
   const set = (key: FieldPath<InquiryFormValues>, value: string | boolean | string[]) => setValue(key, value as never, { shouldValidate: true, shouldDirty: true });
 
   const submit = async (formValues: InquiryFormValues) => {
     setResult(null);
-    const response = await submitInquiry(variant, formValues as InquiryPayload);
+    const formIsZanzibarTrip = ["Zanzibar Beach Escape", "Safari and Zanzibar", "Climb and Zanzibar"].includes(formValues.interest);
+    const zanzibarDetails = formIsZanzibarTrip ? [
+      "Zanzibar planning details:",
+      `Coast preference: ${zanzibarCoast || "Not specified"}`,
+      `Combine with: ${zanzibarCombineWith || (formValues.interest === "Safari and Zanzibar" ? "Safari" : formValues.interest === "Climb and Zanzibar" ? "Kilimanjaro" : "Not specified")}`,
+      `Travel month: ${formValues.month || "Not specified"} ${formValues.year || ""}`.trim(),
+      `Travellers: ${formValues.adults || "Not specified"} adults${Number(formValues.children) > 0 ? `, ${formValues.children} children` : ""}`,
+      `Accommodation preference: ${formValues.accommodation || "Not specified"}`,
+    ].join("\n") : "";
+    const message = [formValues.message.trim(), zanzibarDetails].filter(Boolean).join("\n\n");
+    if (message.length > 2000) {
+      setError("message", { type: "maxLength", message: "Shorten your message so it fits with the Zanzibar planning details." });
+      return;
+    }
+    const response = await submitInquiry(variant, { ...formValues, message } as InquiryPayload);
     setResult(response);
     if (response.status === "sent") router.push("/thank-you");
   };
@@ -261,6 +283,12 @@ export default function InquiryForm({ variant = "plan", initialValues }: Props) 
           </div></section>
           <section><SectionHeading step="02" title="Your trip" /><div className="space-y-6">
             <ChoiceGroup label="I'm dreaming of" options={tripTypes} value={values.interest ?? ""} onChange={(value) => set("interest", value as string)} error={errorFor("interest")} />
+            {isZanzibarTrip ? (
+              <div className="grid gap-5 rounded-2xl border border-gold/40 bg-gold/5 p-4 sm:grid-cols-2">
+                <SelectField name="zanzibar-coast" label="Preferred Zanzibar coast (optional)" value={zanzibarCoast} onChange={setZanzibarCoast} options={["Any coast", "Stone Town", "Nungwi and Kendwa", "Paje and Jambiani", "A mix of coasts", "Not sure yet"].map((item) => ({ value: item, label: item }))} />
+                <SelectField name="zanzibar-combine-with" label="Combine Zanzibar with (optional)" value={zanzibarCombineWith} onChange={setZanzibarCombineWith} options={["No combination", "Safari", "Kilimanjaro", "Safari and Kilimanjaro", "Not sure yet"].map((item) => ({ value: item, label: item }))} />
+              </div>
+            ) : null}
             <div className="grid gap-5 sm:grid-cols-2">
               <SelectField name="month" label="Travel month (optional)" value={values.month ?? ""} onChange={(value) => set("month", value)} options={months.map((month) => ({ value: month, label: month }))} />
               <SelectField name="year" label="Travel year (optional)" value={values.year ?? ""} onChange={(value) => set("year", value)} options={["2026", "2027", "2028"].map((year) => ({ value: year, label: year }))} />

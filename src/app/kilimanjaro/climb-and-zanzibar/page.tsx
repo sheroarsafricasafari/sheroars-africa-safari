@@ -1,5 +1,6 @@
 import ComboPageTemplate, { type ComboPageCopy } from "@/components/kilimanjaro/combo/ComboPageTemplate";
 import { buildMetadata } from "@/lib/seo";
+import { VISITOR_INSURANCE_COPY } from "@/data/zanzibar";
 
 const copy: ComboPageCopy = {
   path: "/kilimanjaro/climb-and-zanzibar",
@@ -21,7 +22,7 @@ const copy: ComboPageCopy = {
     "One combined itinerary and written quote for the whole trip.",
   ],
   addOnExcluded: [
-    "International flights, Tanzania visa and travel or medical insurance.",
+    `International flights, Tanzania visa, travel and medical insurance, and mandatory visitor insurance. ${VISITOR_INSURANCE_COPY}`,
     "Crew and guide tips, drinks, laundry, personal expenses and optional activities unless stated.",
     "Domestic flights or transfers not listed in your written quote.",
     "Extra hotel nights, additional meals and services not named in your confirmed itinerary.",
@@ -34,7 +35,7 @@ const copy: ComboPageCopy = {
     { question: "Is there time to recover after the climb?", answer: "Yes. The itineraries include a transition after the mountain before the island activities begin. Ask us about adding another rest night if you prefer a slower pace." },
     { question: "Can I change the hotel or add more nights?", answer: "We can discuss other accommodation and an extended stay, subject to availability. Your revised written quote will confirm any price changes." },
     { question: "What is the difference between Mid-range and Luxury?", answer: "The tiers differ in accommodation and selected services. The day-by-day view notes package-specific details; your written quote confirms the actual lodging and inclusions." },
-    { question: "Do I need a visa, vaccines or travel insurance?", answer: "Check current entry and health advice with official sources and your travel-health professional. Travel and medical insurance that covers high-altitude trekking and evacuation is essential.", href: "/kilimanjaro/guide/permits-park-fees-and-visas", linkLabel: "Read our Kilimanjaro permits and Tanzania visa guide" },
+    { question: "Do I need a visa, vaccines or insurance?", answer: `Check current entry and health advice with official sources and your travel-health professional. Travel and medical insurance that covers high-altitude trekking and evacuation is essential. ${VISITOR_INSURANCE_COPY}`, href: "/kilimanjaro/guide/permits-park-fees-and-visas", linkLabel: "Read our Kilimanjaro permits and Tanzania visa guide" },
     { question: "Can I start with Zanzibar and climb afterwards?", answer: "These packages are designed with the climb first and Zanzibar afterwards. Contact us if you need a different order, and we will confirm whether it can be arranged." },
     { question: "Can you tailor the trip?", answer: "Yes. Send us your dates, preferred route, island area and comfort level so we can check availability and prepare a written quote." },
   ],

@@ -12,6 +12,7 @@ type SmartImageProps = {
   width?: number;
   height?: number;
   className?: string;
+  fallbackClassName?: string;
   priority?: boolean;
 };
 
@@ -23,6 +24,7 @@ export default function SmartImage({
   width = 900,
   height = 650,
   className = "",
+  fallbackClassName = "bg-gradient-to-br from-terracotta via-gold to-forest",
   priority = false,
 }: SmartImageProps) {
   const [unavailable, setUnavailable] = useState(false);
@@ -39,7 +41,7 @@ export default function SmartImage({
     <div
       role="img"
       aria-label={alt}
-      className={`flex items-center justify-center overflow-hidden bg-gradient-to-br from-terracotta via-gold to-forest text-white ${fill ? "absolute inset-0" : "aspect-[4/3]"} ${className}`}
+      className={`flex items-center justify-center overflow-hidden text-white ${fallbackClassName} ${fill ? "absolute inset-0" : "aspect-[4/3]"} ${className}`}
     >
       <div className="flex max-w-[85%] flex-col items-center gap-2 text-center">
         <Camera aria-hidden="true" size={28} />

@@ -8,6 +8,7 @@ import VisaRoutePicker from "./permits/VisaRoutePicker";
 import PaperworkTimeline from "./permits/PaperworkTimeline";
 import DocumentsChecklist from "./permits/DocumentsChecklist";
 import { OFFICIAL_IMMIGRATION_URL, PERMITS_LAST_CHECKED } from "@/data/kilimanjaro-permits";
+import { VISITOR_INSURANCE_COPY } from "@/data/zanzibar";
 import Callout from "@/components/inner/Callout";
 
 const toc = [
@@ -32,7 +33,7 @@ const faqs = [
   { question: "How do I get a Tanzania visa?", answer: "Most travellers apply online through the official Tanzania Immigration portal several weeks before travel, or may be eligible for a visa on arrival. Requirements vary by nationality, so confirm the current rule for your passport with the official source.", href: OFFICIAL_IMMIGRATION_URL, linkLabel: "Check Tanzania Immigration" },
   { question: "How much is the visa?", answer: "Typical figures are $50 for many ordinary single-entry visas and $100 for a US citizen's multiple-entry visa. Fees and eligibility can change, so confirm directly with Tanzania Immigration before paying.", href: OFFICIAL_IMMIGRATION_URL, linkLabel: "Check current visa details" },
   { question: "Do I need a yellow fever certificate?", answer: "It may be required if you arrive from or transit through a country with yellow-fever risk. Check the current country list and your itinerary with an official health source before travel.", href: "/kilimanjaro/faq#travel", linkLabel: "Read travel questions" },
-  { question: "Is the same visa valid for Zanzibar?", answer: "Zanzibar is part of Tanzania, so the Tanzania visa applies. Zanzibar may also require separate visitor insurance for non-resident visitors; check the current rule before travel." },
+  { question: "Is the same visa valid for Zanzibar?", answer: `Zanzibar is part of Tanzania, so the Tanzania visa applies. ${VISITOR_INSURANCE_COPY}` },
 ];
 
 export default function PermitsArticle() {
@@ -136,8 +137,7 @@ export default function PermitsArticle() {
             ["Yellow fever", "A certificate may be required when arriving from or transiting through a yellow-fever-risk country. Check the current list."],
           ].map(([title, text]) => <li key={title} className="rounded-2xl border border-sand bg-white p-5"><h3 className="font-semibold text-earth">{title}</h3><p className="mt-2 text-sm leading-6 text-muted">{text}</p></li>)}
         </ul>
-        <Callout className="mt-5" variant="tip">Zanzibar has introduced a mandatory insurance requirement for non-resident visitors, bought through an official Zanzibar portal. Please check the current rule before you travel. This does not replace your own travel insurance.</Callout>
-        {/* TODO(CONFIRM): verify the current Zanzibar rule, amount and official portal, and whether a combo quote should include it. Do not publish an amount until verified. */}
+        <Callout className="mt-5" variant="tip">{VISITOR_INSURANCE_COPY}</Callout>
       </section>
 
       <section id="timeline" className="mb-10 scroll-mt-28">

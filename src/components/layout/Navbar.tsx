@@ -86,7 +86,10 @@ export default function Navbar() {
     || pathname === "/safaris/ngorongoro"
     || pathname.startsWith("/safaris/ngorongoro/")
     || pathname === "/safaris/tarangire"
-    || pathname.startsWith("/safaris/tarangire/");
+    || pathname.startsWith("/safaris/tarangire/")
+    || pathname === "/zanzibar"
+    || pathname.startsWith("/zanzibar/");
+  const isZanzibar = pathname === "/zanzibar" || pathname.startsWith("/zanzibar/");
   const hasTransparentHero = hasHeroPath || hasHero;
   const [scrolled, setScrolled] = useState(!hasHeroPath);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -153,7 +156,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav aria-label="Main navigation" className={`sticky top-0 z-50 -mb-[78px] transition-colors duration-300 ${solid ? "bg-cream/95 text-earth shadow-sm backdrop-blur-md" : "bg-transparent text-white"}`}>
+    <nav aria-label="Main navigation" data-zanzibar-nav={isZanzibar ? "true" : undefined} data-scrolled={scrolled ? "true" : "false"} className={`sticky top-0 z-50 -mb-[78px] transition-colors duration-300 ${solid ? "bg-cream/95 text-earth shadow-sm backdrop-blur-md" : "bg-transparent text-white"}`}>
       <div className="mx-auto flex h-[78px] max-w-7xl items-center justify-between px-5 sm:px-8">
         <Logo light={!solid} />
         <div className="hidden items-center gap-4 lg:flex">

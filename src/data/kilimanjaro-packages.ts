@@ -1,5 +1,6 @@
 import type { ProfilePoint } from "@/data/kilimanjaro";
 import { DAY_LIBRARY_B, PACKAGES_B } from "./kilimanjaro-packages-b";
+import { VISITOR_INSURANCE_COPY } from "@/data/zanzibar";
 
 export type RouteSlug = "machame" | "lemosho" | "marangu" | "rongai" | "northern-circuit" | "umbwe";
 export type TierKey = "midRange" | "luxury";
@@ -487,6 +488,7 @@ export const INCLUSIONS_COMMON = [
 export const EXCLUSIONS_COMMON = [
   "International flights",
   "Tanzania visa",
+  VISITOR_INSURANCE_COPY,
   "Travel and medical insurance (must cover trekking to 6,000 m and emergency evacuation)",
   "Tips for the mountain crew (we provide a clear guide before you travel)",
   "Personal clothing and equipment (rental can be arranged)",

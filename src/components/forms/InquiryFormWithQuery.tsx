@@ -41,6 +41,16 @@ export default function InquiryFormWithQuery() {
   const requestedCombo = comboBySlug(params.get("combo") ?? "");
   const requestedDeparture = departureById(params.get("departure") ?? "");
   const requestedRoute = params.get("route");
+  const requestedDestination = params.get("destination")?.toLowerCase();
+  const requestedArea = params.get("area")?.toLowerCase();
+  const requestedCombination = (params.get("combine") ?? params.get("with"))?.toLowerCase();
+  const zanzibarCoast = requestedArea === "stone-town" ? "Stone Town"
+    : requestedArea === "north-coast" ? "Nungwi and Kendwa"
+      : requestedArea === "east-coast" ? "Paje and Jambiani"
+        : requestedArea === "zanzibar" ? "Any coast" : undefined;
+  const zanzibarCombineWith = requestedCombination === "safari" ? "Safari"
+    : requestedCombination === "kilimanjaro" || requestedCombination === "climb" ? "Kilimanjaro"
+      : requestedCombination === "both" ? "Safari and Kilimanjaro" : undefined;
   const route = kilimanjaroPackage?.route ?? (isRouteSlug(requestedRoute) ? requestedRoute : undefined);
   const requestedSeason = params.get("season");
   const season = requestedSeason === "peak" ? "Peak season" : requestedSeason === "green" ? "Green season" : undefined;
@@ -73,6 +83,8 @@ export default function InquiryFormWithQuery() {
       ? (combo?.kind ?? (params.get("kind") === "zanzibar" ? "zanzibar" : "safari")) === "zanzibar" ? "Climb and Zanzibar" : "Climb and Safari"
       : type === "group" || type === "private" || kilimanjaroPackages.some(({ slug: packageSlug }) => packageSlug === slug) || type === "kilimanjaro"
         ? "Kilimanjaro Climb"
+        : requestedDestination === "zanzibar" || type === "zanzibar"
+          ? "Zanzibar Beach Escape"
         : packageSlugs.has(slug) || type === "safari" ? "Safari" : undefined;
     const selectionMessage = departure
       ? `I am interested in the ${routeNames[departure.route]} 2027 group departure starting ${formatDepartureDate(departure.start, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}.`
@@ -132,7 +144,12 @@ export default function InquiryFormWithQuery() {
           <p className="mt-2 text-sm leading-6 text-muted">Tell us your preferred dates and Kilimanjaro route. We will confirm a suitable itinerary, recovery time and current price in a written quote.</p>
         </section>
       ) : null}
-      <InquiryForm key={query} variant="plan" initialValues={initialValues} />
+      <InquiryForm
+        key={query}
+        variant="plan"
+        initialValues={initialValues}
+        initialZanzibarPreferences={{ coast: zanzibarCoast, combineWith: zanzibarCombineWith }}
+      />
     </div>
   );
 }

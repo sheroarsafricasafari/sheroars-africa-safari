@@ -1,3 +1,5 @@
+import { VISITOR_INSURANCE_COPY } from "@/data/zanzibar";
+
 export const PERMITS_LAST_CHECKED = "2026-11";
 
 export const PARK_FEES = {
@@ -22,7 +24,7 @@ export const ENTRY_CHECKLIST = [
   "Return or onward ticket",
   "Yellow fever certificate if you arrive from or transit through a risk country",
   "Travel insurance covering trekking to 6,000 m and helicopter evacuation",
-  "Zanzibar visitor insurance if you are adding Zanzibar",
+  VISITOR_INSURANCE_COPY,
   "Address of your first hotel for the arrival card",
   "Copies of passport and insurance, kept separately",
   "Some US dollars in recent, undamaged notes for tips and visa on arrival",

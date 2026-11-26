@@ -2,7 +2,9 @@ import Link from "next/link";
 import ArticleLayout from "./ArticleLayout";
 import CostEstimator from "./CostEstimator";
 import TipCalculator from "@/components/kilimanjaro/crew/TipCalculator";
+import Callout from "@/components/inner/Callout";
 import { EXCLUSIONS_COMMON, INCLUSIONS_COMMON, PACKAGES, TIER_ROWS, getPrice } from "@/data/kilimanjaro-packages";
+import { VISITOR_INSURANCE_COPY } from "@/data/zanzibar";
 import { PARK_FEE_TOTALS } from "@/data/kilimanjaro";
 import { calculateCrewTips } from "@/lib/tips";
 
@@ -70,6 +72,7 @@ export default function CostArticle() {
         <h2 className="font-heading text-3xl text-earth">What a climb price needs to explain</h2>
         <p className="mt-4 text-base leading-8 text-muted">A Kilimanjaro climb is a supported, multi-day expedition rather than a simple trail permit. The price may account for park access, guide and crew arrangements, food, camp equipment, transfers, accommodation before or after the mountain and the logistics that move supplies between camps. What is included varies by operator and package, so use the written quote as the source of truth.</p>
         <p className="mt-4 text-base leading-8 text-muted">The shared package data for this site deliberately describes several services as confirmed in your written itinerary. That is more useful than promising a generic list that may not match your route, season or comfort tier. Before paying, ask for a line-by-line confirmation of services and any items supplied by you.</p>
+        <Callout className="mt-5" variant="note">{VISITOR_INSURANCE_COPY}</Callout>
         <div className="not-prose mt-6 grid gap-5 md:grid-cols-2">
           <div className="rounded-2xl border border-sand bg-white p-5"><h3 className="font-heading text-xl text-earth">Included or confirmed in writing</h3><ul className="mt-3 grid gap-2 text-sm leading-6 text-muted">{INCLUSIONS_COMMON.map((item) => <li key={item} className="flex gap-2"><span aria-hidden="true" className="text-forest">+</span>{item}</li>)}</ul></div>
           <div className="rounded-2xl border border-sand bg-white p-5"><h3 className="font-heading text-xl text-earth">Common exclusions to check</h3><ul className="mt-3 grid gap-2 text-sm leading-6 text-muted">{EXCLUSIONS_COMMON.map((item) => <li key={item} className="flex gap-2"><span aria-hidden="true" className="text-terracotta">-</span>{item}</li>)}</ul></div>

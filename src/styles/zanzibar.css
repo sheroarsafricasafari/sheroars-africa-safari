@@ -1,0 +1,156 @@
+[data-theme="zanzibar"].zanzibar-root {
+  --zn-lagoon: #12b5b0;
+  --zn-lagoon-deep: #0a7f86;
+  --zn-ocean: #0b3c5d;
+  --zn-midnight: #061e33;
+  --zn-coral: #d9503f;
+  --zn-saffron: #f2a93b;
+  --zn-clove: #8c4a2f;
+  --zn-sand: #fbf3e4;
+  --zn-sand-deep: #f1e2c6;
+  --zn-foam: #f4fffd;
+  --zn-sunset: linear-gradient(180deg, #ffd08a 0%, #f7936f 38%, #c9506d 68%, #3b2a5c 100%);
+  --zn-water: linear-gradient(180deg, #9debe4 0%, #12b5b0 45%, #0a7f86 100%);
+  background: var(--zn-sand);
+  color: var(--zn-ocean);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.zanzibar-root :is(h1, h2, h3) {
+  color: var(--zn-ocean);
+  font-family: var(--font-heading), Georgia, serif;
+  line-height: 1.12;
+}
+
+.zanzibar-root a {
+  text-underline-offset: 0.2em;
+}
+
+.zanzibar-root a:focus-visible,
+.zanzibar-root button:focus-visible {
+  outline: 3px solid var(--zn-coral);
+  outline-offset: 3px;
+}
+
+.zanzibar-wave-drift {
+  animation: zanzibar-wave-drift 26s linear infinite;
+}
+
+.zanzibar-wave-drift-slow {
+  animation: zanzibar-wave-drift 38s linear infinite reverse;
+}
+
+.zanzibar-dhow {
+  animation: zanzibar-dhow 90s linear infinite, zanzibar-dhow-bob 7s ease-in-out infinite alternate;
+}
+
+.zanzibar-bubble {
+  animation: zanzibar-bubble-rise var(--bubble-duration, 9s) ease-in infinite;
+  animation-delay: var(--bubble-delay, 0s);
+}
+
+.zanzibar-caustics {
+  background-image:
+    radial-gradient(ellipse at 30% 45%, rgb(244 255 253 / 32%) 0 2%, transparent 18%),
+    radial-gradient(ellipse at 70% 55%, rgb(18 181 176 / 25%) 0 3%, transparent 20%),
+    radial-gradient(ellipse at 55% 18%, rgb(244 255 253 / 24%) 0 2%, transparent 16%);
+  background-size: 170% 150%;
+  mix-blend-mode: soft-light;
+  opacity: 0.24;
+}
+
+.zanzibar-caustic-animated {
+  animation: zanzibar-caustic-pan 22s ease-in-out infinite alternate;
+  will-change: background-position;
+}
+
+.zanzibar-lattice {
+  background-image:
+    linear-gradient(45deg, transparent 46%, rgb(242 169 59 / 18%) 47% 49%, transparent 50%),
+    linear-gradient(-45deg, transparent 46%, rgb(242 169 59 / 18%) 47% 49%, transparent 50%);
+  background-size: 32px 32px;
+}
+
+.zanzibar-route-line {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: zanzibar-route-draw 2.4s ease-out forwards;
+}
+
+.zanzibar-door-arch {
+  border-radius: 999px 999px 1.5rem 1.5rem;
+}
+
+.zanzibar-card {
+  border: 1px solid rgb(244 255 253 / 85%);
+  border-radius: 2rem;
+  box-shadow: 0 22px 48px -28px rgb(11 60 93 / 24%);
+}
+
+.zanzibar-nav[data-zanzibar-nav="true"][data-scrolled="true"] {
+  background: rgb(244 255 253 / 92%);
+  color: var(--zn-ocean);
+  box-shadow: 0 8px 26px rgb(11 60 93 / 12%);
+  backdrop-filter: blur(16px);
+}
+
+nav[data-zanzibar-nav="true"] {
+  --zn-ocean: #0b3c5d;
+  --zn-foam: #f4fffd;
+}
+
+nav[data-zanzibar-nav="true"][data-scrolled="true"] {
+  background: linear-gradient(180deg, #9debe4, #12b5b0 52%, #f7936f);
+  background-size: 100% 220%;
+  background-position: 0 50%;
+}
+
+@keyframes zanzibar-wave-drift {
+  to { transform: translateX(-6%); }
+}
+
+@keyframes zanzibar-caustic-pan {
+  to { background-position: 100% 50%; }
+}
+
+@keyframes zanzibar-route-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes zanzibar-dhow {
+  from { transform: translateX(-12vw); }
+  to { transform: translateX(112vw); }
+}
+
+@keyframes zanzibar-dhow-bob {
+  to { margin-top: 8px; }
+}
+
+@keyframes zanzibar-bubble-rise {
+  0% { opacity: 0; transform: translateY(20px) scale(0.7); }
+  15% { opacity: 0.5; }
+  85% { opacity: 0.45; }
+  100% { opacity: 0; transform: translateY(-180px) scale(1.1); }
+}
+
+@media (max-width: 639px), (prefers-reduced-motion: reduce) {
+  .zanzibar-wave-drift,
+  .zanzibar-wave-drift-slow,
+  .zanzibar-dhow,
+  .zanzibar-bubble,
+  .zanzibar-caustics {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zanzibar-sun-stage {
+    background-position: 0 100%;
+  }
+
+  .zanzibar-route-line {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
