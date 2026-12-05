@@ -1,4 +1,7 @@
 import { safaris } from "@/data/safaris";
+import { DAY_TRIP_PACKAGES } from "@/data/day-trip-packages";
+import { lakeManyaraPackages } from "@/data/lake-manyara-packages";
+import { tarangirePackages } from "@/data/tarangire-packages";
 import {
   sampleDayTrips,
   sampleDestinations,
@@ -23,11 +26,20 @@ export function getPackageBySlug(slug: string) {
 }
 
 export function getAllPackageSlugs() {
-  return safaris.map(({ slug }) => ({ slug }));
+  return getAllPackageOptions().map(({ slug }) => ({ slug }));
 }
 
 export function getAllPackages() {
   return safaris;
+}
+
+export function getAllPackageOptions() {
+  return [
+    ...safaris.map(({ slug, title }) => ({ slug, title })),
+    ...tarangirePackages.map(({ slug, name }) => ({ slug, title: name })),
+    ...lakeManyaraPackages.map(({ slug, title }) => ({ slug, title })),
+    ...DAY_TRIP_PACKAGES.map(({ slug, name }) => ({ slug, title: name })),
+  ];
 }
 
 export function getRouteBySlug(slug: string): KilimanjaroRoute | undefined {

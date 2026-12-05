@@ -1,12 +1,5 @@
-import type { Metadata } from "next";
-import PagePlaceholder from "@/components/ui/PagePlaceholder";
-
-export const metadata: Metadata = {
-  title: "Tarangire Day Trip | SheRoarsAfricaSafari",
-};
+import { permanentRedirect } from "next/navigation";
 
 export default function Page() {
-  return (
-    <PagePlaceholder title="Tarangire Day Trip" path="/day-trips/tarangire" section="Day Trips" />
-  );
+  permanentRedirect("/safaris/packages/tarangire-day-safari");
 }

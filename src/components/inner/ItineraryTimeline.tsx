@@ -13,6 +13,7 @@ export type ItineraryDay = {
   overnight: string;
   meals: string[];
   accommodation: string;
+  activities?: { time: string; text: string }[];
   image?: { src: string; alt: string };
 };
 type ItineraryTimelineProps = { days: ItineraryDay[]; className?: string };
@@ -35,6 +36,14 @@ export default function ItineraryTimeline({ days, className }: ItineraryTimeline
               <summary className="cursor-pointer list-none font-heading text-xl text-earth marker:hidden [&::-webkit-details-marker]:hidden">{item.title}</summary>
               <div className="pt-4">
                 <p className="leading-7 text-muted">{item.description}</p>
+                {item.activities?.length ? (
+                  <ol className="mt-5 grid gap-3 border-l border-gold pl-4">
+                    {item.activities.map((activity) => <li key={`${activity.time}-${activity.text}`}>
+                      <p className="text-xs font-bold text-terracotta">{activity.time}</p>
+                      <p className="mt-1 text-sm leading-6 text-muted">{activity.text}</p>
+                    </li>)}
+                  </ol>
+                ) : null}
                 {item.image ? <div className="img-zoom group relative mt-5 aspect-[16/8] rounded-2xl"><SmartImage src={item.image.src} alt={item.image.alt} sizes="(max-width: 768px) 100vw, 60vw" fill className="object-cover" /></div> : null}
                 <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-xs text-muted">
                   <span className="inline-flex items-center gap-1.5"><MapPin aria-hidden="true" className="size-4 text-terracotta" />{item.overnight}</span>

@@ -13,6 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   return [...new Set(paths)]
-    .filter((path) => path !== "/dev-preview" && path !== "/thank-you")
+    .filter((path) => path !== "/dev-preview" && path !== "/thank-you" && path !== "/day-trips/tarangire")
     .map((path) => ({ url: new URL(path, siteConfig.url).toString() }));
 }

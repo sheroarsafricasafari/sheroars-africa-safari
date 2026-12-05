@@ -18,6 +18,7 @@ import KilimanjaroPackageBrowser from "@/components/kilimanjaro/route/Kilimanjar
 import { safaris } from "@/data/safaris";
 import { ngorongoroPackages } from "@/data/ngorongoro-packages";
 import { tarangirePackages } from "@/data/tarangire-packages";
+import { getDayTripPackageListings } from "@/data/day-trips";
 import { PACKAGES } from "@/data/kilimanjaro-packages";
 import { siteConfig } from "@/data/site";
 import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
@@ -25,9 +26,12 @@ import KilimanjaroExtensionCards from "@/components/kilimanjaro/combo/Kilimanjar
 
 const description = "Browse Tanzania safari packages and Kilimanjaro climbs, including Lake Manyara, Tarangire and Ngorongoro journeys. Compare routes, lengths and travel styles.";
 const tarangireSlugs = new Set(tarangirePackages.map((item) => item.slug));
-const packageCatalog = Array.from(
-  new Map([...safaris, ...ngorongoroPackages].map((item) => [item.slug, item])).values(),
-).filter((item) => !tarangireSlugs.has(item.slug));
+const packageCatalog = [
+  ...Array.from(
+    new Map([...safaris, ...ngorongoroPackages].map((item) => [item.slug, item])).values(),
+  ).filter((item) => !tarangireSlugs.has(item.slug)),
+  ...getDayTripPackageListings(),
+];
 const sharedInclusions = [
   "Airport pick-up and drop-off", // TODO(CONFIRM): confirm service on all packages.
   "Accommodation as listed", // TODO(CONFIRM): confirm accommodation arrangements.

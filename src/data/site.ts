@@ -117,7 +117,13 @@ export const navigation: NavItem[] = [
     { label: "Safari and Beach", href: "/zanzibar/safari-and-beach" },
     { label: "Honeymoon", href: "/zanzibar/honeymoon" },
   ] },
-  { label: "Day Trips", href: "/day-trips" },
+  { label: "Day Trips", href: "/day-trips", children: [
+    { label: "All Day Trips", href: "/day-trips" },
+    { label: "Ngorongoro Crater", href: "/day-trips/ngorongoro-crater" },
+    { label: "Lake Manyara", href: "/day-trips/lake-manyara" },
+    { label: "Tarangire", href: "/safaris/packages/tarangire-day-safari" },
+    { label: "Arusha National Park", href: "/day-trips/arusha-national-park" },
+  ] },
   { label: "Experiences", href: "/experiences", children: [
     { label: "Honeymoon and Romance", href: "/experiences/honeymoon-and-romance" },
     { label: "Family Safaris", href: "/experiences/family-safaris" },

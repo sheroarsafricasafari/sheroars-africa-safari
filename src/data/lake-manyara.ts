@@ -187,7 +187,7 @@ export const lakeManyaraGettingThere: GettingThereData = {
 
 export const lakeManyaraDays = [
   { label: "Half day", headline: "Add a game drive en route", suits: "Travellers crossing the Northern Circuit toward Ngorongoro.", experience: "Take a focused drive through the forest or along the lake before continuing onward.", href: "/safaris/packages/lake-manyara-day-safari" },
-  { label: "1 day", headline: "A complete day trip from Arusha", suits: "Guests based in Arusha, climbers and first-time safari visitors.", experience: "Combine forest wildlife, the Hippo Pool, lakeshore birding and a village walk.", href: "/safaris/packages/lake-manyara-day-safari" },
+  { label: "1 day", headline: "A complete day trip from Arusha", suits: "Guests based in Arusha, climbers and first-time safari visitors.", experience: "Combine forest wildlife, the Hippo Pool, lakeshore birding and a village walk.", href: "/day-trips/lake-manyara" },
   { label: "1 night", headline: "Stay for the quiet hours", suits: "Couples, photographers and travellers wanting an early start.", experience: "Add the canopy walkway, Mto wa Mbu and, in the Luxury tier, a night game drive.", href: "/safaris/packages/lake-manyara-overnight-escape" },
   { label: "2 nights", headline: "Slow down and explore more", suits: "Families, nature lovers and cultural travellers.", experience: "Add a full park day, Maji Moto picnic, ranger-led walk and Maasai family visit.", href: "/safaris/packages/lake-manyara-adventure-culture-safari" },
 ];
@@ -248,6 +248,7 @@ export const lakeManyaraBirds = [
 ];
 
 export const lakeManyaraAddOnLinks = [
+  { title: "Lake Manyara day trip from Arusha", href: "/day-trips/lake-manyara", description: "See the full day itinerary, group rates and Mto wa Mbu walk details." },
   { title: "Add Tarangire", href: "/safaris/tarangire", description: "Continue to elephant country, baobabs and the Tarangire River." },
   { title: "Add Ngorongoro Crater", href: "/safaris/ngorongoro", description: "Pair the Rift Valley floor with a crater-floor game drive." },
   { title: "Extend to the Serengeti", href: "/safaris/serengeti", description: "Add open plains, big cats and a longer Northern Circuit route." },

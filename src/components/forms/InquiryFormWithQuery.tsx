@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { getAllSerengetiPackages } from "@/lib/serengeti-packages";
-import { getAllPackages } from "@/data";
+import { getAllPackageOptions } from "@/data";
 import { PACKAGES as kilimanjaroPackages, type RouteSlug } from "@/data/kilimanjaro-packages";
 import { comboBySlug, comboPrice } from "@/data/kilimanjaro-combos";
 import { departureById, formatDepartureDate } from "@/data/kilimanjaro-group";
@@ -16,7 +16,7 @@ const monthNames = new Set([
 ]);
 const monthList = [...monthNames];
 const packageSlugs = new Set([
-  ...getAllPackages().map(({ slug }) => slug),
+  ...getAllPackageOptions().map(({ slug }) => slug),
   ...getAllSerengetiPackages().map(({ slug }) => slug),
   ...kilimanjaroPackages.map(({ slug }) => slug),
   ...ZANZIBAR_PACKAGES.map(({ slug }) => slug),

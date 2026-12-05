@@ -3,6 +3,8 @@ import { serengetiPackages } from "@/data/serengeti-packages";
 import { ngorongoroPackages } from "@/data/ngorongoro-packages";
 import { tarangirePackages } from "@/data/tarangire-packages";
 import { lakeManyaraPackages } from "@/data/lake-manyara-packages";
+import { DAY_TRIP_PACKAGES } from "@/data/day-trip-packages";
+import { DAY_TRIPS } from "@/data/day-trips";
 
 export type RouteDefinition = {
   path: string;
@@ -56,6 +58,8 @@ const staticPaths = [
   ...ngorongoroPackages.map(({ slug }) => `/safaris/packages/${slug}`),
   ...tarangirePackages.map(({ slug }) => `/safaris/packages/${slug}`),
   ...lakeManyaraPackages.map(({ slug }) => `/safaris/packages/${slug}`),
+  ...DAY_TRIP_PACKAGES.map(({ slug }) => `/safaris/packages/${slug}`),
+  ...DAY_TRIPS.map(({ route }) => route),
   ...serengetiPackages.map(({ slug }) => `/safaris/serengeti/packages/${slug}`),
 ];
 
@@ -96,6 +100,10 @@ const titleOverrides: Record<string, string> = {
   "/kilimanjaro/climb-and-zanzibar": "Kilimanjaro Climb and Zanzibar",
   "/team": "Meet the Roarers",
   "/faq": "FAQ",
+  "/day-trips": "Day Trips from Arusha",
+  "/day-trips/ngorongoro-crater": "Ngorongoro Crater Day Trip",
+  "/day-trips/lake-manyara": "Lake Manyara Day Trip",
+  "/day-trips/arusha-national-park": "Arusha National Park Day Trip",
 };
 
 function humanize(path: string) {
@@ -108,6 +116,10 @@ function humanize(path: string) {
   if (tarangirePackageTitle) return tarangirePackageTitle;
   const lakeManyaraPackageTitle = lakeManyaraPackages.find(({ slug }) => path === `/safaris/packages/${slug}`)?.name;
   if (lakeManyaraPackageTitle) return lakeManyaraPackageTitle;
+  const dayTripPackageTitle = DAY_TRIP_PACKAGES.find(({ slug }) => path === `/safaris/packages/${slug}`)?.name;
+  if (dayTripPackageTitle) return dayTripPackageTitle;
+  const dayTripTitle = DAY_TRIPS.find((trip) => trip.route === path)?.title;
+  if (dayTripTitle) return dayTripTitle;
   const serengetiPackageTitle = serengetiPackages.find(({ slug }) => path === `/safaris/serengeti/packages/${slug}`)?.title;
   if (serengetiPackageTitle) return serengetiPackageTitle;
   if (path === "/") return "Home";
@@ -119,7 +131,7 @@ function sectionFor(path: string) {
   return sections.find(([prefix]) => path === prefix || path.startsWith(`${prefix}/`))?.[1] ?? "Company";
 }
 
-export const routeRegistry: RouteDefinition[] = staticPaths.map((path) => ({
+export const routeRegistry: RouteDefinition[] = [...new Set(staticPaths)].map((path) => ({
   path,
   title: humanize(path),
   section: sectionFor(path),

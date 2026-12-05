@@ -8,7 +8,7 @@ import { useForm, useWatch } from "react-hook-form";
 import type { DefaultValues, FieldPath, UseFormRegister } from "react-hook-form";
 import type { ReactNode } from "react";
 import { ArrowRight, Clock3, LoaderCircle, LockKeyhole, Plus, Minus } from "lucide-react";
-import { getAllPackages } from "@/data";
+import { getAllPackageOptions } from "@/data";
 import { PACKAGES as kilimanjaroPackages } from "@/data/kilimanjaro-packages";
 import { ZANZIBAR_PACKAGES } from "@/data/zanzibar";
 import { siteConfig } from "@/data/site";
@@ -22,7 +22,7 @@ import TextArea from "./TextArea";
 import TextInput from "./TextInput";
 
 const packages = [
-  ...getAllPackages().map(({ slug, title }) => ({ slug, title })),
+  ...getAllPackageOptions(),
   ...getAllSerengetiPackages().map(({ slug, title }) => ({ slug, title })),
   ...kilimanjaroPackages.map(({ slug, name }) => ({ slug, title: name })),
   ...ZANZIBAR_PACKAGES.map(({ slug, title }) => ({ slug, title })),

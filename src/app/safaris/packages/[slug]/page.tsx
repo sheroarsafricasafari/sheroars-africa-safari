@@ -7,6 +7,8 @@ import NgorongoroPackageDetail from "@/components/safaris/ngorongoro/NgorongoroP
 import SafariPackageExperience from "@/components/safaris/SafariPackageExperience";
 import TarangirePackageDetail from "@/components/tarangire/packages/TarangirePackageDetail";
 import LakeManyaraPackageDetail from "@/components/lake-manyara/LakeManyaraPackageDetail";
+import DayTripPackageDetail from "@/components/day-trips/DayTripPackageDetail";
+import { DAY_TRIP_PACKAGES } from "@/data/day-trip-packages";
 import { ngorongoroPackages } from "@/data/ngorongoro-packages";
 import { lakeManyaraPackages } from "@/data/lake-manyara-packages";
 import { safaris } from "@/data/safaris";
@@ -19,7 +21,7 @@ type PageProps = {
 };
 
 export function generateStaticParams() {
-  return [...new Set([...safaris, ...ngorongoroPackages, ...tarangirePackages, ...lakeManyaraPackages].map(({ slug }) => slug))].map((slug) => ({ slug }));
+  return [...new Set([...safaris, ...ngorongoroPackages, ...tarangirePackages, ...lakeManyaraPackages, ...DAY_TRIP_PACKAGES].map(({ slug }) => slug))].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -28,7 +30,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const ngorongoroPackage = ngorongoroPackages.find((item) => item.slug === slug);
   const tarangirePackage = tarangirePackages.find((item) => item.slug === slug);
   const lakeManyaraPackage = lakeManyaraPackages.find((item) => item.slug === slug);
-  if (!safari && !ngorongoroPackage && !tarangirePackage && !lakeManyaraPackage) notFound();
+  const dayTripPackage = DAY_TRIP_PACKAGES.find((item) => item.slug === slug);
+  if (!safari && !ngorongoroPackage && !tarangirePackage && !lakeManyaraPackage && !dayTripPackage) notFound();
+  if (dayTripPackage) {
+    return buildMetadata({
+      title: dayTripPackage.seo.title,
+      description: dayTripPackage.seo.description,
+      path: `/safaris/packages/${slug}`,
+      image: dayTripPackage.heroImage,
+      keywords: dayTripPackage.seo.keywords,
+    });
+  }
   if (lakeManyaraPackage) {
     return buildMetadata({
       title: lakeManyaraPackage.seo.title,
@@ -169,6 +181,53 @@ async function SafariPackageContent({ params }: PageProps) {
   }
   const tarangirePackage = tarangirePackages.find((item) => item.slug === slug);
   if (tarangirePackage) return <TarangirePackageDetail item={tarangirePackage} />;
+  const dayTripPackage = DAY_TRIP_PACKAGES.find((item) => item.slug === slug);
+  if (dayTripPackage) {
+    const breadcrumbItems = [
+      { title: "Home", href: "/" },
+      { title: "Safaris", href: "/safaris" },
+      { title: "Packages", href: "/safaris/packages" },
+      { title: dayTripPackage.name, href: `/safaris/packages/${slug}` },
+    ];
+    return (
+      <>
+        <JsonLd data={{
+          "@context": "https://schema.org",
+          "@type": "TouristTrip",
+          name: dayTripPackage.name,
+          description: dayTripPackage.seo.description,
+          url: `${siteConfig.url}/safaris/packages/${slug}`,
+          image: `${siteConfig.url}${dayTripPackage.heroImage}`,
+          itinerary: {
+            "@type": "ItemList",
+            itemListElement: dayTripPackage.itinerary.map((day) => ({
+              "@type": "ListItem",
+              position: day.day,
+              name: day.title,
+              description: day.activities.map((activity) => activity.text).join(" "),
+            })),
+          },
+          offers: {
+            "@type": "Offer",
+            priceCurrency: "USD",
+            price: dayTripPackage.pricing.priceFrom,
+          },
+          provider: { "@type": "TravelAgency", name: siteConfig.shortName, url: siteConfig.url },
+        }} />
+        <JsonLd data={buildBreadcrumbJsonLd(breadcrumbItems)} />
+        <JsonLd data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: dayTripPackage.faqs.map(({ question, answer }) => ({
+            "@type": "Question",
+            name: question,
+            acceptedAnswer: { "@type": "Answer", text: answer },
+          })),
+        }} />
+        <DayTripPackageDetail item={dayTripPackage} />
+      </>
+    );
+  }
 
   const safari = safaris.find((item) => item.slug === slug);
   if (!safari) notFound();

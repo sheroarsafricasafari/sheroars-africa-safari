@@ -16,6 +16,128 @@
   }
 }
 
+.day-trip-scene-art {
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.78;
+}
+
+.day-trip-scene-sun {
+  position: absolute;
+  top: 14%;
+  right: 15%;
+  width: clamp(5rem, 13vw, 11rem);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 38% 36%, #f8d985 0, #d9a441 58%, rgb(217 164 65 / 0.08) 72%);
+  box-shadow: 0 0 5rem rgb(217 164 65 / 0.28);
+}
+
+.day-trip-scene-layer {
+  position: absolute;
+  right: -8%;
+  bottom: -7%;
+  left: -8%;
+  height: 48%;
+  background: linear-gradient(160deg, rgb(31 61 43 / 0.65), rgb(42 31 23 / 0.8));
+  clip-path: polygon(0 53%, 10% 34%, 24% 43%, 38% 20%, 52% 43%, 65% 28%, 80% 50%, 92% 35%, 100% 48%, 100% 100%, 0 100%);
+  animation: day-trip-scene-drift 18s ease-in-out infinite alternate;
+}
+
+.day-trip-scene-layer-back {
+  bottom: 8%;
+  height: 42%;
+  opacity: 0.6;
+  animation-duration: 24s;
+}
+
+.day-trip-scene-layer-front {
+  height: 34%;
+  opacity: 0.78;
+  animation-direction: alternate-reverse;
+}
+
+.day-trip-scene-detail {
+  position: absolute;
+  right: 12%;
+  bottom: 20%;
+  left: 12%;
+  height: 20%;
+  background: repeating-linear-gradient(165deg, transparent 0 16px, rgb(251 246 238 / 0.12) 17px 18px, transparent 19px 31px);
+  opacity: 0.55;
+}
+
+.day-trip-scene-hub .day-trip-scene-layer-back {
+  background: linear-gradient(160deg, rgb(217 164 65 / 0.4), rgb(31 61 43 / 0.8));
+}
+
+.day-trip-scene-crater .day-trip-scene-layer-back {
+  bottom: 4%;
+  height: 58%;
+  background: linear-gradient(180deg, rgb(217 164 65 / 0.36), rgb(31 61 43 / 0.8));
+  clip-path: polygon(0 100%, 0 48%, 12% 18%, 24% 39%, 39% 48%, 50% 54%, 62% 44%, 78% 25%, 92% 42%, 100% 48%, 100% 100%);
+}
+
+.day-trip-scene-crater .day-trip-scene-layer-front {
+  background: linear-gradient(180deg, rgb(217 164 65 / 0.32), rgb(42 31 23 / 0.82));
+  clip-path: polygon(0 20%, 18% 44%, 36% 62%, 50% 70%, 66% 60%, 84% 39%, 100% 18%, 100% 100%, 0 100%);
+}
+
+.day-trip-scene-crater .day-trip-scene-detail {
+  right: 25%;
+  left: 25%;
+  height: 12%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(217 164 65 / 0.28), transparent 70%);
+}
+
+.day-trip-scene-forest .day-trip-scene-layer-back {
+  background: linear-gradient(180deg, rgb(47 95 61 / 0.48), rgb(20 49 37 / 0.9));
+  clip-path: polygon(0 33%, 12% 22%, 22% 36%, 34% 15%, 45% 34%, 58% 19%, 71% 37%, 83% 18%, 100% 32%, 100% 100%, 0 100%);
+}
+
+.day-trip-scene-forest .day-trip-scene-layer-front {
+  background: linear-gradient(90deg, rgb(20 49 37 / 0.85), rgb(31 61 43 / 0.55), rgb(20 49 37 / 0.9));
+}
+
+.day-trip-scene-forest .day-trip-scene-detail {
+  right: 8%;
+  bottom: 10%;
+  left: 8%;
+  height: 48%;
+  background: repeating-linear-gradient(90deg, transparent 0 8%, rgb(20 49 37 / 0.78) 8.2% 9.2%, transparent 9.5% 15%);
+  opacity: 0.7;
+}
+
+.day-trip-scene-meru .day-trip-scene-layer-back {
+  bottom: 10%;
+  height: 60%;
+  background: linear-gradient(160deg, rgb(251 246 238 / 0.65), rgb(100 117 105 / 0.6) 25%, rgb(31 61 43 / 0.88) 65%);
+  clip-path: polygon(0 100%, 18% 55%, 31% 68%, 53% 0, 76% 66%, 87% 45%, 100% 100%);
+}
+
+.day-trip-scene-meru .day-trip-scene-layer-front {
+  background: linear-gradient(180deg, rgb(31 61 43 / 0.6), rgb(42 31 23 / 0.9));
+  clip-path: polygon(0 50%, 18% 20%, 35% 47%, 50% 32%, 68% 55%, 84% 24%, 100% 46%, 100% 100%, 0 100%);
+}
+
+.day-trip-scene-meru .day-trip-scene-detail {
+  right: 34%;
+  bottom: 45%;
+  left: 34%;
+  height: 16%;
+  background: linear-gradient(135deg, transparent 45%, rgb(251 246 238 / 0.72) 46% 52%, transparent 53%);
+}
+
+@keyframes day-trip-scene-drift {
+  from {
+    transform: translate3d(-1%, 2%, 0);
+  }
+  to {
+    transform: translate3d(1%, -1%, 0);
+  }
+}
+
 .kili-layer-band.is-visible {
   animation: kili-layer-reveal 500ms ease-out both;
 }
@@ -34,12 +156,20 @@
 
 @media (prefers-reduced-motion: reduce) {
   .kili-layer-band,
-  .kili-layer-band.is-visible,
-  .summit-profile-line {
+  .kili-layer-band.is-visible {
     animation: none !important;
     opacity: 1;
     transform: none;
+  }
+
+  .summit-profile-line {
+    animation: none !important;
     stroke-dashoffset: 0;
+  }
+
+  .day-trip-scene-layer {
+    animation: none !important;
+    transform: none;
   }
 }
 

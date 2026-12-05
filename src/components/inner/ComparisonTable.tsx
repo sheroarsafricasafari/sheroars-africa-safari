@@ -1,8 +1,9 @@
 import { Check, Minus } from "lucide-react";
 import { cn } from "@/lib/cn";
+import type { ReactNode } from "react";
 
 // Props: column labels, row labels and values, optional caption and className.
-export type ComparisonRow = { label: string; values: (string | number | boolean)[] };
+export type ComparisonRow = { label: string; values: ReactNode[] };
 type ComparisonTableProps = { columns: string[]; rows: ComparisonRow[]; caption: string; className?: string };
 
 export default function ComparisonTable({ columns, rows, caption, className }: ComparisonTableProps) {

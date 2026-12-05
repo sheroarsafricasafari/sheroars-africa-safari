@@ -2,14 +2,14 @@
 
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { getAllPackages } from "@/data";
+import { getAllPackageOptions } from "@/data";
 import { PACKAGES as kilimanjaroPackages, type RouteSlug } from "@/data/kilimanjaro-packages";
 import type { FormType } from "@/lib/forms/submitInquiry";
 import InquiryForm from "./InquiryForm";
 import type { InquiryFormValues } from "@/types/inquiry";
 
 const packages = [
-  ...getAllPackages(),
+  ...getAllPackageOptions(),
   ...kilimanjaroPackages.map(({ slug, name }) => ({ slug, title: name })),
 ];
 const routeNames: Record<RouteSlug, string> = {

@@ -343,6 +343,7 @@ export default function KilimanjaroPage() {
         { title: "Kilimanjaro safety", href: "/kilimanjaro/safety", description: "Understand altitude, monitoring, evacuation and insurance." },
         { title: "Climber reviews", href: "/kilimanjaro/reviews", description: "Read real climber stories and share your experience." },
         { title: "Safari packages", href: "/safaris/packages", description: "Browse safari journeys across Tanzania." },
+        { title: "Arusha National Park day trip", href: "/day-trips/arusha-national-park", description: "Consider a nearby park outing on a free day in Arusha. After a climb, check that the ranger-led walk suits your recovery." },
         { title: "Serengeti", href: "/safaris/serengeti", description: "Explore the Serengeti's wildlife, regions and seasons." },
         { title: "Zanzibar", href: "/zanzibar", description: "Add time on the coast after your climb." },
         { title: "Plan your safari", href: "/plan-your-safari", description: "Tell us what you have in mind for Tanzania." },

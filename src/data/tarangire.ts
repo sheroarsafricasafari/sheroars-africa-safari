@@ -89,7 +89,7 @@ export const tarangirePage = {
     tiles: [
       { title: "Elephants and Baobabs", text: "The park's great double act, how they live together and where to find them.", href: "/safaris/tarangire/elephants-and-baobabs", image: "/images/safaris/tarangire/tarangire-tile-elephants-baobabs.jpg", alt: "An elephant herd walking beneath baobabs in Tarangire" },
       { title: "Where to Stay", text: "Sleep inside the park, on its edge or on the Karatu side.", href: "/safaris/tarangire/where-to-stay", image: "/images/safaris/tarangire/tarangire-tile-where-to-stay.jpg", alt: "A tented camp overlooking the Tarangire landscape" },
-      { title: "The Tarangire Day Trip", text: "Short on time? See Tarangire in a single day from Arusha.", href: "/day-trips/tarangire", image: "/images/safaris/tarangire/tarangire-tile-day-trip.webp", alt: "A safari vehicle travelling through Tarangire National Park" },
+      { title: "The Tarangire Day Trip", text: "Short on time? See Tarangire in a single day from Arusha.", href: "/safaris/packages/tarangire-day-safari", image: "/images/safaris/tarangire/tarangire-tile-day-trip.webp", alt: "A safari vehicle travelling through Tarangire National Park" },
     ],
     pairsWell: [
       { label: "Lake Manyara", href: "/safaris/lake-manyara" },
@@ -150,7 +150,7 @@ export const tarangirePage = {
     eyebrow: "PLAN YOUR TIME",
     title: "Day Trip, One Night or Two?",
     cards: [
-      { title: "A day trip from Arusha", text: "Leave early, spend about six hours in the park and drive back by evening. It is a long day, but a rewarding one if time is short.", link: { label: "See the Tarangire day trip", href: "/day-trips/tarangire" } },
+      { title: "A day trip from Arusha", text: "Leave early, spend about six hours in the park and drive back by evening. It is a long day, but a rewarding one if time is short.", link: { label: "See the Tarangire day trip", href: "/safaris/packages/tarangire-day-safari" } },
       { title: "One night on your way", text: "The classic rhythm is a full game drive in Tarangire, then on to Karatu, with the Ngorongoro Crater the next morning.", link: { label: "See journeys", href: "#journeys" } },
       { title: "Two nights in or beside the park", text: "Stay inside or on the edge for sunrise and sunset drives and, at some camps, walking safaris and night drives. It suits photographers and birders.", link: { label: "See where to stay", href: "/safaris/tarangire/where-to-stay" } },
     ],

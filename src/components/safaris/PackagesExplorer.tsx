@@ -9,9 +9,10 @@ import SmartImage from "@/components/ui/SmartImage";
 import type { SafariPackage } from "@/data/safaris";
 import SerengetiPackageCard from "@/components/safaris/serengeti/SerengetiPackageCard";
 import type { NgorongoroPackage } from "@/data/ngorongoro-packages";
+import type { DayTripPackageListing } from "@/data/day-trips";
 import useReducedMotionPreference from "@/components/motion/useReducedMotionPreference";
 
-type ExplorerPackage = SafariPackage | NgorongoroPackage;
+type ExplorerPackage = SafariPackage | NgorongoroPackage | DayTripPackageListing;
 type Filters = { q: string; duration: string; park: string[]; style: string; destination: string; sort: string };
 const durationOptions = ["All", "1 day", "2 days", "3 days", "4 to 5", "6 to 7", "8 or more"];
 const parkOptions = ["Serengeti", "Ngorongoro", "Tarangire", "Lake Manyara", "Zanzibar"];
