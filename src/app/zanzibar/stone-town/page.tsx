@@ -11,7 +11,7 @@ import StoneTownProgress from "@/components/zanzibar/StoneTownProgress";
 import { LazySpiceGrid } from "@/components/zanzibar/InteractivePanels";
 import ZanzibarFAQ from "@/components/zanzibar/ZanzibarFAQ";
 import { ZanzibarHero, ZanzibarInfoCards, ZanzibarSection, zanzibarWhatsAppHref } from "@/components/zanzibar/ZanzibarPrimitives";
-import { ACTIVITY_FROM_PRICES, STAY_RATES_FROM, ZANZIBAR_FAQS } from "@/data/zanzibar";
+import { ACTIVITY_FROM_PRICES, STAY_RATES_FROM, STONE_TOWN_FOOD_ESTIMATES, ZANZIBAR_FAQS } from "@/data/zanzibar";
 import { siteConfig } from "@/data/site";
 import { buildMetadata } from "@/lib/seo";
 
@@ -43,9 +43,9 @@ const attractions = [
 
 // TODO(CONFIRM): validate food, craft and accommodation estimates with current vendors before publication.
 const marketReferences = [
-  { title: "Street snacks", description: "Urojo, Zanzibar pizza and fresh juice are useful ways to sample local flavours. Ask about ingredients and allergens.", note: "Budget estimate: US$1 to US$5 per item." },
-  { title: "Casual meal", description: "Small restaurants and cafes offer Swahili dishes, rice, grilled fish and vegetarian options, with menus changing by season.", note: "Budget estimate: US$5 to US$15 per meal." },
-  { title: "Seafood dinner", description: "Ask what is in season and how the price is calculated, especially when seafood is sold by weight.", note: "Budget estimate: US$12 to US$30 per meal." },
+  { title: "Street snacks", description: "Urojo, Zanzibar pizza and fresh juice are useful ways to sample local flavours. Ask about ingredients and allergens.", note: `Budget estimate: US$${STONE_TOWN_FOOD_ESTIMATES.streetSnack.low} to US$${STONE_TOWN_FOOD_ESTIMATES.streetSnack.high} per item.` },
+  { title: "Casual meal", description: "Small restaurants and cafes offer Swahili dishes, rice, grilled fish and vegetarian options, with menus changing by season.", note: `Budget estimate: US$${STONE_TOWN_FOOD_ESTIMATES.casualMeal.low} to US$${STONE_TOWN_FOOD_ESTIMATES.casualMeal.high} per meal.` },
+  { title: "Seafood dinner", description: "Ask what is in season and how the price is calculated, especially when seafood is sold by weight.", note: `Budget estimate: US$${STONE_TOWN_FOOD_ESTIMATES.seafoodDinner.low} to US$${STONE_TOWN_FOOD_ESTIMATES.seafoodDinner.high} per meal.` },
   { title: "Spices and small crafts", description: "Compare quality and packaging, ask before photographing a stall, and buy only products that can be legally taken home.", note: "Prices vary; agree the price before purchase." },
 ];
 
@@ -148,10 +148,11 @@ export default function StoneTownPage() {
         <p className="mt-5 text-xs leading-5 text-[var(--zn-ocean)]/75">Food and craft amounts are indicative planning estimates, not live menus or fixed vendor prices. Confirm current prices in person and ask about dietary requirements.</p>
       </ZanzibarSection>
 
-      <ZanzibarSection id="prison-island" eyebrow="A BOAT TRIP FROM TOWN" title="Changuu Island, often called Prison Island" intro="A short boat ride can take you to Changuu Island for its historic buildings and giant Aldabra tortoises. It is not a prison tour in the usual sense, and the island's story is more complex than its popular name suggests." tone="sand">
+      <ZanzibarSection id="prison-island" eyebrow="A BOAT TRIP FROM TOWN" title="Changuu Island, often called Prison Island" intro="A short boat ride can take you to Changuu Island for its historic buildings and giant Aldabra tortoises. Prison buildings were constructed in the 1890s but never used to hold prisoners; the island later served as a quarantine station." tone="sand">
         <div className="grid gap-7 lg:grid-cols-2">
           <div className="space-y-4 leading-7">
-            <p>Boat trips are weather-dependent, and the site may change its access arrangements. Confirm the route, return time, entrance fees and what is included before setting off. If the sea is rough or you are prone to motion sickness, consider a different activity.</p>
+            <p>The crossing usually takes about 20 to 30 minutes each way from the Stone Town waterfront, depending on the boat and sea conditions. Boat trips are weather-dependent, and the site may change its access arrangements. Confirm the route, return time, entrance fees and what is included before setting off. If the sea is rough or you are prone to motion sickness, consider a different activity.</p>
+            <p>For more detail about the island&apos;s buildings, crossing and tortoise sanctuary, read our <Link className="font-semibold text-[var(--zn-lagoon-deep)] underline" href="/zanzibar/activities/prison-island">Prison Island planning guide</Link>.</p>
             <p>The tortoises are wildlife in a managed setting. Observe from a respectful distance, follow staff instructions and do not feed or handle them unless a qualified keeper explicitly directs an approved interaction.</p>
             <p>Bring sun protection, drinking water and suitable footwear for the boat landing. Ask whether the boat has life jackets and what support is available for children or anyone with limited mobility.</p>
           </div>
@@ -159,6 +160,7 @@ export default function StoneTownPage() {
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--zn-saffron)]">HALF-DAY PLANNING</p>
             <dl className="mt-4 space-y-3 text-sm leading-6">
               <div><dt className="font-bold">Starting point</dt><dd>Waterfront near Stone Town; confirm the exact meeting point.</dd></div>
+              <div><dt className="font-bold">Crossing</dt><dd>About 20 to 30 minutes each way; sea conditions affect the trip.</dd></div>
               <div><dt className="font-bold">Time needed</dt><dd>Allow a half day, including boat transfers and site time.</dd></div>
               <div><dt className="font-bold">Starting estimate</dt><dd>From US${ACTIVITY_FROM_PRICES.prisonIsland} per person; inclusions vary.</dd></div>
               <div><dt className="font-bold">Conditions</dt><dd>Weather, boat operations and site access affect the visit.</dd></div>

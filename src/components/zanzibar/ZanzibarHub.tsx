@@ -26,13 +26,14 @@ const facts = [
 
 const experiences = [
   { title: "Stone Town walking tour", description: "A local guide helps you read the carved doors, lanes and trading history. It suits first-time visitors and anyone who wants context beyond the waterfront.", note: `From US$${ACTIVITY_FROM_PRICES.stoneTownWalkingTour} per person`, href: "/zanzibar/stone-town" },
-  { title: "Spice farm visit", description: "Walk shaded plots, smell fresh leaves and spices, and learn how familiar flavours grow. It suits curious cooks and families who enjoy a hands-on visit.", note: `From US$${ACTIVITY_FROM_PRICES.spiceFarm} per person`, href: "/zanzibar/stone-town#spice-island" },
-  { title: "Prison Island and tortoises", description: "A short boat ride brings you to Changuu Island, where visitors can see giant Aldabra tortoises in a sanctuary. It is an easy half-day option, subject to boat and site access.", note: `From US$${ACTIVITY_FROM_PRICES.prisonIsland} per person`, href: "/zanzibar/stone-town#prison-island" },
-  { title: "Sunset dhow cruise", description: "Sail on a traditional dhow, a wooden vessel with a triangular sail, as the light changes over the water. It suits couples, families and anyone who wants an unhurried evening.", note: `From US$${ACTIVITY_FROM_PRICES.sunsetDhow} per person`, href: "/zanzibar/nungwi-and-kendwa#sunset" },
-  { title: "Mnemba snorkelling by boat", description: "A boat trip visits reef areas around Mnemba when weather and sea conditions allow. It suits confident swimmers and snorkellers; ask about flotation support if needed.", note: `From US$${ACTIVITY_FROM_PRICES.snorkelDay} per person`, href: "/zanzibar/nungwi-and-kendwa#mnemba" },
-  { title: "Jozani Forest", description: "Walk with a ranger through forest and mangroves, with a chance to see Zanzibar red colobus monkeys from a respectful distance. It suits nature lovers and is a useful stop between Stone Town and the east coast.", note: `From US$${ACTIVITY_FROM_PRICES.jozaniForest} per person`, href: "/zanzibar/paje-and-jambiani#jozani" },
+  { title: "Spice farm visit", description: "Walk shaded plots, smell fresh leaves and spices, and learn how familiar flavours grow. It suits curious cooks and families who enjoy a hands-on visit.", note: `From US$${ACTIVITY_FROM_PRICES.spiceFarm} per person`, href: "/zanzibar/activities/spice-tour" },
+  { title: "Prison Island and tortoises", description: "A short boat ride brings you to Changuu Island, where visitors can see giant Aldabra tortoises in a sanctuary. It is an easy half-day option, subject to boat and site access.", note: `From US$${ACTIVITY_FROM_PRICES.prisonIsland} per person`, href: "/zanzibar/activities/prison-island" },
+  { title: "Sunset dhow cruise", description: "Sail on a traditional dhow, a wooden vessel with a triangular sail, as the light changes over the water. It suits couples, families and anyone who wants an unhurried evening.", note: `From US$${ACTIVITY_FROM_PRICES.sunsetDhow} per person`, href: "/zanzibar/activities/sunset-dhow-cruise" },
+  { title: "Mnemba snorkelling by boat", description: "A boat trip visits reef areas around Mnemba when weather and sea conditions allow. It suits confident swimmers and snorkellers; ask about flotation support if needed. Matemwe and Nungwi are possible departure areas.", note: `From US$${ACTIVITY_FROM_PRICES.snorkelDay} per person`, href: "/zanzibar/activities/snorkeling-mnemba-atoll" },
+  { title: "Safari Blue in Menai Bay", description: "A full-day boat outing can include reef snorkelling, a sandbank stop and time in a lagoon, depending on conditions and the operator. Check the route, lunch, conservation fees, transfers and return time before booking.", note: `From US$${ACTIVITY_FROM_PRICES.safariBlue} per person, modelled estimate`, href: "/zanzibar/activities/safari-blue" },
+  { title: "Jozani Forest", description: "Walk with a ranger through forest and mangroves, with a chance to see Zanzibar red colobus monkeys from a respectful distance. It suits nature lovers and is a useful stop between Stone Town and the east coast.", note: `From US$${ACTIVITY_FROM_PRICES.jozaniForest} per person`, href: "/zanzibar/activities/jozani-forest" },
   { title: "Seaweed farm and village visit", description: "A local guide explains how seaweed is grown on the tidal flats and dried for processing. Visitors meet farmers respectfully, ask before taking photographs and can buy local products directly.", href: "/zanzibar/paje-and-jambiani#seaweed" },
-  { title: "Swahili cooking class", description: "Visit a market, prepare a meal with a local cook and sit down to eat together. It suits travellers who want to understand ingredients as well as taste the finished dishes.", note: `From US$${ACTIVITY_FROM_PRICES.cookingClass} per person`, href: "/zanzibar/stone-town#food" },
+  { title: "Swahili cooking class", description: "Visit a market, prepare a meal with a local cook and sit down to eat together. It suits travellers who want to understand ingredients as well as taste the finished dishes.", note: `From US$${ACTIVITY_FROM_PRICES.cookingClass} per person`, href: "/zanzibar/activities" },
   { title: "Kitesurfing or diving", description: "Lessons and dives are arranged through relevant local schools or certified operators, with availability and conditions checked for your dates. Beginners can ask about an introductory lesson or try-dive; prices depend on the provider.", note: "Ask us for current options", href: "/zanzibar/paje-and-jambiani#kitesurf" },
 ];
 
@@ -95,6 +96,7 @@ export default function ZanzibarHub() {
             <span className="mt-5 inline-block font-semibold underline underline-offset-4">Explore this area</span>
           </Link>)}
         </div>
+        <p className="mt-5 rounded-2xl bg-white p-5 text-sm leading-6">Prefer a quieter north-east base? Compare <Link className="font-semibold text-[var(--zn-lagoon-deep)] underline" href="/zanzibar/matemwe-and-kigomani">Matemwe and Kigomani</Link>, where the shoreline follows the tide and boat trips toward Mnemba may be arranged.</p>
         <h3 className="mb-4 mt-12 text-2xl">Which coast suits you?</h3>
         <ComparisonTable
           caption="Comparison of Stone Town, Zanzibar north-west coast and Zanzibar south-east coast"
@@ -135,11 +137,12 @@ export default function ZanzibarHub() {
         <ZanzibarInfoCards items={experiences} />
       </ZanzibarSection>
 
-      <ZanzibarSection id="packages" eyebrow="LAND PACKAGES" title="Three ways to spend a week or more" intro="The prices are modelled estimates, not supplier-confirmed offers. Bed and breakfast means breakfast each morning, while other meals are yours to enjoy at local restaurants." tone="foam">
+      <ZanzibarSection id="packages" eyebrow="LAND PACKAGES" title="Five ways to experience Zanzibar" intro="Choose from a five-day beach break to a ten-day island tour. Compare every itinerary, season, traveller group and accommodation tier on the package guide." tone="foam">
         <div className="grid gap-4 md:grid-cols-2">
           <p className="rounded-2xl bg-white p-5 text-sm leading-6">A private vehicle means the transfers and excursion transport are for your group, with a driver who knows the island. Activities listed for each package are guided locally, and your plan includes a pre-trip conversation and an island WhatsApp contact.</p>
           <p className="rounded-2xl bg-white p-5 text-sm leading-6">Flights or ferry tickets are excluded because fares change. Visas, mandatory visitor insurance, your own travel insurance, unlisted meals, drinks, tips and optional activities such as diving, kitesurf lessons or a spa visit are also excluded.</p>
         </div>
+        <Link href="/zanzibar/packages" className="mt-5 inline-flex min-h-12 items-center rounded-full bg-[var(--zn-coral)] px-6 font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--zn-ocean)]">Compare all five Zanzibar packages</Link>
         <div className="mt-6"><LazyPriceMatrix /></div>
         <Callout className="mt-5" variant="note" title="How we price">We add accommodation nights, a share of the private vehicle and the listed activities, then add a service margin. The per-person estimate can fall with four travellers because the vehicle cost is shared. A solo guest may pay about 1.7 times the sharing rate because a room costs nearly the same for one person as for two. Luxury means higher-end boutique or beachfront stays and more refined excursions; low season is quieter and may be cheaper.</Callout>
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
@@ -167,13 +170,14 @@ export default function ZanzibarHub() {
           { title: "Luxury stay", description: "The tier may include a private-pool villa, sea-view suite, spa or more refined dining, depending on the property. Ask us to confirm the exact room and services rather than relying on a generic tier label.", note: `From US$${STAY_RATES_FROM.beach.luxury.low} per person sharing per night in the low season.` },
         ]} />
         <p className="mt-5 rounded-2xl bg-[var(--zn-sand-deep)] p-5 text-sm leading-6">Stone Town rates differ from beach stays. A room inside a restored historic house, often arranged around a courtyard with a rooftop terrace, is part of the old-city experience; some have steep stairs and no lift.</p>
+        <Link href="/zanzibar/where-to-stay" className="mt-5 inline-flex min-h-12 items-center rounded-full border border-[var(--zn-lagoon-deep)]/35 bg-white px-6 font-bold text-[var(--zn-lagoon-deep)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--zn-coral)]">Compare Zanzibar areas and stay styles</Link>
       </ZanzibarSection>
 
       <ZanzibarSection id="combine" eyebrow="MAKE IT A LONGER JOURNEY" title="Finish your safari or climb by the sea" intro="Ending on the coast gives you time to recover after early safari starts or a demanding summit. We can coordinate the island stay and onward connection in one itinerary." tone="foam">
         <ZanzibarInfoCards items={[
-          { title: "Safari then beach", description: "Safari days often begin early and involve long, dusty drives, so a beach finish gives you a slower few days. Browse the safari itineraries and ask us to put the coast after the parks.", href: "/safaris/packages" },
+          { title: "Safari then beach", description: "Safari days often begin early and involve long, dusty drives, so a beach finish gives you a slower few days. Compare sample routes, flight notes and a practical island finish.", href: "/zanzibar/safari-and-beach" },
           { title: "Kilimanjaro then beach", description: "After the climb, a flight from the Arusha or Kilimanjaro area can connect you with Zanzibar, subject to schedules and luggage rules. Dar es Salaam also has flights and ferry links, so there is no need to retrace a long road route.", href: "/kilimanjaro/climb-and-zanzibar" },
-          { title: "A quieter honeymoon", description: "A sunset dhow, a private dinner arranged through your accommodation and a rooftop evening in Stone Town give you varied moments without needing a packed schedule. Tell us the occasion and your preferred pace.", href: "/experiences/honeymoon-and-romance" },
+          { title: "A quieter honeymoon", description: "Balance time in Stone Town with a coast that suits your swimming, privacy and preferred pace. Compare a sample plan and practical details before choosing a stay.", href: "/zanzibar/honeymoon" },
         ]} />
       </ZanzibarSection>
 
@@ -228,6 +232,8 @@ export default function ZanzibarHub() {
         { title: "Stone Town", description: "Explore the old city, its doors, food and history.", href: "/zanzibar/stone-town" },
         { title: "Nungwi and Kendwa", description: "Compare north-west beaches, sunsets and swimming.", href: "/zanzibar/nungwi-and-kendwa" },
         { title: "Paje and Jambiani", description: "Learn about tidal flats, wind sports and village life.", href: "/zanzibar/paje-and-jambiani" },
+        { title: "Matemwe and Kigomani", description: "Plan a slower stay on the north-east coast.", href: "/zanzibar/matemwe-and-kigomani" },
+        { title: "Zanzibar activities", description: "Compare island experiences and plan a day.", href: "/zanzibar/activities" },
         { title: "Safari and beach", description: "Plan a coast finish after the northern parks.", href: "/zanzibar/safari-and-beach" },
       ]} className="bg-[var(--zn-sand)]" />
 

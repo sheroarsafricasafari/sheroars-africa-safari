@@ -40,7 +40,7 @@ export function FactStrip({
           <dt className="font-heading text-3xl leading-tight text-earth sm:text-4xl">
             {item.numericValue !== undefined ? <>{item.prefix ?? ""}<CountUp value={item.numericValue} />{item.suffix ?? ""}</> : item.value}
           </dt>
-            <dd className="mt-2 text-sm leading-5 text-muted">{item.label}{showVerificationMark ? <sup className="ml-1 text-terracotta" aria-label="Figure to be verified">*</sup> : null}</dd>
+            <dd className="mt-2 text-sm leading-5 text-muted">{item.label}{showVerificationMark ? <sup className="ml-1 text-terracotta" aria-label="Figure to be verified">*</sup> : null}{item.subline ? <span className="mt-1 block text-xs leading-5">{item.subline}</span> : null}</dd>
         </div>)}
       </dl>
       <p className="mt-5 text-xs leading-5 text-muted">{footnote}</p>

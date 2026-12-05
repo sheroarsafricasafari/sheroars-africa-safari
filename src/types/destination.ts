@@ -35,7 +35,7 @@ export type DestinationHeroData = {
   secondary: { label: string; href: string };
 };
 export type DestinationNavItem = { id: string; label: string };
-export type DestinationFact = { value: string; numericValue?: number; prefix?: string; suffix?: string; label: string };
+export type DestinationFact = { value: string; numericValue?: number; prefix?: string; suffix?: string; label: string; subline?: string };
 export type SeasonRating = "peak" | "good" | "quiet";
 export type SeasonRow = { label: string; months: SeasonRating[] };
 export type SeasonCardData = { range: string; title: string; text: string; icon: string };

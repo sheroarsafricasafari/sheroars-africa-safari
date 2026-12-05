@@ -111,6 +111,7 @@ export default function PajeAndJambianiPage() {
             <p>Visitors may see Zanzibar red colobus monkeys from the trail, but wildlife sightings are never guaranteed. Keep a respectful distance, do not feed animals and follow the ranger&apos;s instructions.</p>
             <p>Stay on marked paths and take care on boardwalks, especially after rain. Bring water, sun protection and comfortable footwear, and ask about accessibility or the walking distance before booking.</p>
             <p>Indicative guided visit: from US${ACTIVITY_FROM_PRICES.jozaniForest} per person. Confirm park fees, transfers and what the price includes.</p>
+            <p><Link className="font-semibold text-[var(--zn-lagoon-deep)] underline" href="/zanzibar/activities/jozani-forest">Read the Jozani Forest guide</Link> for wildlife distance, trail advice and what to confirm with your ranger.</p>
           </div>
           <aside className="rounded-3xl border border-[var(--zn-lagoon-deep)]/20 bg-white p-6">
             <h3 className="text-xl">Keep wildlife wild</h3>

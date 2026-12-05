@@ -1,33 +1,26 @@
 "use client";
 
 import { useState } from "react";
-
-const spices = [
-  ["Cloves", "The dried flower buds of an evergreen tree.", "Warm, sweet and intensely aromatic.", "Used to flavour rice, tea and marinades.", "Smell before tasting, as the flavour is concentrated."],
-  ["Nutmeg and mace", "Nutmeg is the seed; mace is its lacy red covering.", "Nutmeg is warm and sweet, while mace is lighter.", "Both are used in savoury dishes and drinks.", "Compare the whole seed with freshly grated spice."],
-  ["Cinnamon", "A fragrant inner bark harvested from a tree.", "Sweet, woody and gently warming.", "It appears in tea, rice and spice blends.", "Ask to smell the bark and powdered spice."],
-  ["Black pepper", "A climbing vine produces the familiar peppercorn.", "Sharp, earthy and warm.", "It is used whole or ground in cooking.", "Taste a small amount alongside a ripe fruit."],
-  ["Cardamom", "A green pod containing small aromatic seeds.", "Floral, citrusy and warm.", "It flavours coffee, tea and rice.", "Crush a pod gently to release its scent."],
-  ["Vanilla", "An orchid vine produces long pods after pollination.", "Soft, sweet and floral.", "It is used in desserts and drinks.", "The aroma is strongest in cured pods."],
-  ["Turmeric", "A golden underground rhizome in the ginger family.", "Earthy and mildly bitter.", "It colours and flavours curries and rice.", "Fresh turmeric stains, so handle it carefully."],
-  ["Ginger", "A fragrant rhizome used fresh or dried.", "Bright, peppery and warming.", "It is common in tea, marinades and sauces.", "Try the scent of a fresh cut piece."],
-  ["Lemongrass", "A tall aromatic grass with a citrus-scented stem.", "Fresh, lemony and herbal.", "It flavours tea, broths and marinades.", "Rub a leaf gently to release the fragrance."],
-  ["Tamarind", "A pod with a tangy, sticky fruit pulp.", "Sour, fruity and slightly sweet.", "It adds acidity to sauces and drinks.", "Taste a little with water to notice its tartness."],
-];
+import { Leaf } from "lucide-react";
+import { SPICES } from "@/data/zanzibar";
 
 export default function SpiceGrid() {
   const [open, setOpen] = useState<string | null>(null);
   return (
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-      {spices.map(([name, what, smell, used, tip]) => {
-        const expanded = open === name;
+      {SPICES.map((spice) => {
+        const expanded = open === spice.name;
         return (
-          <article key={name} className="overflow-hidden rounded-2xl border border-white bg-[var(--zn-foam)] shadow-[0_16px_40px_-28px_rgb(11_60_93_/_30%)]">
-            <button type="button" aria-expanded={expanded} onClick={() => setOpen(expanded ? null : name)} className="min-h-16 w-full px-4 py-4 text-left font-semibold text-[var(--zn-ocean)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--zn-coral)]">
-              <span>{name}</span><span className="float-right text-xl" aria-hidden="true">{expanded ? "−" : "+"}</span>
+          <article key={spice.name} className="group/spice relative overflow-hidden rounded-2xl border border-[var(--activity-mid)]/20 bg-[var(--activity-soft)] shadow-[0_16px_40px_-28px_rgb(11_60_93_/_30%)]">
+            <button type="button" aria-expanded={expanded} onClick={() => setOpen(expanded ? null : spice.name)} className="relative min-h-24 w-full px-4 py-4 text-left font-semibold text-[var(--activity-dark)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--activity-mid)]">
+              <Leaf aria-hidden="true" className="mb-2 size-6 text-[var(--activity-mid)]" />
+              <span className="block">{spice.name}</span><span className="absolute right-4 top-4 text-xl" aria-hidden="true">{expanded ? "−" : "+"}</span>
+              <svg aria-hidden="true" viewBox="0 0 42 46" className={`zanzibar-scent absolute right-3 top-8 h-12 w-10 fill-none stroke-[var(--activity-mid)] transition-opacity group-hover/spice:opacity-70 group-focus-within/spice:opacity-70 ${expanded ? "opacity-70" : "opacity-0"}`}>
+                <path d="M12 42c-8-7 12-10 3-17s11-8 5-15M24 42c7-8-10-10 2-17s-5-8 5-15" />
+              </svg>
             </button>
             {expanded ? <div className="space-y-2 border-t border-[var(--zn-lagoon)]/20 px-4 py-4 text-sm leading-6 text-[var(--zn-ocean)]">
-              <p>{what}</p><p><strong>You may smell and taste:</strong> {smell}</p><p><strong>In local cooking:</strong> {used}</p><p><strong>Visit tip:</strong> {tip}</p>
+              <p>{spice.what}</p><p><strong>Aroma:</strong> {spice.aroma}</p><p><strong>Use:</strong> {spice.use}</p><p><strong>Season:</strong> {spice.harvest}</p>
             </div> : null}
           </article>
         );

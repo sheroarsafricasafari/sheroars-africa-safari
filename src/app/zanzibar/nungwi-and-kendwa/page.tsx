@@ -100,7 +100,9 @@ export default function NungwiAndKendwaPage() {
           <article className="rounded-2xl bg-white p-5"><h3 className="text-lg">On the water</h3><p className="mt-2 text-sm leading-6">Follow the crew&apos;s safety briefing, stay with your guide and never stand on, touch or collect coral or marine life.</p></article>
           <article className="rounded-2xl bg-white p-5"><h3 className="text-lg">Wildlife respect</h3><p className="mt-2 text-sm leading-6">Choose an operator that keeps distance from marine animals, does not chase dolphins and leaves wildlife undisturbed.</p></article>
         </div>
-        <p className="mt-5 text-sm font-semibold">Indicative snorkelling trip rate: from US${ACTIVITY_FROM_PRICES.snorkelDay} per person. Confirm current inclusions and marine conditions before booking.</p>
+        <p className="mt-5 text-sm font-semibold">Indicative snorkelling trip rate: from US${ACTIVITY_FROM_PRICES.snorkelDay} per person, including a modelled conservation fee and snorkelling equipment. The operator must confirm the current fee, route, transfer and inclusions before booking.</p>
+        <p className="mt-4 text-sm leading-6">A Nungwi boat crossing is often described as roughly 30 to 45 minutes, but the departure point, reef stop, tide and sea conditions affect the actual time. Keep the outing flexible and ask the crew to confirm its plan.</p>
+        <p className="mt-4 text-sm leading-6">For a detailed look at trip timing, reef etiquette and costs, read our <Link className="font-semibold text-[var(--zn-saffron)] underline" href="/zanzibar/activities/snorkeling-mnemba-atoll">Mnemba snorkelling guide</Link>. Matemwe is another common departure area; compare the <Link className="font-semibold text-[var(--zn-saffron)] underline" href="/zanzibar/matemwe-and-kigomani#mnemba">north-east coast notes</Link> if you are choosing where to stay.</p>
       </ZanzibarSection>
 
       <ZanzibarSection id="sunset" eyebrow="GOLDEN HOUR" title="A dhow at sunset, if the weather agrees" tone="midnight">

@@ -11,10 +11,297 @@
   --zn-foam: #f4fffd;
   --zn-sunset: linear-gradient(180deg, #ffd08a 0%, #f7936f 38%, #c9506d 68%, #3b2a5c 100%);
   --zn-water: linear-gradient(180deg, #9debe4 0%, #12b5b0 45%, #0a7f86 100%);
+  --activity-dark: #0b3c5d;
+  --activity-mid: #0a7f86;
+  --activity-light: #12b5b0;
+  --activity-soft: #f4fffd;
+  --activity-accent: #f2a93b;
+  --activity-hero: #0b3c5d;
   background: var(--zn-sand);
   color: var(--zn-ocean);
   font-size: 1.0625rem;
   line-height: 1.7;
+}
+
+@property --journey-progress {
+  syntax: "<number>";
+  initial-value: 0;
+  inherits: true;
+}
+
+.zanzibar-root [data-zanzibar-theme="journey"] {
+  --journey-dust: #c88449;
+  --journey-sea: #287c7d;
+  --zn-ocean: #173a45;
+  --zn-midnight: #102b38;
+  --zn-coral: #a94331;
+  --zn-saffron: #f0bf68;
+  --zn-clove: #75503d;
+  --zn-sand: #f7efdf;
+  --zn-sand-deep: #ebd7b8;
+  --zn-foam: #eef6ee;
+  --journey-progress: 0;
+  isolation: isolate;
+  background: var(--zn-sand);
+}
+
+.zanzibar-root [data-zanzibar-theme="romance"] {
+  --romance-rose: #965a5a;
+  --romance-lantern: #c78d60;
+  --zn-ocean: #273b49;
+  --zn-midnight: #202c3a;
+  --zn-coral: #a7433d;
+  --zn-saffron: #e4b675;
+  --zn-clove: #68484b;
+  --zn-sand: #fff8f1;
+  --zn-sand-deep: #f2e3d8;
+  --zn-foam: #f5f8f6;
+  isolation: isolate;
+  background: var(--zn-sand);
+}
+
+.zanzibar-journey-page {
+  position: relative;
+}
+
+.zanzibar-journey-scroll-scene {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(180deg, #f8edda 0%, #e8dfc7 56%, #c8dfd8 100%);
+}
+
+.zanzibar-journey-scroll-sky,
+.zanzibar-journey-scroll-sea {
+  position: absolute;
+  inset: 0;
+}
+
+.zanzibar-journey-scroll-sky {
+  background: linear-gradient(180deg, #dca76e 0%, #f3d09a 45%, transparent 100%);
+  opacity: calc(1 - var(--journey-progress));
+}
+
+.zanzibar-journey-scroll-sea {
+  background: linear-gradient(180deg, transparent 20%, #7fc7bd 60%, #287c7d 100%);
+  opacity: var(--journey-progress);
+}
+
+.zanzibar-journey-page > :not(.zanzibar-journey-scroll-scene) {
+  position: relative;
+  z-index: 1;
+}
+
+.zanzibar-journey-hero-overlay {
+  background: linear-gradient(180deg, rgb(16 43 56 / 16%) 0%, rgb(16 43 56 / 38%) 45%, rgb(16 43 56 / 94%) 100%);
+}
+
+.zanzibar-journey-particles,
+.zanzibar-journey-bubbles,
+.zanzibar-romance-petals {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.zanzibar-journey-particles span {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgb(255 235 194 / 55%);
+  animation: zanzibar-dust-float 7s ease-in-out infinite alternate;
+}
+
+.zanzibar-journey-particles span:nth-child(1) { left: 8%; top: 20%; animation-delay: -1s; }
+.zanzibar-journey-particles span:nth-child(2) { left: 17%; top: 44%; animation-delay: -4s; }
+.zanzibar-journey-particles span:nth-child(3) { left: 26%; top: 32%; animation-delay: -2s; }
+.zanzibar-journey-particles span:nth-child(4) { left: 35%; top: 15%; animation-delay: -5s; }
+.zanzibar-journey-particles span:nth-child(5) { left: 44%; top: 52%; animation-delay: -3s; }
+.zanzibar-journey-particles span:nth-child(6) { left: 52%; top: 27%; animation-delay: -6s; }
+.zanzibar-journey-particles span:nth-child(7) { left: 61%; top: 40%; animation-delay: -2s; }
+.zanzibar-journey-particles span:nth-child(8) { left: 70%; top: 19%; animation-delay: -4s; }
+.zanzibar-journey-particles span:nth-child(9) { left: 79%; top: 49%; animation-delay: -1s; }
+.zanzibar-journey-particles span:nth-child(10) { left: 88%; top: 29%; animation-delay: -5s; }
+.zanzibar-journey-particles span:nth-child(11) { left: 12%; top: 63%; animation-delay: -3s; }
+.zanzibar-journey-particles span:nth-child(12) { left: 31%; top: 70%; animation-delay: -6s; }
+.zanzibar-journey-particles span:nth-child(13) { left: 67%; top: 65%; animation-delay: -2s; }
+.zanzibar-journey-particles span:nth-child(14) { left: 92%; top: 72%; animation-delay: -4s; }
+
+.zanzibar-journey-bubbles span {
+  position: absolute;
+  bottom: -1rem;
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgb(238 255 252 / 45%);
+  border-radius: 50%;
+  animation: zanzibar-bubble-rise 12s ease-in infinite;
+}
+
+.zanzibar-journey-bubbles span:nth-child(1) { left: 12%; animation-delay: -2s; }
+.zanzibar-journey-bubbles span:nth-child(2) { left: 23%; animation-delay: -8s; }
+.zanzibar-journey-bubbles span:nth-child(3) { left: 37%; animation-delay: -5s; }
+.zanzibar-journey-bubbles span:nth-child(4) { left: 48%; animation-delay: -10s; }
+.zanzibar-journey-bubbles span:nth-child(5) { left: 62%; animation-delay: -4s; }
+.zanzibar-journey-bubbles span:nth-child(6) { left: 74%; animation-delay: -7s; }
+.zanzibar-journey-bubbles span:nth-child(7) { left: 83%; animation-delay: -1s; }
+.zanzibar-journey-bubbles span:nth-child(8) { left: 94%; animation-delay: -9s; }
+
+.zanzibar-journey-route {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: linear-gradient(135deg, #f7efdf, #d6e8df);
+}
+
+.zanzibar-journey-route-path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 0;
+}
+
+.zanzibar-journey-plane {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: zanzibar-plane-travel 2s ease-out both;
+}
+
+.zanzibar-romance-hero-overlay {
+  background:
+    radial-gradient(ellipse at 68% 28%, rgb(246 205 151 / 25%), transparent 30%),
+    linear-gradient(180deg, rgb(32 44 58 / 20%) 0%, rgb(32 44 58 / 42%) 45%, rgb(32 44 58 / 94%) 100%);
+}
+
+.zanzibar-romance-petals span {
+  position: absolute;
+  width: 8px;
+  height: 12px;
+  border-radius: 70% 30% 65% 35%;
+  background: rgb(248 222 208 / 42%);
+  animation: zanzibar-petal-drift 9s ease-in-out infinite alternate;
+}
+
+.zanzibar-romance-petals span:nth-child(1) { left: 8%; top: 24%; animation-delay: -2s; }
+.zanzibar-romance-petals span:nth-child(2) { left: 18%; top: 65%; animation-delay: -6s; }
+.zanzibar-romance-petals span:nth-child(3) { left: 29%; top: 35%; animation-delay: -4s; }
+.zanzibar-romance-petals span:nth-child(4) { left: 39%; top: 72%; animation-delay: -1s; }
+.zanzibar-romance-petals span:nth-child(5) { left: 51%; top: 22%; animation-delay: -7s; }
+.zanzibar-romance-petals span:nth-child(6) { left: 62%; top: 58%; animation-delay: -3s; }
+.zanzibar-romance-petals span:nth-child(7) { left: 73%; top: 31%; animation-delay: -5s; }
+.zanzibar-romance-petals span:nth-child(8) { left: 82%; top: 68%; animation-delay: -8s; }
+.zanzibar-romance-petals span:nth-child(9) { left: 91%; top: 41%; animation-delay: -2s; }
+.zanzibar-romance-petals span:nth-child(10) { left: 45%; top: 12%; animation-delay: -6s; }
+
+.zanzibar-romance-title {
+  animation: zanzibar-romance-title-in 700ms ease-out 900ms both;
+}
+
+.zanzibar-romance-thread {
+  transform-origin: top;
+  animation: zanzibar-thread-grow 2s ease-out both;
+}
+
+.zanzibar-romance-line {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  animation: zanzibar-romance-line-draw 6s ease-in-out forwards;
+}
+
+.zanzibar-romance-sun {
+  animation: zanzibar-romance-sun-glow 4s ease-in-out infinite alternate;
+}
+
+.zanzibar-romance-glow {
+  filter: blur(7px);
+  opacity: 0.18;
+}
+
+.zanzibar-root [data-zanzibar-theme="romance"] section h2 {
+  position: relative;
+  isolation: isolate;
+}
+
+.zanzibar-root [data-zanzibar-theme="romance"] section h2::before {
+  position: absolute;
+  z-index: -1;
+  top: -0.75rem;
+  left: -0.75rem;
+  width: 4rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(228 182 117 / 28%), transparent 72%);
+  content: "";
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll(root block)) {
+    .zanzibar-journey-page {
+      --zn-sand: color-mix(in srgb, #f7efdf calc((1 - var(--journey-progress)) * 100%), #dff4ef calc(var(--journey-progress) * 100%));
+      --zn-foam: color-mix(in srgb, #eef6ee calc((1 - var(--journey-progress)) * 100%), #effbfb calc(var(--journey-progress) * 100%));
+      animation: zanzibar-journey-scroll 1ms linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0% 100%;
+    }
+
+    .zanzibar-journey-route-path {
+      stroke-dashoffset: 1000;
+      animation: zanzibar-route-draw 1ms linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% exit 100%;
+    }
+
+    .zanzibar-journey-plane {
+      animation: zanzibar-plane-scroll 1ms linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+@keyframes zanzibar-journey-scroll {
+  to { --journey-progress: 1; }
+}
+
+@keyframes zanzibar-dust-float {
+  to { transform: translateY(-12px); opacity: 0.25; }
+}
+
+@keyframes zanzibar-plane-travel {
+  from { transform: translate(-45px, 30px); opacity: 0; }
+  to { transform: translate(0, 0); opacity: 1; }
+}
+
+@keyframes zanzibar-plane-scroll {
+  from { transform: translate(0, 32px); }
+  to { transform: translate(440px, -24px); }
+}
+
+@keyframes zanzibar-petal-drift {
+  to { opacity: 0.2; transform: translateY(-12px); }
+}
+
+@keyframes zanzibar-romance-title-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zanzibar-thread-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes zanzibar-romance-line-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes zanzibar-romance-sun-glow {
+  to { opacity: 0.55; }
 }
 
 .zanzibar-root :is(h1, h2, h3) {
@@ -78,6 +365,255 @@
   animation: zanzibar-route-draw 2.4s ease-out forwards;
 }
 
+[data-activity-theme="spice"] {
+  --activity-dark: #24402d;
+  --activity-mid: #8c4a2f;
+  --activity-light: #d9972c;
+  --activity-soft: #fbf3e4;
+  --activity-accent: #f2c466;
+  --activity-hero: #34432e;
+}
+
+[data-activity-theme="island"] {
+  --activity-dark: #0b3c5d;
+  --activity-mid: #bf7741;
+  --activity-light: #12b5b0;
+  --activity-soft: #f1e2c6;
+  --activity-accent: #f2a93b;
+  --activity-hero: #087f87;
+}
+
+[data-activity-theme="forest"] {
+  --activity-dark: #173c32;
+  --activity-mid: #386e5b;
+  --activity-light: #a64f3d;
+  --activity-soft: #e7f0e9;
+  --activity-accent: #e7ad70;
+  --activity-hero: #173c32;
+}
+
+[data-activity-theme="dawn"] {
+  --activity-dark: #173d56;
+  --activity-mid: #4aa9ae;
+  --activity-light: #f6c6a9;
+  --activity-soft: #f8f6ef;
+  --activity-accent: #d87962;
+  --activity-hero: #173d56;
+}
+
+[data-activity-theme="sea"] {
+  --activity-dark: #07324b;
+  --activity-mid: #087f87;
+  --activity-light: #12b5b0;
+  --activity-soft: #f0fffc;
+  --activity-accent: #ff9a76;
+  --activity-hero: #073b57;
+}
+
+[data-activity-theme="sunset"] {
+  --activity-dark: #34213f;
+  --activity-mid: #bd4d63;
+  --activity-light: #ffbf78;
+  --activity-soft: #fff3e7;
+  --activity-accent: #ffd17b;
+  --activity-hero: #68405d;
+}
+
+.zanzibar-dive-scene {
+  background: linear-gradient(180deg, #07324b 0%, #087f87 48%, #42c8bb 82%, #d7eee0 100%);
+  view-timeline-name: --zanzibar-dive-progress;
+  view-timeline-axis: block;
+}
+
+.zanzibar-dive-surface {
+  background: repeating-linear-gradient(175deg, transparent 0 7px, rgb(255 255 255 / 28%) 8px 9px, transparent 10px 17px);
+  animation: zanzibar-surface-rise 18s linear both;
+}
+
+.zanzibar-dive-caustics {
+  position: absolute;
+  inset: 20% 0 0;
+  background-image:
+    radial-gradient(ellipse at 20% 28%, rgb(244 255 253 / 42%) 0 1.5%, transparent 18%),
+    radial-gradient(ellipse at 66% 38%, rgb(244 255 253 / 26%) 0 2%, transparent 20%),
+    radial-gradient(ellipse at 82% 72%, rgb(18 181 176 / 28%) 0 3%, transparent 23%);
+  opacity: 0.6;
+  animation: zanzibar-caustic-pan 22s ease-in-out infinite alternate;
+}
+
+.zanzibar-dive-fish {
+  position: absolute;
+  width: clamp(2.5rem, 7vw, 5rem);
+  fill: rgb(255 255 255 / 72%);
+  filter: drop-shadow(0 3px 4px rgb(6 30 51 / 15%));
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.zanzibar-dive-fish-one { top: 37%; left: 8%; animation: zanzibar-fish-drift 34s linear infinite; }
+.zanzibar-dive-fish-two { top: 49%; left: 72%; transform: scale(.7); animation: zanzibar-fish-drift-reverse 41s linear infinite; }
+.zanzibar-dive-fish-three { top: 59%; left: 27%; transform: scale(.52); animation: zanzibar-fish-drift 49s linear infinite; }
+.zanzibar-dive-fish-four { top: 32%; left: 55%; transform: scale(.62); animation: zanzibar-fish-drift-reverse 37s linear infinite; }
+.zanzibar-dive-fish-five { top: 68%; left: 10%; transform: scale(.8); animation: zanzibar-fish-drift 45s linear infinite; }
+.zanzibar-dive-fish-six { top: 54%; left: 83%; transform: scale(.46); animation: zanzibar-fish-drift-reverse 53s linear infinite; }
+
+.zanzibar-dive-bubble {
+  position: absolute;
+  bottom: 8%;
+  width: 10px;
+  height: 10px;
+  border: 1px solid rgb(255 255 255 / 75%);
+  border-radius: 50%;
+  animation: zanzibar-bubble-rise 10s ease-in infinite;
+}
+
+.zanzibar-dive-bubble-one { left: 24%; }
+.zanzibar-dive-bubble-two { left: 62%; animation-delay: 2.5s; }
+.zanzibar-dive-bubble-three { left: 88%; animation-delay: 5s; }
+
+.zanzibar-turtle-cross {
+  animation: zanzibar-turtle-cross 18s linear both;
+  animation-timeline: view();
+  animation-range: entry 0% exit 100%;
+}
+
+.zanzibar-sunset-stars {
+  background-image:
+    radial-gradient(circle at 16% 28%, rgb(255 255 255 / 85%) 0 1px, transparent 2px),
+    radial-gradient(circle at 74% 18%, rgb(255 255 255 / 70%) 0 1px, transparent 2px),
+    radial-gradient(circle at 88% 40%, rgb(255 255 255 / 75%) 0 1px, transparent 2px),
+    radial-gradient(circle at 43% 22%, rgb(255 255 255 / 60%) 0 1px, transparent 2px);
+  animation: zanzibar-stars-twinkle 7s ease-in-out infinite alternate;
+}
+
+.zanzibar-sunset-disc {
+  animation: zanzibar-sun-lower 18s ease-in-out both;
+}
+
+.zanzibar-sunset-reflection {
+  animation: zanzibar-reflection-shimmer 4s ease-in-out infinite alternate;
+}
+
+.zanzibar-sunset-water {
+  background: linear-gradient(180deg, rgb(255 196 132 / 32%), rgb(52 33 63 / 80%));
+}
+
+.zanzibar-sunset-boat {
+  animation: zanzibar-sunset-sail 44s linear infinite alternate, zanzibar-dhow-bob 7s ease-in-out infinite alternate;
+}
+
+.zanzibar-sandbank-scene {
+  background: linear-gradient(180deg, #95dfe0 0%, #d2f3e7 44%, #f6c68c 76%, #f7e8c8 100%);
+  view-timeline-name: --zanzibar-sandbank-progress;
+  view-timeline-axis: block;
+}
+
+.zanzibar-sandbank-water {
+  background: repeating-linear-gradient(180deg, #25b4b1 0 10px, #63d3c5 11px 15px, #0b8691 16px 21px);
+  animation: zanzibar-sandbank-water-fall 1s linear both;
+  animation-timeline: --zanzibar-sandbank-progress;
+  animation-range: entry 0% exit 70%;
+}
+
+.zanzibar-sandbank-bank {
+  box-shadow: 0 0 22px rgb(255 248 231 / 70%);
+  animation: zanzibar-sandbank-reveal 1s ease-out both;
+  animation-timeline: --zanzibar-sandbank-progress;
+  animation-range: entry 0% exit 65%;
+}
+
+.zanzibar-sandbank-boat { animation: zanzibar-sandbank-boat 34s ease-in-out infinite alternate; }
+.zanzibar-sandbank-bird { position: absolute; width: 5rem; height: 2rem; }
+.zanzibar-sandbank-bird-one { top: 18%; left: 18%; animation: zanzibar-bird-glide 18s linear infinite alternate; }
+.zanzibar-sandbank-bird-two { top: 26%; left: 55%; transform: scale(.7); animation: zanzibar-bird-glide 24s linear infinite alternate-reverse; }
+.zanzibar-sandbank-bird-three { top: 13%; left: 77%; transform: scale(.5); animation: zanzibar-bird-glide 21s linear infinite alternate; }
+
+.zanzibar-postcard {
+  transform: rotate(var(--postcard-rotation, 0deg));
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+
+.zanzibar-postcard:hover,
+.zanzibar-postcard:focus-within {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.zanzibar-dapple {
+  background-image:
+    radial-gradient(ellipse at 18% 28%, rgb(236 244 206 / 22%), transparent 30%),
+    radial-gradient(ellipse at 72% 45%, rgb(194 218 168 / 16%), transparent 32%),
+    radial-gradient(ellipse at 46% 82%, rgb(220 238 208 / 14%), transparent 26%);
+  background-size: 140% 140%;
+  animation: zanzibar-dapple-drift 40s ease-in-out infinite alternate;
+  mix-blend-mode: screen;
+}
+
+.zanzibar-tortoise-walk {
+  animation: zanzibar-tortoise 50s linear infinite alternate;
+}
+
+.zanzibar-wake {
+  transform-origin: left center;
+  animation: zanzibar-wake-draw 4s ease-out both;
+}
+
+.zanzibar-scent path {
+  stroke-dasharray: 8 6;
+  animation: zanzibar-scent-rise 3.5s ease-in-out infinite alternate;
+}
+
+.zanzibar-dawn-cool,
+.zanzibar-dawn-warm {
+  position: absolute;
+  inset: 0;
+  transition: opacity 6s ease;
+}
+
+.zanzibar-dawn-cool {
+  opacity: 0;
+  background: linear-gradient(135deg, #173d56, #307d99 55%, #c1e6e2);
+}
+
+.zanzibar-dawn-warm {
+  opacity: 1;
+  background: linear-gradient(135deg, #f8d7ba, #9bddd2 58%, #e9f4e8);
+}
+
+.zanzibar-dawn-transition {
+  view-timeline-name: --zanzibar-dawn-progress;
+  view-timeline-axis: block;
+}
+
+.zanzibar-dawn-cool {
+  background: linear-gradient(135deg, #173d56, #307d99 55%, #c1e6e2);
+}
+
+.zanzibar-dawn-warm {
+  background: linear-gradient(135deg, #f8d7ba, #9bddd2 58%, #e9f4e8);
+}
+
+@supports (animation-timeline: view()) {
+  .zanzibar-dawn-cool {
+    animation: zanzibar-dawn-cool 1s linear both;
+    animation-timeline: --zanzibar-dawn-progress;
+    animation-range: entry 0% exit 100%;
+  }
+
+  .zanzibar-dawn-warm {
+    animation: zanzibar-dawn-warm 1s linear both;
+    animation-timeline: --zanzibar-dawn-progress;
+    animation-range: entry 0% exit 100%;
+  }
+}
+
+.zanzibar-dawn-boat {
+  animation: zanzibar-dawn-bob 12s ease-in-out infinite alternate;
+}
+
+.zanzibar-horizon-light {
+  animation: zanzibar-horizon 6s ease-out both;
+}
+
 .zanzibar-door-arch {
   border-radius: 999px 999px 1.5rem 1.5rem;
 }
@@ -118,6 +654,91 @@ nav[data-zanzibar-nav="true"][data-scrolled="true"] {
   to { stroke-dashoffset: 0; }
 }
 
+@keyframes zanzibar-dapple-drift {
+  to { background-position: 100% 80%; }
+}
+
+@keyframes zanzibar-tortoise {
+  to { transform: translateX(76vw); }
+}
+
+@keyframes zanzibar-wake-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes zanzibar-scent-rise {
+  to { transform: translateY(-6px); opacity: 0.45; }
+}
+
+@keyframes zanzibar-dawn-bob {
+  to { transform: translateY(-5px); }
+}
+
+@keyframes zanzibar-horizon {
+  from { opacity: 0.15; }
+  to { opacity: 1; }
+}
+
+@keyframes zanzibar-dawn-cool {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes zanzibar-dawn-warm {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes zanzibar-surface-rise {
+  to { transform: translateY(-34vh); opacity: 0; }
+}
+
+@keyframes zanzibar-fish-drift {
+  to { transform: translateX(58vw); }
+}
+
+@keyframes zanzibar-fish-drift-reverse {
+  to { transform: translateX(-58vw); }
+}
+
+@keyframes zanzibar-turtle-cross {
+  from { transform: translateX(22vw); }
+  to { transform: translateX(-100vw); }
+}
+
+@keyframes zanzibar-stars-twinkle {
+  to { opacity: .48; }
+}
+
+@keyframes zanzibar-sun-lower {
+  to { transform: translateY(28px); }
+}
+
+@keyframes zanzibar-reflection-shimmer {
+  to { opacity: .45; transform: scaleX(.78); transform-origin: center; }
+}
+
+@keyframes zanzibar-sunset-sail {
+  to { transform: translateX(68vw); }
+}
+
+@keyframes zanzibar-sandbank-water-fall {
+  to { transform: translateY(85%); }
+}
+
+@keyframes zanzibar-sandbank-reveal {
+  to { transform: translateY(0); }
+}
+
+@keyframes zanzibar-sandbank-boat {
+  to { transform: translate(22vw, -4px); }
+}
+
+@keyframes zanzibar-bird-glide {
+  to { translate: 2rem -0.5rem; }
+}
+
 @keyframes zanzibar-dhow {
   from { transform: translateX(-12vw); }
   to { transform: translateX(112vw); }
@@ -152,5 +773,72 @@ nav[data-zanzibar-nav="true"][data-scrolled="true"] {
   .zanzibar-route-line {
     animation: none;
     stroke-dashoffset: 0;
+  }
+
+  .zanzibar-dapple,
+  .zanzibar-tortoise-walk,
+  .zanzibar-wake,
+  .zanzibar-scent path,
+  .zanzibar-dawn-cool,
+  .zanzibar-dawn-warm,
+  .zanzibar-dawn-boat,
+  .zanzibar-horizon-light {
+    animation: none;
+  }
+
+  .zanzibar-dive-surface,
+  .zanzibar-dive-caustics,
+  .zanzibar-dive-fish,
+  .zanzibar-dive-bubble,
+  .zanzibar-turtle-cross,
+  .zanzibar-sunset-stars,
+  .zanzibar-sunset-disc,
+  .zanzibar-sunset-reflection,
+  .zanzibar-sunset-boat,
+  .zanzibar-sandbank-water,
+  .zanzibar-sandbank-bank,
+  .zanzibar-sandbank-boat,
+  .zanzibar-sandbank-bird {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+
+  .zanzibar-postcard {
+    transform: none;
+    transition: opacity 180ms ease;
+  }
+
+  .zanzibar-journey-particles span,
+  .zanzibar-journey-bubbles span,
+  .zanzibar-romance-petals span,
+  .zanzibar-romance-title,
+  .zanzibar-romance-thread,
+  .zanzibar-romance-sun {
+    animation: none !important;
+  }
+
+  .zanzibar-journey-route-path,
+  .zanzibar-romance-line {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .zanzibar-journey-plane {
+    animation: none;
+    transform: none;
+  }
+
+  .zanzibar-romance-title {
+    opacity: 1;
+    transform: none;
+  }
+
+  .zanzibar-journey-scroll-sky {
+    opacity: 0.5;
+  }
+
+  .zanzibar-journey-scroll-sea {
+    opacity: 0.5;
   }
 }

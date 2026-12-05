@@ -32,27 +32,42 @@ export function ZanzibarHero({
   breadcrumbs: Crumb[];
   chips: string[];
   children?: ReactNode;
-  mood?: "lagoon" | "heritage" | "sunset" | "east";
+  mood?: "lagoon" | "heritage" | "sunset" | "east" | "journey" | "romance";
   secondaryLabel?: string;
   secondaryHref?: string;
 }) {
   const isHeritage = mood === "heritage";
+  const isJourney = mood === "journey";
+  const isRomance = mood === "romance";
+  const isThemed = isJourney || isRomance;
   return (
-    <header className={`relative isolate flex min-h-[88svh] items-end overflow-hidden ${isHeritage ? "bg-[var(--zn-midnight)]" : "bg-[var(--zn-ocean)]"} text-white`}>
+    <header data-zanzibar-hero-mood={mood} className={`relative isolate flex min-h-[88svh] items-end overflow-hidden ${isHeritage || isThemed ? "bg-[var(--zn-midnight)]" : "bg-[var(--zn-ocean)]"} text-white`}>
       <div className="absolute inset-0">
-        {/* IMAGE BRIEF: Wide Zanzibar coast or historic Stone Town scene with a clear focal point and calm light. */}
-        <SmartImage src={image} alt={imageAlt} sizes="100vw" fill priority className="object-cover" fallbackClassName={isHeritage ? "bg-gradient-to-br from-[var(--zn-clove)] via-[var(--zn-midnight)] to-[var(--zn-sand-deep)]" : "bg-gradient-to-br from-[var(--zn-lagoon)] via-[var(--zn-sand-deep)] to-[var(--zn-ocean)]"} />
+        {/* IMAGE BRIEF: Use a wide savannah-to-coast landscape for the journey mood, a quiet Zanzibar horizon for romance, or the relevant destination scene. */}
+        <SmartImage src={image} alt={imageAlt} sizes="100vw" fill priority className="object-cover" fallbackClassName={isJourney ? "bg-gradient-to-br from-[var(--journey-dust)] via-[var(--zn-sand-deep)] to-[var(--journey-sea)]" : isRomance ? "bg-gradient-to-br from-[var(--romance-rose)] via-[var(--romance-lantern)] to-[var(--zn-midnight)]" : isHeritage ? "bg-gradient-to-br from-[var(--zn-clove)] via-[var(--zn-midnight)] to-[var(--zn-sand-deep)]" : "bg-gradient-to-br from-[var(--zn-lagoon)] via-[var(--zn-sand-deep)] to-[var(--zn-ocean)]"} />
       </div>
-      <div aria-hidden="true" className={`absolute inset-0 ${isHeritage ? "bg-gradient-to-t from-[var(--zn-midnight)]/95 via-[var(--zn-midnight)]/55 to-black/20" : "bg-gradient-to-t from-[var(--zn-midnight)]/90 via-[var(--zn-ocean)]/35 to-[var(--zn-lagoon)]/10"}`} />
-      {isHeritage ? <div aria-hidden="true" className="zanzibar-lattice absolute inset-0 opacity-30" /> : <CausticsLayer className="zanzibar-caustic-animated max-[639px]:animate-none motion-reduce:animate-none" />}
-      {!isHeritage ? <DhowSail /> : null}
-      {!isHeritage ? <BubbleField /> : null}
+      <div aria-hidden="true" className={`absolute inset-0 ${isJourney ? "zanzibar-journey-hero-overlay" : isRomance ? "zanzibar-romance-hero-overlay" : isHeritage ? "bg-gradient-to-t from-[var(--zn-midnight)]/95 via-[var(--zn-midnight)]/55 to-black/20" : "bg-gradient-to-t from-[var(--zn-midnight)]/90 via-[var(--zn-ocean)]/35 to-[var(--zn-lagoon)]/10"}`} />
+      {isJourney ? <div aria-hidden="true" className="zanzibar-journey-particles">{Array.from({ length: 14 }, (_, index) => <span key={index} />)}</div> : null}
+      {isJourney ? <div aria-hidden="true" className="zanzibar-journey-bubbles">{Array.from({ length: 8 }, (_, index) => <span key={index} />)}</div> : null}
+      {isRomance ? <div aria-hidden="true" className="zanzibar-romance-petals">{Array.from({ length: 10 }, (_, index) => <span key={index} />)}</div> : null}
+      {isRomance ? (
+        <svg aria-hidden="true" viewBox="0 0 1200 240" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-[14%] z-10 h-40 w-full sm:h-52">
+          <path d="M0 150 C170 140 350 70 590 112" fill="none" stroke="#e4b675" strokeWidth="2" className="zanzibar-romance-line" />
+          <path d="M1200 150 C1030 140 850 70 610 112" fill="none" stroke="#e4b675" strokeWidth="2" className="zanzibar-romance-line" />
+          <circle cx="600" cy="112" r="13" fill="#f3ce91" className="zanzibar-romance-sun" />
+          <circle cx="600" cy="112" r="34" fill="#f3ce91" className="zanzibar-romance-glow" />
+        </svg>
+      ) : null}
+      {isHeritage ? <div aria-hidden="true" className="zanzibar-lattice absolute inset-0 opacity-30" /> : null}
+      {!isHeritage && !isThemed ? <CausticsLayer className="zanzibar-caustic-animated max-[639px]:animate-none motion-reduce:animate-none" /> : null}
+      {!isHeritage && !isThemed ? <DhowSail /> : null}
+      {!isHeritage && !isThemed ? <BubbleField /> : null}
       <HeroSignal />
       <Container className="relative z-20 w-full pb-28 pt-36 md:pb-32">
         <div className="max-w-4xl">
           <Breadcrumbs items={breadcrumbs} tone="light" className="mb-7" />
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--zn-saffron)]">She Roars Africa Safari · Zanzibar</p>
-          <h1 className="mt-4 max-w-4xl font-heading text-5xl leading-[1.03] text-white sm:text-6xl md:text-7xl">{title}</h1>
+          <h1 className={`mt-4 max-w-4xl font-heading text-5xl leading-[1.03] text-white sm:text-6xl md:text-7xl ${isRomance ? "zanzibar-romance-title" : ""}`}>{title}</h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-white/90 md:text-xl">{subtitle}</p>
           {chips.length ? <ul className="mt-6 flex flex-wrap gap-2">{chips.map((chip) => <li key={chip} className="rounded-full border border-white/35 bg-white/10 px-4 py-2 text-sm text-white backdrop-blur-sm">{chip}</li>)}</ul> : null}
           {children ? <div className="mt-8">{children}</div> : null}

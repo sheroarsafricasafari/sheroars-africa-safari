@@ -10,6 +10,7 @@ import type { ReactNode } from "react";
 import { ArrowRight, Clock3, LoaderCircle, LockKeyhole, Plus, Minus } from "lucide-react";
 import { getAllPackages } from "@/data";
 import { PACKAGES as kilimanjaroPackages } from "@/data/kilimanjaro-packages";
+import { ZANZIBAR_PACKAGES } from "@/data/zanzibar";
 import { siteConfig } from "@/data/site";
 import { getAllSerengetiPackages } from "@/lib/serengeti-packages";
 import { submitInquiry, type FormType, type InquiryPayload, type SubmitResult } from "@/lib/forms/submitInquiry";
@@ -24,6 +25,7 @@ const packages = [
   ...getAllPackages().map(({ slug, title }) => ({ slug, title })),
   ...getAllSerengetiPackages().map(({ slug, title }) => ({ slug, title })),
   ...kilimanjaroPackages.map(({ slug, name }) => ({ slug, title: name })),
+  ...ZANZIBAR_PACKAGES.map(({ slug, title }) => ({ slug, title })),
 ];
 const emptyValues: DefaultValues<InquiryFormValues> = {
   name: "", email: "", phone: "", country: "", interest: "", month: "", year: "2026",
@@ -285,7 +287,7 @@ export default function InquiryForm({ variant = "plan", initialValues, initialZa
             <ChoiceGroup label="I'm dreaming of" options={tripTypes} value={values.interest ?? ""} onChange={(value) => set("interest", value as string)} error={errorFor("interest")} />
             {isZanzibarTrip ? (
               <div className="grid gap-5 rounded-2xl border border-gold/40 bg-gold/5 p-4 sm:grid-cols-2">
-                <SelectField name="zanzibar-coast" label="Preferred Zanzibar coast (optional)" value={zanzibarCoast} onChange={setZanzibarCoast} options={["Any coast", "Stone Town", "Nungwi and Kendwa", "Paje and Jambiani", "A mix of coasts", "Not sure yet"].map((item) => ({ value: item, label: item }))} />
+                <SelectField name="zanzibar-coast" label="Preferred Zanzibar coast (optional)" value={zanzibarCoast} onChange={setZanzibarCoast} options={["Any coast", "Stone Town", "Nungwi and Kendwa", "Matemwe and Kigomani", "Paje and Jambiani", "A mix of coasts", "Not sure yet"].map((item) => ({ value: item, label: item }))} />
                 <SelectField name="zanzibar-combine-with" label="Combine Zanzibar with (optional)" value={zanzibarCombineWith} onChange={setZanzibarCombineWith} options={["No combination", "Safari", "Kilimanjaro", "Safari and Kilimanjaro", "Not sure yet"].map((item) => ({ value: item, label: item }))} />
               </div>
             ) : null}

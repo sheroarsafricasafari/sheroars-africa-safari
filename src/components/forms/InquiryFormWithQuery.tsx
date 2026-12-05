@@ -6,6 +6,7 @@ import { getAllPackages } from "@/data";
 import { PACKAGES as kilimanjaroPackages, type RouteSlug } from "@/data/kilimanjaro-packages";
 import { comboBySlug, comboPrice } from "@/data/kilimanjaro-combos";
 import { departureById, formatDepartureDate } from "@/data/kilimanjaro-group";
+import { ZANZIBAR_ACTIVITIES, ZANZIBAR_PACKAGES } from "@/data/zanzibar";
 import type { InquiryFormValues } from "@/types/inquiry";
 import InquiryForm from "./InquiryForm";
 
@@ -18,6 +19,7 @@ const packageSlugs = new Set([
   ...getAllPackages().map(({ slug }) => slug),
   ...getAllSerengetiPackages().map(({ slug }) => slug),
   ...kilimanjaroPackages.map(({ slug }) => slug),
+  ...ZANZIBAR_PACKAGES.map(({ slug }) => slug),
 ]);
 const routeNames: Record<RouteSlug, string> = {
   machame: "Machame",
@@ -46,6 +48,7 @@ export default function InquiryFormWithQuery() {
   const requestedCombination = (params.get("combine") ?? params.get("with"))?.toLowerCase();
   const zanzibarCoast = requestedArea === "stone-town" ? "Stone Town"
     : requestedArea === "north-coast" ? "Nungwi and Kendwa"
+      : requestedArea === "north-east" ? "Matemwe and Kigomani"
       : requestedArea === "east-coast" ? "Paje and Jambiani"
         : requestedArea === "zanzibar" ? "Any coast" : undefined;
   const zanzibarCombineWith = requestedCombination === "safari" ? "Safari"
@@ -79,6 +82,12 @@ export default function InquiryFormWithQuery() {
     const isMeruKilimanjaroCombo = params.get("combo") === "meru-kili";
     const combo = comboBySlug(params.get("combo") ?? "");
     const departure = departureById(params.get("departure") ?? "");
+    const zanzibarPackage = ZANZIBAR_PACKAGES.find(({ slug: packageSlug }) => packageSlug === slug);
+    const activitySlugs = [params.get("activity"), ...(params.get("activities") ?? "").split(",")]
+      .filter((slug): slug is string => Boolean(slug));
+    const selectedActivities = [...new Set(activitySlugs)]
+      .map((slug) => ZANZIBAR_ACTIVITIES.find((activity) => activity.slug === slug)?.title)
+      .filter((title): title is string => Boolean(title));
     const interest = type === "combo"
       ? (combo?.kind ?? (params.get("kind") === "zanzibar" ? "zanzibar" : "safari")) === "zanzibar" ? "Climb and Zanzibar" : "Climb and Safari"
       : type === "group" || type === "private" || kilimanjaroPackages.some(({ slug: packageSlug }) => packageSlug === slug) || type === "kilimanjaro"
@@ -86,8 +95,12 @@ export default function InquiryFormWithQuery() {
         : requestedDestination === "zanzibar" || type === "zanzibar"
           ? "Zanzibar Beach Escape"
         : packageSlugs.has(slug) || type === "safari" ? "Safari" : undefined;
-    const selectionMessage = departure
+    const selectionMessage = selectedActivities.length
+      ? `I am interested in these Zanzibar activities: ${selectedActivities.join(", ")}. Please help me plan them around my dates and coast.`
+      : departure
       ? `I am interested in the ${routeNames[departure.route]} 2027 group departure starting ${formatDepartureDate(departure.start, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}.`
+      : zanzibarPackage
+        ? `I am interested in the ${zanzibarPackage.title}. Please help me confirm the itinerary, accommodation and current price for my dates.`
       : isMeruKilimanjaroCombo
         ? "I am interested in combining a Mount Meru climb with a Kilimanjaro climb. Please advise on a suitable itinerary, rest days and current pricing."
       : combo
