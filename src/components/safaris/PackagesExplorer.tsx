@@ -16,7 +16,7 @@ type ExplorerPackage = SafariPackage | NgorongoroPackage | DayTripPackageListing
 type Filters = { q: string; duration: string; park: string[]; style: string; destination: string; sort: string };
 const durationOptions = ["All", "1 day", "2 days", "3 days", "4 to 5", "6 to 7", "8 or more"];
 const parkOptions = ["Serengeti", "Ngorongoro", "Tarangire", "Lake Manyara", "Zanzibar"];
-const styleOptions = ["Great Migration", "Women-Only", "Safari and Beach", "Short Safaris", "Day trip", "Overnight", "Culture", "Family", "Short stays", "Luxury", "Culture and walking", "After Kilimanjaro", "With the Serengeti"];
+const styleOptions = ["Great Migration", "Women-Only", "Safari and Beach", "Honeymoon", "Short Safaris", "Day trip", "Overnight", "Culture", "Family", "Photography", "Short stays", "Luxury", "Culture and walking", "Culture and nature", "After Kilimanjaro", "With the Serengeti"];
 const destinationOptions = ["All", "Ngorongoro", "Tarangire", "Lake Manyara"];
 const defaults: Filters = { q: "", duration: "All", park: [], style: "All", destination: "All", sort: "Recommended" };
 
@@ -90,10 +90,12 @@ function Explorer({ packages }: { packages: ExplorerPackage[] }) {
           : item.parks.some((park) => park.toLowerCase().includes(filters.destination.toLowerCase())));
       const matchesStyle = filters.style === "All" || (isNgorongoroPackage(item)
         ? item.collections.includes(filters.style) || item.style === filters.style
+          || filters.style === "Honeymoon" && (item.bestFor.some((reason) => /honeymoon|couple|romantic/i.test(reason)) || /honeymoon|romantic/i.test(item.style))
         : item.tags.includes(filters.style)
           || filters.style === "Great Migration" && item.tags.includes("Great Migration")
           || filters.style === "Women-Only" && item.tags.includes("Women-Only")
           || filters.style === "Safari and Beach" && item.tags.includes("Safari and Beach")
+          || filters.style === "Honeymoon" && (item.bestFor.some((reason) => /honeymoon|couple|romantic/i.test(reason)) || item.tags.some((tag) => /honeymoon|couple|romantic/i.test(tag)))
           || filters.style === "Short Safaris" && days <= 4);
       return matchesQuery && matchesDuration && matchesPark && matchesDestination && matchesStyle;
     });

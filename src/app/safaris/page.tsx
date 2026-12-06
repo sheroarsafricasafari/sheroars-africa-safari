@@ -19,6 +19,7 @@ import Marquee from "@/components/motion/Marquee";
 import SplitReveal from "@/components/motion/SplitReveal";
 import DrawPath from "@/components/motion/DrawPath";
 import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup";
+import { RelatedExperienceLinks } from "@/components/experiences/ExperienceComponents";
 import HeroSignal from "@/components/layout/HeroSignal";
 import { safariHub } from "@/data/safariHub";
 import { safaris } from "@/data/safaris";
@@ -232,6 +233,8 @@ export default function SafarisPage() {
           <FaqAccordion items={safariHub.hubFaqs} />
         </Container>
       </section>
+
+      <RelatedExperienceLinks />
 
       <CtaBanner
         eyebrow="YOUR NEXT CHAPTER"

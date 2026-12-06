@@ -188,6 +188,11 @@ export default function ComboPageTemplate({ kind, copy }: { kind: "safari" | "za
         { title: "Group departures", href: "/kilimanjaro/group-departures", description: "See fixed 2027 dates and group prices." },
         { title: "Private climbs", href: "/kilimanjaro/private-climbs", description: "Compare all private routes and itineraries." },
         { title: kind === "safari" ? "Safari packages" : "Zanzibar", href: kind === "safari" ? "/safaris/packages" : "/zanzibar", description: kind === "safari" ? "Browse Tanzania safari journeys." : "Explore Zanzibar stays and activities." },
+        ...(kind === "safari" ? [
+          { title: "Family safari planning", href: "/experiences/family-safaris", description: "Compare family considerations, routes and package ideas." },
+          { title: "Honeymoon safari ideas", href: "/experiences/honeymoon-and-romance", description: "Explore a romantic mainland safari before or after a climb." },
+          { title: "Photography safaris", href: "/experiences/photography-safaris", description: "Plan around light, wildlife viewing and photography needs." },
+        ] : []),
         { title: "Plan your safari", href: "/plan-your-safari", description: "Tell us what you want to experience." },
       ]} />
       <Container className="pb-10"><Link href="/kilimanjaro" className="inline-flex min-h-11 items-center gap-2 font-semibold text-terracotta underline">Back to Kilimanjaro <ArrowRight aria-hidden="true" size={16} /></Link></Container>

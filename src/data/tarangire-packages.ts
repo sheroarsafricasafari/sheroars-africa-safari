@@ -121,6 +121,7 @@ const standardPricing = (
 const tieredPricing = (
   priceFrom: number,
   tiers: NonNullable<PackagePricing["tiers"]>,
+  availabilityNote?: string,
 ): PackagePricing => ({
   currency: "USD",
   perPerson: true,
@@ -128,6 +129,7 @@ const tieredPricing = (
   tiers,
   priceFrom,
   note: estimateNote,
+  availabilityNote,
 });
 
 const packages: TarangirePackage[] = [
@@ -799,6 +801,200 @@ const packages: TarangirePackage[] = [
       keywords: ["northern circuit safari", "Tanzania safari packages", "Tarangire safari"],
     },
   },
+  {
+    slug: "serengeti-ndutu-calving-photography-safari",
+    name: "Serengeti Ndutu Calving Photography Safari",
+    shortName: "Ndutu Photography",
+    duration: "6 Days / 5 Nights",
+    days: 6,
+    nights: 5,
+    tagline: "Follow the light across Ndutu's short-grass plains.",
+    hook: "A seasonal photography-focused journey with dawn and late-afternoon drives around Ndutu. Wildlife, including calves and predators, may be present, but no sighting or event is guaranteed.",
+    bestFor: ["Photographers interested in the January to March season", "Wildlife enthusiasts", "Small private groups"],
+    style: "Private photographic 4x4, maximum three guests per vehicle",
+    accommodationSummary: "One night in Karatu and four nights in the Ndutu area, full board.",
+    highlights: [
+      "Three full photography days around Ndutu",
+      "Dawn and late-afternoon drives with a midday rest",
+      "Photographic vehicle with window seats and bean bags",
+      "A guide briefed to discuss light and photography priorities",
+    ],
+    itinerary: [
+      day(1, "Arusha to Karatu", "Arrival and briefing", actions(
+        ["Daytime", "Meet your guide in Arusha and drive toward Karatu. Journey time is indicative and depends on stops."],
+        ["Evening", "Discuss your photography goals, gear and daily routine over dinner."],
+      ), ["Lunch", "Dinner"], "Karatu area", "Arusha to Karatu", "About 3 to 4 hours"),
+      day(2, "Karatu to Ndutu", "Transfer and afternoon drive", actions(
+        ["Early morning", "Travel through the Ngorongoro Conservation Area highlands toward Ndutu, with stops as conditions allow."],
+        ["Afternoon", "Explore the short-grass plains in changing late-day light."],
+        ["Evening", "Dinner and overnight in the Ndutu area."],
+      ), ["Breakfast", "Lunch", "Dinner"], "Ndutu area", "Karatu to Ndutu", "About 4 to 5 hours with stops"),
+      day(3, "Ndutu photography day", "Dawn and late-day sessions", actions(
+        ["Around 06:00", "Depart near first light. Your guide follows wildlife movement and the day's conditions."],
+        ["Midday", "Return to camp to rest, review images and charge equipment."],
+        ["Late afternoon", "Head out again while the light is softer. Wildlife sightings vary."],
+      ), ["Breakfast", "Lunch", "Dinner"], "Ndutu area"),
+      day(4, "Ndutu photography day", "Dawn and late-day sessions", actions(
+        ["Around 06:00", "Begin with a dawn drive and discuss positioning and light with your guide."],
+        ["Midday", "Take a camp break for rest, image review and charging."],
+        ["Late afternoon", "Continue photography in the field before returning for dinner."],
+      ), ["Breakfast", "Lunch", "Dinner"], "Ndutu area"),
+      day(5, "Ndutu photography day", "Dawn and late-day sessions", actions(
+        ["Around 06:00", "Set out for a final full day around Ndutu. Herds and wildlife can move, so sightings are never promised."],
+        ["Midday", "Pause at camp to rest and back up photographs."],
+        ["Late afternoon", "Use the remaining light for landscapes and wildlife where conditions allow."],
+      ), ["Breakfast", "Lunch", "Dinner"], "Ndutu area"),
+      day(6, "Ndutu to Arusha", "Return journey", actions(
+        ["Morning", "Take a sunrise drive, have breakfast and begin the return journey."],
+        ["Daytime", "Drive to Arusha with comfort stops. The travel time is indicative."],
+        ["Afternoon", "Drop-off at your hotel or airport, subject to the confirmed plan."],
+      ), ["Breakfast", "Lunch"], "None", "Ndutu to Arusha", "About 7 to 8 hours with stops"),
+    ],
+    inclusions: [
+      "Private photographic 4x4 with pop-up roof, window seats and bean bags",
+      "Driver-guide briefed on photography priorities",
+      "Serengeti ecosystem and conservation-area fees listed in the confirmed itinerary",
+      "Five nights full-board accommodation according to the selected tier",
+      "Bottled water during game drives",
+      "Arusha pick-up and drop-off",
+    ],
+    exclusions: [
+      "International flights, visas and mandatory visitor health insurance",
+      "Personal travel insurance, tips, drinks, laundry and personal items",
+      "Camera equipment and camera insurance",
+      "A Ngorongoro Crater descent, which is not included in this itinerary",
+    ],
+    heroImage: "/images/safaris/4-day-tarangire-serengeti-ngorongoro.jpg",
+    heroAlt: "A photographer looking across an open Tanzania safari landscape",
+    cardImage: "/images/safaris/hub/serengeti.jpeg",
+    cardAlt: "Open Serengeti plains in warm evening light",
+    // MODELLED ESTIMATE: park and conservation fees, camp rates, flights, photographic vehicles (max 3 guests per vehicle) + margin of about 15 percent. TODO(REPLACE) with supplier costs. Park and crater fees change: confirm before launch.
+    pricing: tieredPricing(2290, {
+      comfort: {
+        high: { 1: 4060, 2: 2590, 4: 2590, 6: 2290 },
+        peak: { 1: 4360, 2: 2790, 4: 2790, 6: 2490 },
+      },
+      luxury: {
+        high: { 1: 6550, 2: 4250, 4: 4250, 6: 3950 },
+        peak: { 1: 7310, 2: 4760, 4: 4760, 6: 4460 },
+      },
+    }, "Not offered in the green season."),
+    seasonsNote: "Available in the high and peak seasons around January to March. Not offered in the green season. Ask us about other months.",
+    faqs: makeFaqs(
+      "How many people travel in each photographic vehicle?",
+      "The photographic vehicle is planned for a maximum of three guests, with two guests recommended. Groups of four or six travel in two vehicles.",
+    ),
+    gallery: galleryFor("serengeti-ndutu-photography"),
+    related: ["tarangire-silale-baobab-photography-safari"],
+    parks: ["Serengeti National Park", "Ngorongoro Conservation Area"],
+    tags: ["Photography", "Serengeti", "Ndutu", "Seasonal"],
+    pace: "Moderate",
+    maxGuestsPerVehicle: 3,
+    bestMonths: "January to March",
+    seo: {
+      title: "Ndutu Photography Safari, 6 Days",
+      description: "Plan six seasonal days in Ndutu with a photographic vehicle, dawn drives, a midday rest and prices by tier and group size.",
+      keywords: ["Ndutu photography safari", "Serengeti photography safari", "Tanzania wildlife photography"],
+    },
+  },
+  {
+    slug: "serengeti-migration-photography-safari",
+    name: "Serengeti Migration Photography Safari",
+    shortName: "Migration Photography",
+    duration: "7 Days / 6 Nights",
+    days: 7,
+    nights: 6,
+    tagline: "Make time for changing light in the northern Serengeti.",
+    hook: "A seven-day photography-focused route through Central and Northern Serengeti, with time in the Mara River area. Migration movement and river crossings are natural events and cannot be guaranteed.",
+    bestFor: ["Photographers interested in northern Serengeti", "Small private groups", "Travellers with flexible schedules"],
+    style: "Private photographic 4x4, maximum three guests per vehicle",
+    accommodationSummary: "One night in Karatu, two nights in Central Serengeti and three nights in Northern Serengeti, full board.",
+    highlights: [
+      "Time in Central and Northern Serengeti",
+      "Dawn and dusk photography sessions",
+      "Photographic vehicle with window seats and bean bags",
+      "Flexible time near river areas without promising a crossing",
+    ],
+    itinerary: [
+      day(1, "Arusha to Karatu", "Arrival and briefing", actions(
+        ["Daytime", "Drive from Arusha to Karatu. Travel time depends on stops and road conditions."],
+        ["Evening", "Meet your guide and discuss photography priorities over dinner."],
+      ), ["Lunch", "Dinner"], "Karatu area"),
+      day(2, "Karatu to Central Serengeti", "Highlands and afternoon drive", actions(
+        ["Morning", "Travel through the Ngorongoro highlands toward Central Serengeti, allowing time for stops."],
+        ["Afternoon", "Take a game drive around Seronera as conditions and light allow."],
+      ), ["Breakfast", "Lunch", "Dinner"], "Central Serengeti"),
+      day(3, "Central Serengeti", "Full photography day", actions(
+        ["Dawn", "Set out early for the cooler light and discuss possible compositions with your guide."],
+        ["Midday", "Pause for a meal and rest where the itinerary allows."],
+        ["Late afternoon", "Continue in Central Serengeti before returning to camp."],
+      ), ["Breakfast", "Lunch", "Dinner"], "Central Serengeti"),
+      day(4, "Central Serengeti to the north", "Transfer with game viewing", actions(
+        ["Morning", "Begin the northbound journey. Route and duration are indicative and need confirmation."],
+        ["Daytime", "Include game viewing along the way when conditions and park rules allow."],
+        ["Evening", "Arrive in Northern Serengeti for dinner and overnight."],
+      ), ["Breakfast", "Lunch", "Dinner"], "Northern Serengeti"),
+      day(5, "Northern Serengeti", "River area photography", actions(
+        ["Dawn", "Travel toward suitable viewing areas with your guide."],
+        ["Daytime", "Allow time to wait or explore other wildlife and landscapes. Crossings are not guaranteed."],
+        ["Dusk", "Return after the light fades, following park rules."],
+      ), ["Breakfast", "Lunch", "Dinner"], "Northern Serengeti"),
+      day(6, "Northern Serengeti", "Flexible photography day", actions(
+        ["Dawn", "Start early and adapt the route to current wildlife movement and light."],
+        ["Midday", "Rest at camp and review photographs."],
+        ["Late afternoon", "Continue with a second drive where conditions permit."],
+      ), ["Breakfast", "Lunch", "Dinner"], "Northern Serengeti"),
+      day(7, "Northern Serengeti to Arusha", "Flight and transfer", actions(
+        ["Morning", "Take a sunrise drive and breakfast."],
+        ["Daytime", "A light-aircraft flight to Arusha is planned; schedule and baggage rules require confirmation."],
+        ["Arrival", "Transfer to your hotel or airport as stated in the confirmed itinerary."],
+      ), ["Breakfast", "Lunch"], "None"),
+    ],
+    inclusions: [
+      "Private photographic 4x4 with pop-up roof, window seats and bean bags",
+      "Driver-guide briefed on photography priorities",
+      "Serengeti ecosystem and conservation-area fees listed in the confirmed itinerary",
+      "Six nights full-board accommodation according to the selected tier",
+      "One light-aircraft flight as stated in the confirmed itinerary",
+      "Bottled water and Arusha pick-up and drop-off",
+    ],
+    exclusions: [
+      "International flights, visas and mandatory visitor health insurance",
+      "Personal travel insurance, tips, drinks, laundry and personal items",
+      "Camera equipment and camera insurance",
+      "Any items not stated in the confirmed itinerary",
+    ],
+    heroImage: "/images/safaris/4-day-tarangire-serengeti-ngorongoro.jpg",
+    heroAlt: "A photographer viewing a broad savannah from a safari vehicle",
+    cardImage: "/images/safaris/hub/serengeti.jpeg",
+    cardAlt: "Serengeti plains beneath a bright sky",
+    // MODELLED ESTIMATE: park and conservation fees, camp rates, flights, photographic vehicles (max 3 guests per vehicle) + margin of about 15 percent. TODO(REPLACE) with supplier costs. Park and crater fees change: confirm before launch.
+    pricing: tieredPricing(4360, {
+      comfort: {
+        peak: { 1: 6730, 2: 4650, 4: 4650, 6: 4360 },
+      },
+      luxury: {
+        peak: { 1: 10800, 2: 7370, 4: 7370, 6: 7070 },
+      },
+    }, "Peak season only."),
+    seasonsNote: "Peak season only, July to October. Ask us about other months and confirm flight schedules and baggage rules before booking.",
+    faqs: makeFaqs(
+      "Can you guarantee a Mara River crossing?",
+      "No. Herd movement and river crossings depend on natural conditions and cannot be timed or guaranteed.",
+    ),
+    gallery: galleryFor("serengeti-migration-photography"),
+    related: ["tarangire-silale-baobab-photography-safari"],
+    parks: ["Serengeti National Park", "Ngorongoro Conservation Area"],
+    tags: ["Photography", "Serengeti", "Great Migration", "Seasonal"],
+    pace: "Active",
+    maxGuestsPerVehicle: 3,
+    bestMonths: "July to October",
+    seo: {
+      title: "Serengeti Migration Photography Safari, 7 Days",
+      description: "Plan seven peak-season days in Central and Northern Serengeti with a photographic vehicle and flexible time for wildlife photography.",
+      keywords: ["Serengeti migration photography", "Tanzania photographic safari", "Mara River photography"],
+    },
+  },
 ];
 
 export const tarangirePackages = packages.map((item) => tarangirePackageSchema.parse(item));
@@ -834,9 +1030,23 @@ export function getPackagePrice(
   tier: PackageTier,
   season: PackageSeason,
   group: PackageGroupSize,
+  pickup: "moshi" | "arusha" = "moshi",
 ): number {
+  const price = getPackagePriceIfAvailable(item, tier, season, group, pickup);
+  if (price === null) throw new Error(`No ${season} season pricing for ${item.slug}`);
+  return price;
+}
+
+export function getPackagePriceIfAvailable(
+  item: { slug: string; pricing: PackagePricing },
+  tier: PackageTier,
+  season: PackageSeason,
+  group: PackageGroupSize,
+  pickup: "moshi" | "arusha" = "moshi",
+): number | null {
+  if (item.pricing.standardByPickup) return item.pricing.standardByPickup[pickup][group];
   if (item.pricing.standard) return item.pricing.standard[group];
-  if (item.pricing.tiers) return item.pricing.tiers[tier][season][group];
+  if (item.pricing.tiers) return item.pricing.tiers[tier][season]?.[group] ?? null;
   throw new Error(`Missing pricing table for ${item.slug}`);
 }
 

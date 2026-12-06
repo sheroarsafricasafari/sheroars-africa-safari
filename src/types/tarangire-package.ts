@@ -25,10 +25,17 @@ const groupPricesSchema = z.object({
   6: z.number().int().positive(),
 });
 
+const pickupPricesSchema = z.object({
+  moshi: groupPricesSchema,
+  arusha: groupPricesSchema,
+});
+
 const priceMatrixSchema = z.object({
-  low: groupPricesSchema,
-  high: groupPricesSchema,
-  peak: groupPricesSchema,
+  low: groupPricesSchema.optional(),
+  high: groupPricesSchema.optional(),
+  peak: groupPricesSchema.optional(),
+}).refine((prices) => Object.values(prices).some(Boolean), {
+  message: "Tiered pricing must include at least one available season.",
 });
 
 export const packagePricingSchema = z.object({
@@ -36,14 +43,16 @@ export const packagePricingSchema = z.object({
   perPerson: z.literal(true),
   basis: z.literal("sharing"),
   standard: groupPricesSchema.optional(),
+  standardByPickup: pickupPricesSchema.optional(),
   tiers: z.object({
     comfort: priceMatrixSchema,
     luxury: priceMatrixSchema,
   }).optional(),
   priceFrom: z.number().int().positive(),
   note: z.string().min(1),
-}).refine((pricing) => Boolean(pricing.standard) !== Boolean(pricing.tiers), {
-  message: "Pricing must define either standard rates or comfort and luxury tiers.",
+  availabilityNote: z.string().min(1).optional(),
+}).refine((pricing) => [pricing.standard, pricing.standardByPickup, pricing.tiers].filter(Boolean).length === 1, {
+  message: "Pricing must define exactly one standard, pick-up-based, or tiered rate table.",
 });
 
 const itineraryDaySchema = z.object({

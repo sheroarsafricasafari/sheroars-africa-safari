@@ -62,7 +62,7 @@ const comparisonRows = [
   { label: "Distance from Arusha", values: publishedTrips.map((trip) => trip.comparison.distance) },
   { label: "Drive time", values: publishedTrips.map((trip) => trip.comparison.driveTime) },
   { label: "Length of day", values: publishedTrips.map((trip) => trip.tripLength) },
-  { label: "What you may see", values: publishedTrips.map((trip) => trip.comparison.wildlife) },
+  { label: "Highlights", values: publishedTrips.map((trip) => trip.comparison.wildlife) },
   { label: "Special activity", values: publishedTrips.map((trip) => trip.comparison.activity) },
   { label: "Crowds", values: publishedTrips.map((trip) => trip.comparison.crowds) },
   { label: "How tiring", values: publishedTrips.map((trip) => `${trip.comparison.tiring}: ${trip.difficulty === "High" ? "expect an early start and a long day." : trip.difficulty === "Medium" ? "includes a guided walk as well as a drive." : "a shorter drive with a gentle pace."}`) },
@@ -353,6 +353,9 @@ export default function DayTripsPage() {
           <h2 className="font-heading text-2xl text-earth">Useful planning links</h2>
           <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm">
             <li><Link href="/safaris/packages" className="font-semibold text-terracotta underline">All safari packages</Link></li>
+            <li><Link href="/experiences/family-safaris" className="font-semibold text-terracotta underline">Family safari planning</Link></li>
+            <li><Link href="/experiences/honeymoon-and-romance" className="font-semibold text-terracotta underline">Honeymoon safari ideas</Link></li>
+            <li><Link href="/experiences/photography-safaris" className="font-semibold text-terracotta underline">Photography safari planning</Link></li>
             <li><Link href="/plan-your-safari" className="font-semibold text-terracotta underline">Plan a custom safari</Link></li>
             <li><Link href="/book" className="font-semibold text-terracotta underline">Request a written quote</Link></li>
             <li><Link href="/travel-guide/tipping-guide" className="font-semibold text-terracotta underline">Safari tipping guide</Link></li>

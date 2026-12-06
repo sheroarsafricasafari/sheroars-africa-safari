@@ -8,6 +8,7 @@ export const DAY_TRIPS_LAST_REVIEWED = "December 2026";
 export const DAY_TRIPS = [
   {
     slug: "ngorongoro-crater",
+    kind: "wildlife",
     title: "Ngorongoro Crater Day Trip",
     shortTitle: "Ngorongoro Crater",
     route: "/day-trips/ngorongoro-crater",
@@ -45,6 +46,7 @@ export const DAY_TRIPS = [
   },
   {
     slug: "lake-manyara",
+    kind: "wildlife",
     title: "Lake Manyara Day Safari",
     shortTitle: "Lake Manyara",
     route: "/day-trips/lake-manyara",
@@ -83,6 +85,7 @@ export const DAY_TRIPS = [
   },
   {
     slug: "tarangire",
+    kind: "wildlife",
     title: "Tarangire Day Safari",
     shortTitle: "Tarangire",
     route: "/safaris/packages/tarangire-day-safari",
@@ -120,6 +123,7 @@ export const DAY_TRIPS = [
   },
   {
     slug: "arusha-national-park",
+    kind: "nature",
     title: "Arusha National Park Day Trip",
     shortTitle: "Arusha National Park",
     route: "/day-trips/arusha-national-park",
@@ -156,6 +160,117 @@ export const DAY_TRIPS = [
       { time: "16:00", title: "Return to Arusha", description: "Leave the park and travel back to your hotel. Traffic can affect arrival time." },
     ],
   },
+  {
+    slug: "materuni-waterfalls-and-coffee",
+    kind: "nature-culture",
+    title: "Materuni Waterfall and Coffee Tour",
+    shortTitle: "Materuni",
+    route: "/day-trips/materuni-waterfalls-and-coffee",
+    packageSlug: "materuni-waterfall-and-coffee-half-day",
+    published: true,
+    parkSlug: "materuni-village",
+    // TODO(CONFIRM): verify the waterfall trail, driving time and waterfall height before launch.
+    driveFromArusha: "Arusha transfer supplement",
+    tripLength: "About 6 to 7 hours door to door",
+    startTime: "About 07:30",
+    returnTime: "About 15:30 to 16:30",
+    difficulty: "Medium",
+    bestFor: ["Active families", "Coffee lovers", "Kilimanjaro rest days"],
+    wildlifeHeadline: "Forest plants, birds and farming plots rather than a wildlife safari.",
+    priceFromRef: "materuni-waterfall-and-coffee-half-day",
+    comparison: {
+      distance: "Materuni is near Moshi on the lower slopes of Kilimanjaro.",
+      driveTime: "Arusha transfers take longer; Moshi transfers are shorter.",
+      wildlife: "Birds and forest plants around the waterfall; livestock and farming plots in the village.",
+      activity: "A waterfall hike, coffee-making and a village meal.",
+      crowds: "The pace depends on trail conditions and village arrangements.",
+      tiring: "Medium",
+    },
+    cardSummary: "Walk through banana and coffee plots below Kilimanjaro, reach a waterfall and take part in a village coffee ceremony. Moshi and Arusha pick-up options are priced separately.",
+    highlights: ["Waterfall hike", "Chagga coffee ceremony", "Banana and coffee plots"],
+    image: "/images/day-trips/materuni-waterfalls.jpg",
+    imageAlt: "Green Materuni slopes and a waterfall below Kilimanjaro",
+    clockStops: [
+      { time: "07:30", title: "Moshi or Arusha pick-up", description: "The start time is earlier for guests travelling from Arusha." },
+      { time: "09:15", title: "Village briefing", description: "Meet the local guide and walk through the farming plots." },
+      { time: "09:45", title: "Waterfall hike", description: "Follow the steep, uneven trail at a pace suited to the group." },
+      { time: "11:45", title: "Coffee ceremony", description: "Husk, roast, pound and brew coffee before lunch." },
+    ],
+  },
+  {
+    slug: "lake-duluti-canoeing",
+    kind: "nature",
+    title: "Lake Duluti Canoeing",
+    shortTitle: "Lake Duluti",
+    route: "/day-trips/lake-duluti-canoeing",
+    packageSlug: "lake-duluti-canoe-and-forest-walk",
+    published: true,
+    parkSlug: "lake-duluti",
+    // TODO(CONFIRM): verify the lake's protected status and exact local transfer time.
+    driveFromArusha: "A short drive from central Arusha",
+    tripLength: "Half day, about 4 to 5 hours",
+    startTime: "About 08:30",
+    returnTime: "About 14:00 to 15:00",
+    difficulty: "Low",
+    bestFor: ["Families", "Birders", "Couples", "Gentle rest days"],
+    wildlifeHeadline: "Forest birds, monkeys and butterflies around a calm crater lake.",
+    priceFromRef: "lake-duluti-canoe-and-forest-walk",
+    comparison: {
+      distance: "Lake Duluti is on the eastern edge of Arusha.",
+      driveTime: "A short drive from central Arusha.",
+      wildlife: "Look for kingfishers, herons, monkeys and butterflies.",
+      activity: "A guided canoe paddle and shaded forest walk.",
+      crowds: "Usually quieter early in the morning.",
+      tiring: "Low",
+    },
+    cardSummary: "A quiet lake outing close to Arusha combines a canoe with a guide, birdwatching and a shaded forest walk. It is a gentle experience, not a big wildlife safari.",
+    highlights: ["Calm canoe paddle", "Forest birds and monkeys", "Shaded walking"],
+    image: "/images/day-trips/lake-duluti.jpg",
+    imageAlt: "Forest reflected in the still water of Lake Duluti",
+    clockStops: [
+      { time: "08:30", title: "Arusha pick-up", description: "Meet the guide for the short transfer to the lake." },
+      { time: "09:30", title: "Canoe paddle", description: "Paddle along the forest edge with a guide nearby." },
+      { time: "11:00", title: "Forest walk", description: "Walk on the shore and look for birds and monkeys." },
+      { time: "13:30", title: "Return to Arusha", description: "Leave after lunch and free time." },
+    ],
+  },
+  {
+    slug: "maasai-boma-cultural-tour",
+    kind: "culture",
+    title: "Maasai Boma Cultural Tour",
+    shortTitle: "Maasai Boma",
+    route: "/day-trips/maasai-boma-cultural-tour",
+    packageSlug: "maasai-boma-cultural-visit",
+    published: true,
+    parkSlug: "maasai-boma-near-arusha",
+    // TODO(CONFIRM): verify the actual host area and host arrangement before publishing.
+    driveFromArusha: "Countryside location near Arusha",
+    tripLength: "Half day, about 3 to 4 hours",
+    startTime: "About 08:30",
+    returnTime: "About 14:30 to 15:30",
+    difficulty: "Low",
+    bestFor: ["Curious, respectful travellers", "Small families", "Cultural interest"],
+    wildlifeHeadline: "Livestock and grazing landscapes, with the visit focused on people and daily life.",
+    priceFromRef: "maasai-boma-cultural-visit",
+    comparison: {
+      distance: "The exact countryside location depends on the host arrangement.",
+      driveTime: "Allow roughly one hour to the visit area, subject to confirmation.",
+      wildlife: "Look at livestock and the wider grazing landscape, not staged wildlife encounters.",
+      activity: "A hosted homestead visit, craft moment and respectful conversation.",
+      crowds: "Small groups and advance arrangements keep the visit measured.",
+      tiring: "Low",
+    },
+    cardSummary: "Meet a Maasai host family by advance arrangement and learn about the boma, livestock, craft and daily life. Photo rules and the fee are explained before the visit.",
+    highlights: ["Small-group homestead visit", "Conversation with a local guide", "Clear photo and purchase rules"],
+    image: "/images/day-trips/maasai-boma.jpg",
+    imageAlt: "Red earth and an open Maasai grazing landscape near Arusha",
+    clockStops: [
+      { time: "08:30", title: "Arusha pick-up", description: "Meet the guide and hear the practical etiquette briefing." },
+      { time: "10:00", title: "Host welcome", description: "Repeat the fee and photo rules before entering the boma." },
+      { time: "10:30", title: "Homestead visit", description: "Talk about housing, livestock and daily life." },
+      { time: "12:45", title: "Return to Arusha", description: "Leave after the agreed craft, conversation and farewell." },
+    ],
+  },
 ] as const;
 
 export type DayTripRecord = (typeof DAY_TRIPS)[number];
@@ -182,6 +297,7 @@ export function getDayTripItinerary(item: DayTripPackage) {
 
 export type DayTripCardData = {
   slug: string;
+  kind: "wildlife" | "nature" | "culture" | "nature-culture";
   title: string;
   route: string;
   packageSlug: string;
@@ -201,6 +317,7 @@ export function getDayTripCards(): DayTripCardData[] {
     if (!item) throw new Error(`Missing package data for published day trip "${trip.slug}" (${trip.packageSlug}).`);
     return {
       slug: trip.slug,
+      kind: trip.kind,
       title: trip.title,
       route: trip.route,
       packageSlug: trip.packageSlug,

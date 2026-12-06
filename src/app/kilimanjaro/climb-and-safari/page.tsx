@@ -28,6 +28,7 @@ const copy: ComboPageCopy = {
   ],
   faqItems: [
     { question: "How do I recover after the climb before the safari?", answer: "Every itinerary includes a recovery night after the climb before the safari starts. Let us know if you would like to add another rest day." },
+    { question: "Can I add a gentle rest-day experience instead of a second safari day?", answer: "Yes. Materuni, Lake Duluti and a Maasai boma visit can be discussed as recovery-day options, subject to your energy and the route. The walking sections should suit how you feel after the climb." },
     { question: "Can I climb first and go on safari afterwards?", answer: "Yes. These combinations are planned with the climb first, followed by recovery and then the safari." },
     { question: "Which safari combination is right for me?", answer: "The three options differ in route, trip length and the parks included. Compare the itinerary cards, then tell us your available days, preferred tier and wildlife priorities." },
     { question: "Can I include the Serengeti?", answer: "The longer safari combination includes a Serengeti stay. Flights and exact routing are confirmed in the written quote." },

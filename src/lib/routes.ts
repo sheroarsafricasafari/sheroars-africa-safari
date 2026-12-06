@@ -5,6 +5,7 @@ import { tarangirePackages } from "@/data/tarangire-packages";
 import { lakeManyaraPackages } from "@/data/lake-manyara-packages";
 import { DAY_TRIP_PACKAGES } from "@/data/day-trip-packages";
 import { DAY_TRIPS } from "@/data/day-trips";
+import { EXPERIENCES } from "@/data/experiences";
 
 export type RouteDefinition = {
   path: string;
@@ -46,8 +47,7 @@ const staticPaths = [
   "/day-trips/chemka-hot-springs", "/day-trips/lake-duluti-canoeing", "/day-trips/lake-manyara",
   "/day-trips/maasai-boma-cultural-tour", "/day-trips/materuni-waterfalls-and-coffee",
   "/day-trips/mto-wa-mbu-village-tour", "/day-trips/ngorongoro-crater", "/day-trips/tarangire",
-  "/experiences", "/experiences/cultural-experiences", "/experiences/family-safaris",
-  "/experiences/honeymoon-and-romance", "/experiences/luxury-safaris", "/experiences/photography-safaris",
+  "/experiences", "/experiences/cultural-experiences", "/experiences/luxury-safaris",
   "/travel-guide", "/travel-guide/best-time-to-visit", "/travel-guide/climate-and-seasons",
   "/travel-guide/getting-to-tanzania", "/travel-guide/health-and-vaccinations",
   "/travel-guide/packing-list", "/travel-guide/safety-for-women-travelers",
@@ -61,6 +61,7 @@ const staticPaths = [
   ...DAY_TRIP_PACKAGES.map(({ slug }) => `/safaris/packages/${slug}`),
   ...DAY_TRIPS.map(({ route }) => route),
   ...serengetiPackages.map(({ slug }) => `/safaris/serengeti/packages/${slug}`),
+  ...EXPERIENCES.filter(({ published }) => published).map(({ route }) => route),
 ];
 
 const sections: [string, string][] = [
@@ -108,6 +109,8 @@ const titleOverrides: Record<string, string> = {
 
 function humanize(path: string) {
   if (titleOverrides[path]) return titleOverrides[path];
+  const experienceTitle = EXPERIENCES.find(({ route }) => route === path)?.title;
+  if (experienceTitle) return experienceTitle;
   const packageTitle = safaris.find(({ slug }) => path === `/safaris/packages/${slug}`)?.title;
   if (packageTitle) return packageTitle;
   const ngorongoroPackageTitle = ngorongoroPackages.find(({ slug }) => path === `/safaris/packages/${slug}`)?.title;

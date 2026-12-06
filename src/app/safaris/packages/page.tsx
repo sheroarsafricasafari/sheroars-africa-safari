@@ -23,6 +23,7 @@ import { PACKAGES } from "@/data/kilimanjaro-packages";
 import { siteConfig } from "@/data/site";
 import { buildBreadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import KilimanjaroExtensionCards from "@/components/kilimanjaro/combo/KilimanjaroExtensionCards";
+import { photographyPackageListings } from "@/data/experiences";
 
 const description = "Browse Tanzania safari packages and Kilimanjaro climbs, including Lake Manyara, Tarangire and Ngorongoro journeys. Compare routes, lengths and travel styles.";
 const tarangireSlugs = new Set(tarangirePackages.map((item) => item.slug));
@@ -31,6 +32,7 @@ const packageCatalog = [
     new Map([...safaris, ...ngorongoroPackages].map((item) => [item.slug, item])).values(),
   ).filter((item) => !tarangireSlugs.has(item.slug)),
   ...getDayTripPackageListings(),
+  ...photographyPackageListings,
 ];
 const sharedInclusions = [
   "Airport pick-up and drop-off", // TODO(CONFIRM): confirm service on all packages.
@@ -109,6 +111,11 @@ export default function SafariPackagesPage() {
           <h1 className="mt-3 max-w-4xl font-heading text-5xl leading-tight text-white sm:text-6xl"><SplitReveal text="Find Your Perfect Safari" /></h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-cream/90">Every package is a starting point. We tailor dates, pace, accommodation and activities to you.</p>
           <div className="mt-6 flex flex-wrap gap-2">{["Private and group options", "Tailor-made"].map((item) => <span key={item} className="rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm backdrop-blur-md">{item}</span>)}</div>
+          <nav aria-label="Explore by traveller type" className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-white">
+            <Link href="/experiences/family-safaris" className="underline decoration-gold underline-offset-4">Family safari planning</Link>
+            <Link href="/experiences/honeymoon-and-romance" className="underline decoration-gold underline-offset-4">Honeymoon safari ideas</Link>
+            <Link href="/experiences/photography-safaris" className="underline decoration-gold underline-offset-4">Photography safari planning</Link>
+          </nav>
         </Container>
       </section>
 

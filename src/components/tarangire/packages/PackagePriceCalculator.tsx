@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/data/site";
-import { getPackagePrice, getPackageSeason, parsePackageGroupSize, parsePackageMonth } from "@/data/tarangire-packages";
+import { getPackagePriceIfAvailable, getPackageSeason, parsePackageGroupSize, parsePackageMonth } from "@/data/tarangire-packages";
 import useReducedMotionPreference from "@/components/motion/useReducedMotionPreference";
 import { packageMonths, packageSeasons, packageTiers, type PackageGroupSize, type PackageMonth, type PackagePricing, type PackageSeason, type PackageTier } from "@/types/tarangire-package";
 
@@ -39,13 +39,18 @@ export default function PackagePriceCalculator({
   const [tier, setTier] = useState<PackageTier>("comfort");
   const [month, setMonth] = useState<PackageMonth>(7);
   const [group, setGroup] = useState<PackageGroupSize | "7plus">(2);
+  const [pickup, setPickup] = useState<"moshi" | "arusha">("moshi");
   const reducedMotion = useReducedMotionPreference();
   const season = seasonByMonth?.[month] ?? getPackageSeason(month);
-  const price = group === "7plus" ? null : getPackagePrice(item, tier, season, group);
+  const price = group === "7plus" ? null : getPackagePriceIfAvailable(item, tier, season, group, pickup);
+  const seasonUnavailable = group !== "7plus" && item.pricing.tiers
+    ? price === null
+    : false;
   const monthLabel = packageMonths.find((entry) => entry.value === month)?.label ?? "July";
   const query = new URLSearchParams({
     package: item.slug,
     tier: item.pricing.standard ? "standard" : tier,
+    ...(item.pricing.standardByPickup ? { pickup } : {}),
     month: monthLabel,
     groupSize: String(group === "7plus" ? 7 : group),
     travelers: String(group === "7plus" ? 7 : group),
@@ -60,6 +65,29 @@ export default function PackagePriceCalculator({
     <div className="rounded-3xl border border-earth/10 bg-white p-5 shadow-card sm:p-8">
       <div className="grid gap-6 lg:grid-cols-[1fr_0.9fr]">
         <div className="space-y-5">
+          {item.pricing.standardByPickup ? (
+            <fieldset>
+              <legend className="mb-2 text-sm font-semibold text-earth">Pick-up from</legend>
+              <div className="inline-flex rounded-full border border-earth/15 bg-cream p-1">
+                {([
+                  { value: "moshi", label: "Moshi" },
+                  { value: "arusha", label: "Arusha" },
+                ] as const).map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    aria-pressed={pickup === option.value}
+                    onClick={() => setPickup(option.value)}
+                    className={`min-h-11 rounded-full px-5 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta ${
+                      pickup === option.value ? "bg-forest text-white" : "text-earth hover:text-terracotta"
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          ) : null}
           {item.pricing.tiers ? (
             <fieldset>
               <legend className="mb-2 text-sm font-semibold text-earth">Accommodation style</legend>
@@ -80,7 +108,7 @@ export default function PackagePriceCalculator({
               </div>
             </fieldset>
           ) : null}
-          <label className="grid gap-2 text-sm font-semibold text-earth">
+          {item.pricing.tiers ? <label className="grid gap-2 text-sm font-semibold text-earth">
             Travel month
             <select
               value={month}
@@ -92,7 +120,7 @@ export default function PackagePriceCalculator({
             >
               {packageMonths.map((entry) => <option key={entry.value} value={entry.value}>{entry.label}</option>)}
             </select>
-          </label>
+          </label> : null}
           <label className="grid gap-2 text-sm font-semibold text-earth">
             Travellers
             <select
@@ -111,10 +139,10 @@ export default function PackagePriceCalculator({
               <option value="7plus">7 or more, ask us</option>
             </select>
           </label>
-          <p className="text-sm leading-6 text-muted">Month selection gives an estimate. Exact dates determine the final season and confirmed quote.</p>
+          {item.pricing.tiers ? <p className="text-sm leading-6 text-muted">Month selection gives an estimate. Exact dates determine the final season and confirmed quote.</p> : null}
         </div>
         <div className="flex flex-col justify-center rounded-2xl bg-forest p-5 text-cream sm:p-7">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold">{seasonLabels[season]} · {monthLabel}</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold">{item.pricing.tiers ? `${seasonLabels[season]} · ${monthLabel}` : "Modelled estimate"}</p>
           {group !== "7plus" && price !== null ? (
             <>
               <p className="mt-4 text-sm text-cream/75">{finalRates ? "Price per person sharing" : "Estimated price per person"}</p>
@@ -123,11 +151,13 @@ export default function PackagePriceCalculator({
             </>
           ) : (
             <>
-              <p className="mt-4 font-heading text-3xl text-white">Travelling with 7 or more?</p>
-              <p className="mt-2 text-sm leading-6 text-cream/75">Ask us for a group quote and vehicle plan.</p>
+              <p className="mt-4 font-heading text-3xl text-white">{seasonUnavailable ? item.pricing.availabilityNote ?? "This package is not offered in this season." : "Travelling with 7 or more?"}</p>
+              <p className="mt-2 text-sm leading-6 text-cream/75">{seasonUnavailable ? "Choose an available season or ask us to discuss other dates." : "Ask us for a group quote and vehicle plan."}</p>
             </>
           )}
-          <p className="mt-4 text-xs leading-5 text-cream/75">Includes the private 4x4, guide, listed park fees, and accommodation and meals shown in the itinerary.</p>
+          <p className="mt-4 text-xs leading-5 text-cream/75">{item.pricing.standardByPickup
+            ? `Estimate includes the private vehicle, guide, listed activity and meal costs, and ${pickup === "moshi" ? "Moshi" : "Arusha"} pick-up.`
+            : "Includes the private 4x4, guide, listed park fees, and accommodation and meals shown in the itinerary."}</p>
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             <Link href={quoteHref} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-gold px-4 text-sm font-bold text-earth hover:bg-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-cream">
               Request this price <ArrowRight aria-hidden="true" size={16} />
@@ -138,29 +168,57 @@ export default function PackagePriceCalculator({
           </div>
         </div>
       </div>
-      <div className="mt-8 overflow-x-auto rounded-2xl border border-earth/10">
-        <table className="w-full min-w-[560px] text-left text-sm">
-          <caption className="sr-only">{finalRates ? "Price per person sharing" : "Estimated per-person prices"} by season and group size</caption>
-          <thead className="bg-sand text-earth">
-            <tr>
-              <th scope="col" className="px-4 py-3">Season</th>
-              {groups.map((option) => <th key={option.value} scope="col" className="px-4 py-3">{option.label}</th>)}
-            </tr>
-          </thead>
-          <tbody>
-            {packageSeasons.map((seasonName) => (
-              <tr key={seasonName} className="border-t border-earth/10">
-                <th scope="row" className="px-4 py-3 font-semibold text-earth">{seasonLabels[seasonName]}</th>
-                {groups.map((option) => (
-                  <td key={option.value} className="px-4 py-3 text-muted">
-                    {currency(getPackagePrice(item, tier, seasonName, option.value))}
-                  </td>
-                ))}
+      {item.pricing.tiers ? (
+        <div className="mt-8 overflow-x-auto rounded-2xl border border-earth/10">
+          <table className="w-full min-w-[560px] text-left text-sm">
+            <caption className="sr-only">{finalRates ? "Price per person sharing" : "Estimated per-person prices"} by season and group size</caption>
+            <thead className="bg-sand text-earth">
+              <tr>
+                <th scope="col" className="px-4 py-3">Season</th>
+                {groups.map((option) => <th key={option.value} scope="col" className="px-4 py-3">{option.label}</th>)}
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {packageSeasons.map((seasonName) => (
+                <tr key={seasonName} className="border-t border-earth/10">
+                  <th scope="row" className="px-4 py-3 font-semibold text-earth">{seasonLabels[seasonName]}</th>
+                  {groups.map((option) => {
+                    const seasonPrice = getPackagePriceIfAvailable(item, tier, seasonName, option.value, pickup);
+                    return <td key={option.value} className="px-4 py-3 text-muted">{seasonPrice === null ? "Not offered" : currency(seasonPrice)}</td>;
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <div className="mt-8 overflow-x-auto rounded-2xl border border-earth/10">
+          <table className="w-full min-w-[560px] text-left text-sm">
+            <caption className="sr-only">Estimated price per person sharing by group size</caption>
+            <thead className="bg-sand text-earth">
+              <tr>
+                {item.pricing.standardByPickup ? <th scope="col" className="px-4 py-3">Pick-up</th> : <th scope="col" className="px-4 py-3">Package</th>}
+                {groups.map((option) => <th key={option.value} scope="col" className="px-4 py-3">{option.label}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {item.pricing.standardByPickup ? (
+                (["moshi", "arusha"] as const).map((pickupOption) => (
+                  <tr key={pickupOption} className="border-t border-earth/10">
+                    <th scope="row" className="px-4 py-3 font-semibold capitalize text-earth">{pickupOption}</th>
+                    {groups.map((option) => <td key={option.value} className="px-4 py-3 text-muted">{currency(getPackagePrice(item, tier, season, option.value, pickupOption))}</td>)}
+                  </tr>
+                ))
+              ) : (
+                <tr className="border-t border-earth/10">
+                  <th scope="row" className="px-4 py-3 font-semibold text-earth">{item.name}</th>
+                  {groups.map((option) => <td key={option.value} className="px-4 py-3 text-muted">{currency(getPackagePrice(item, tier, season, option.value, pickup))}</td>)}
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      )}
       <p className="mt-4 text-xs leading-5 text-muted">
         {finalRates
           ? "Price per person sharing. Your written quote confirms the final amount. Solo prices include the single supplement."

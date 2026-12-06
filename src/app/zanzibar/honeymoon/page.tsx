@@ -166,6 +166,7 @@ export default function ZanzibarHoneymoonPage() {
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link href="/zanzibar/packages#zanzibar-honeymoon-escape" className="inline-flex min-h-11 items-center rounded-full bg-[var(--zn-ocean)] px-5 font-semibold text-white underline-offset-4 hover:underline">See the Honeymoon Escape package</Link>
                 <Link href="/zanzibar/safari-and-beach" className="inline-flex min-h-11 items-center rounded-full border border-[var(--zn-ocean)]/30 px-5 font-semibold text-[var(--zn-ocean)] underline-offset-4 hover:underline">Plan safari and beach together</Link>
+                <Link href="/experiences/honeymoon-and-romance" className="inline-flex min-h-11 items-center rounded-full border border-[var(--zn-ocean)]/30 px-5 font-semibold text-[var(--zn-ocean)] underline-offset-4 hover:underline">Plan the mainland honeymoon safari</Link>
               </div>
             </div>
             <ZanzibarFactStrip facts={[

@@ -87,6 +87,9 @@ const combinedTrips = [
   { title: "Kilimanjaro plus Safari", href: "/kilimanjaro/climb-and-safari", image: "/images/kilimanjaro/combine-safari.webp", alt: "Safari vehicle looking across the open Tanzanian plains", text: "Trade boots for a safari vehicle and see the wildlife of the northern circuit." },
   { title: "Kilimanjaro plus Zanzibar", href: "/kilimanjaro/climb-and-zanzibar", image: "/images/kilimanjaro/combine-zanzibar.jpg", alt: "Zanzibar shoreline after a Kilimanjaro climb", text: "Rest your legs on white sand after the summit." },
   { title: "Kilimanjaro plus Serengeti", href: "/safaris/serengeti", image: "/images/kilimanjaro/combine-serengeti.jpg", alt: "Serengeti plains beneath a wide sky", text: "From the highest point in Africa to the Great Migration." },
+  { title: "Materuni waterfall and coffee", href: "/day-trips/materuni-waterfalls-and-coffee", image: "/images/day-trips/materuni-waterfalls.jpg", alt: "Waterfall and green slopes below Kilimanjaro", text: "Choose a practical rest day for a waterfall hike and a village coffee ceremony." },
+  { title: "Lake Duluti canoe and forest walk", href: "/day-trips/lake-duluti-canoeing", image: "/images/day-trips/lake-duluti.jpg", alt: "A calm canoe on Lake Duluti near Arusha", text: "Use a short, shaded outing to recover before or after a climb." },
+  { title: "Maasai boma cultural visit", href: "/day-trips/maasai-boma-cultural-tour", image: "/images/day-trips/maasai-boma.jpg", alt: "Open Maasai grazing land near Arusha", text: "Add a small-group cultural day with clear photo and fee etiquette." },
 ];
 
 export default function KilimanjaroPage() {

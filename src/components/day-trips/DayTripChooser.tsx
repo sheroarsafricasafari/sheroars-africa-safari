@@ -7,7 +7,7 @@ import type { DayTripRecord } from "@/data/day-trips";
 
 type Answers = {
   time: "short" | "full";
-  wish: "crater" | "forest" | "elephants" | "walking";
+  wish: "crater" | "forest" | "elephants" | "walking" | "waterfall" | "canoe" | "culture";
   energy: "easy" | "moderate" | "long";
   group: "family" | "couple" | "friends" | "solo";
 };
@@ -33,6 +33,9 @@ const questionOptions: {
       { value: "forest", label: "Forest, lake and a chance of tree-climbing lions" },
       { value: "elephants", label: "Elephants and baobabs" },
       { value: "walking", label: "A walk, monkeys and mountain views" },
+      { value: "waterfall", label: "A walk, a waterfall and coffee" },
+      { value: "canoe", label: "A calm paddle and birds" },
+      { value: "culture", label: "A cultural visit with a local family" },
     ],
   },
   {
@@ -70,6 +73,9 @@ function recommendTrip(answers: Answers, trips: readonly DayTripRecord[]) {
     if (answers.wish === "forest" && trip.slug === "lake-manyara") score += 4;
     if (answers.wish === "elephants" && trip.slug === "tarangire") score += 4;
     if (answers.wish === "walking" && trip.slug === "arusha-national-park") score += 4;
+    if (answers.wish === "waterfall" && trip.slug === "materuni-waterfalls-and-coffee") score += 4;
+    if (answers.wish === "canoe" && trip.slug === "lake-duluti-canoeing") score += 4;
+    if (answers.wish === "culture" && trip.slug === "maasai-boma-cultural-tour") score += 4;
     if (answers.time === "short" && trip.slug === "arusha-national-park") score += 2;
     if (answers.time === "short" && trip.slug === "lake-manyara") score += 1;
     if (answers.time === "full" && ["ngorongoro-crater", "tarangire"].includes(trip.slug)) score += 2;
@@ -122,7 +128,7 @@ export default function DayTripChooser({ trips }: { trips: readonly DayTripRecor
         <Compass aria-hidden="true" className="size-7 text-gold" />
         <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-gold">Your starting point</p>
         <h3 className="mt-2 font-heading text-3xl text-white">{recommendation.title}</h3>
-        <p className="mt-4 leading-7 text-cream/85">This choice matches your interest in {answers.wish === "crater" ? "the crater and open wildlife country" : answers.wish === "forest" ? "forest and lakeshore habitats" : answers.wish === "elephants" ? "elephants and baobab country" : "walking and mountain scenery"}. It also fits your preferred pace and the group you described.</p>
+        <p className="mt-4 leading-7 text-cream/85">This choice matches your interest in {answers.wish === "crater" ? "the crater and open wildlife country" : answers.wish === "forest" ? "forest and lakeshore habitats" : answers.wish === "elephants" ? "elephants and baobab country" : answers.wish === "waterfall" ? "a waterfall, village walk and coffee" : answers.wish === "canoe" ? "a calm paddle and birds" : answers.wish === "culture" ? "a respectful visit with a local family" : "walking and mountain scenery"}. It also fits your preferred pace and the group you described.</p>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           <Link href={recommendation.route} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-gold px-4 text-sm font-bold text-earth focus-visible:outline focus-visible:outline-2 focus-visible:outline-cream">
             Explore this trip <ArrowRight aria-hidden="true" size={16} />

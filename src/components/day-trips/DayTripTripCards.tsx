@@ -8,12 +8,29 @@ import type { DayTripCardData } from "@/data/day-trips";
 
 export default function DayTripTripCards({ trips }: { trips: DayTripCardData[] }) {
   const [selectedSlug, setSelectedSlug] = useState("all");
-  const visibleTrips = selectedSlug === "all" ? trips : trips.filter((trip) => trip.slug === selectedSlug);
+  const visibleTrips = selectedSlug === "all"
+    ? trips
+    : selectedSlug === "wildlife"
+      ? trips.filter((trip) => trip.kind === "wildlife")
+      : selectedSlug === "nature"
+        ? trips.filter((trip) => trip.kind === "nature" || trip.kind === "nature-culture")
+        : selectedSlug === "culture"
+          ? trips.filter((trip) => trip.kind === "culture" || trip.kind === "nature-culture")
+          : trips.filter((trip) => trip.slug === selectedSlug);
 
   return (
     <div>
       <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter day trips">
         <button type="button" aria-pressed={selectedSlug === "all"} onClick={() => setSelectedSlug("all")} className={`min-h-11 rounded-full border px-4 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta ${selectedSlug === "all" ? "border-forest bg-forest text-white" : "border-earth/15 bg-white text-earth"}`}>All trips</button>
+        {[
+          { slug: "wildlife", label: "Wildlife" },
+          { slug: "nature", label: "Nature and water" },
+          { slug: "culture", label: "Culture and village" },
+        ].map((filter) => (
+          <button key={filter.slug} type="button" aria-pressed={selectedSlug === filter.slug} onClick={() => setSelectedSlug(filter.slug)} className={`min-h-11 rounded-full border px-4 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta ${selectedSlug === filter.slug ? "border-forest bg-forest text-white" : "border-earth/15 bg-white text-earth"}`}>
+            {filter.label}
+          </button>
+        ))}
         {trips.map((trip) => (
           <button key={trip.slug} type="button" aria-pressed={selectedSlug === trip.slug} onClick={() => setSelectedSlug(trip.slug)} className={`min-h-11 rounded-full border px-4 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta ${selectedSlug === trip.slug ? "border-forest bg-forest text-white" : "border-earth/15 bg-white text-earth"}`}>
             {trip.title}

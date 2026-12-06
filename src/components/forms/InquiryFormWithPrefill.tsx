@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { getAllPackageOptions } from "@/data";
 import { PACKAGES as kilimanjaroPackages, type RouteSlug } from "@/data/kilimanjaro-packages";
+import { ZANZIBAR_PACKAGES } from "@/data/zanzibar";
 import type { FormType } from "@/lib/forms/submitInquiry";
 import InquiryForm from "./InquiryForm";
 import type { InquiryFormValues } from "@/types/inquiry";
@@ -11,6 +12,7 @@ import type { InquiryFormValues } from "@/types/inquiry";
 const packages = [
   ...getAllPackageOptions(),
   ...kilimanjaroPackages.map(({ slug, name }) => ({ slug, title: name })),
+  ...ZANZIBAR_PACKAGES.map(({ slug, title }) => ({ slug, title })),
 ];
 const routeNames: Record<RouteSlug, string> = {
   machame: "Machame",
@@ -39,6 +41,8 @@ function PrefilledForm({ variant }: { variant: FormType }) {
   const adults = validGroupSize ?? (travelers === "3 to 4" ? "3" : travelers === "5 or more" ? "5" : /^\d+$/.test(travelers ?? "") ? travelers : undefined);
   const rawPackage = searchParams.get("package") ?? "";
   const selectedPackage = packages.find((item) => item.slug === rawPackage);
+  const rawAdditionalPackage = searchParams.get("package2") ?? "";
+  const additionalPackage = packages.find((item) => item.slug === rawAdditionalPackage);
   const selectedKilimanjaroPackage = kilimanjaroPackages.find((item) => item.slug === rawPackage);
   const requestedRoute = searchParams.get("route");
   const route = selectedKilimanjaroPackage?.route ?? (isRouteSlug(requestedRoute) ? requestedRoute : undefined);
@@ -59,6 +63,7 @@ function PrefilledForm({ variant }: { variant: FormType }) {
     adults,
     package: packageSlug,
     accommodation: tier === "comfort" ? "Comfortable lodges" : tier === "luxury" ? "Luxury" : tier === "midrange" ? "Mid-range" : undefined,
+    message: additionalPackage ? `Also considering: ${additionalPackage.title}. Please confirm how it can be combined with the selected package.` : undefined,
   };
 
   return (
@@ -75,6 +80,7 @@ function PrefilledForm({ variant }: { variant: FormType }) {
             {season ? <div><dt className="text-muted">Season</dt><dd className="mt-1 font-semibold text-earth">{season}</dd></div> : null}
           </dl>
           {selectedKilimanjaroPackage ? <p className="mt-4 text-xs leading-5 text-muted">Pricing is an estimate until dates, availability and the written itinerary are confirmed.</p> : null}
+          {additionalPackage ? <p className="mt-3 text-sm text-muted">Also considering: <strong className="text-earth">{additionalPackage.title}</strong>. This is included in the enquiry message for the planner to review.</p> : null}
         </section>
       ) : null}
       <InquiryForm variant={variant} initialValues={initialValues} />

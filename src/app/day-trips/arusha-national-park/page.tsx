@@ -103,6 +103,9 @@ const tips: TipData[] = [
 
 const related = [
   { title: "All day trips from Arusha", description: "Compare park visits, drive times and group rates.", href: "/day-trips" },
+  { title: "Materuni waterfall and coffee", description: "Hike and join a village coffee ceremony near Moshi.", href: "/day-trips/materuni-waterfalls-and-coffee" },
+  { title: "Lake Duluti canoeing", description: "Paddle a calm crater lake and walk in the forest.", href: "/day-trips/lake-duluti-canoeing" },
+  { title: "Maasai boma cultural visit", description: "Arrange a respectful homestead visit near Arusha.", href: "/day-trips/maasai-boma-cultural-tour" },
   { title: "Lake Manyara day trip", description: "Explore groundwater forest, lakeshore and Mto wa Mbu.", href: "/day-trips/lake-manyara" },
   { title: "Ngorongoro Crater day trip", description: "See what the long crater-floor day involves.", href: "/day-trips/ngorongoro-crater" },
   { title: "Tarangire day safari", description: "Spend a full day among baobabs and river country.", href: "/safaris/packages/tarangire-day-safari" },

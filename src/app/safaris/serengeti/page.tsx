@@ -21,6 +21,7 @@ import { getAllSerengetiPackages } from "@/lib/serengeti-packages";
 import { buildFaqJsonLd, buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/data/site";
 import KilimanjaroExtensionCards from "@/components/kilimanjaro/combo/KilimanjaroExtensionCards";
+import { RelatedExperienceLinks } from "@/components/experiences/ExperienceComponents";
 
 export const metadata: Metadata = buildMetadata({
   ...serengetiHub.meta,
@@ -147,6 +148,7 @@ export default function SerengetiPage() {
         <FaqAccordion items={serengetiHub.faqs} />
         <JsonLd data={faqJsonLd} />
       </DestinationSection>
+      <RelatedExperienceLinks />
       <KilimanjaroExtensionCards />
     </DestinationHubLayout>
   );
