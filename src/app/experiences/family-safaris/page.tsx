@@ -93,7 +93,7 @@ export default function FamilySafarisPage() {
           <Breadcrumbs items={breadcrumbs} tone="light" />
           <p className="mt-8 text-eyebrow text-amber-100">SUNNY, PLAYFUL, FIELD-NOTEBOOK</p>
           <h1 className="mt-3 max-w-4xl font-heading text-4xl leading-tight text-white sm:text-6xl">Family safaris in Tanzania: wild days that work for every age</h1>
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-white/90">A good family safari depends on pacing, parks that suit your children's ages and a vehicle that gives your group flexibility. This guide helps you compare choices without guesswork, from short drives and room requests to package prices.</p>
+          <p className="mt-5 max-w-3xl text-lg leading-8 text-white/90">A good family safari depends on pacing, parks that suit your children&apos;s ages and a vehicle that gives your group flexibility. This guide helps you compare choices without guesswork, from short drives and room requests to package prices.</p>
           <div className="mt-7 flex flex-wrap gap-2">{["Private vehicle options", "Plans by age", "Short game drives", "Pools and space by request"].map((item) => <span key={item} className="rounded-full border border-white/35 bg-black/15 px-4 py-2 text-sm">{item}</span>)}</div>
         </Container>
       </section>
@@ -137,7 +137,7 @@ export default function FamilySafarisPage() {
             <p className="text-eyebrow text-terracotta">SHARED VEHICLE</p>
             <h3 className="mt-2 font-heading text-2xl text-earth">A schedule shared with others</h3>
             <p className="mt-3 leading-7 text-muted">A shared departure may cost less, but the timing and stops need to work for everyone in the vehicle. Ask about group size, seat arrangement, child age rules and whether the itinerary allows flexibility.</p>
-            <p className="mt-3 leading-7 text-muted">Neither arrangement guarantees a sighting. Choose based on budget, the children's needs and the type of day that will feel comfortable for your family.</p>
+            <p className="mt-3 leading-7 text-muted">Neither arrangement guarantees a sighting. Choose based on budget, the children&apos;s needs and the type of day that will feel comfortable for your family.</p>
           </article>
         </div>
       </ExperienceSection>
@@ -164,7 +164,7 @@ export default function FamilySafarisPage() {
                 <p className="text-eyebrow text-terracotta">{leadPackage.duration} · {leadPackage.pace} pace</p>
                 <h3 className="mt-2 font-heading text-3xl text-earth">{leadPackage.name}</h3>
                 <p className="mt-3 leading-7 text-muted">{leadPackage.hook}</p>
-                <p className="mt-4 font-semibold text-earth">From US${leadPackage.pricing.priceFrom.toLocaleString("en-US")} per person sharing. Children's rates vary and are quoted separately.</p>
+                <p className="mt-4 font-semibold text-earth">From US${leadPackage.pricing.priceFrom.toLocaleString("en-US")} per person sharing. Children&apos;s rates vary and are quoted separately.</p>
                 <h4 className="mt-6 font-semibold text-earth">Included in this package record</h4>
                 <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-muted">{leadPackage.inclusions.map((item) => <li key={item}>{item}</li>)}</ul>
                 <h4 className="mt-5 font-semibold text-earth">Not included</h4>
@@ -208,7 +208,7 @@ export default function FamilySafarisPage() {
       <ExperienceSection id="fees-rooms" title="What should families ask about child fees and rooms?" eyebrow="CONFIRM THE DETAILS BEFORE YOU PAY">
         <div className="grid gap-6 lg:grid-cols-[1fr_0.9fr]">
           <div className="space-y-4 leading-7 text-muted">
-            <p>Park fees for children may be lower than adult fees, but the amount depends on age bands and current rules. We do not print a child price without checking the rules for the trip dates. Share every child's age so the quote can show the correct amount.</p>
+            <p>Park fees for children may be lower than adult fees, but the amount depends on age bands and current rules. We do not print a child price without checking the rules for the trip dates. Share every child&apos;s age so the quote can show the correct amount.</p>
             <p>Lodges set their own room-sharing, child meal and minimum-age policies. A family room or interconnecting room is not guaranteed until the exact property confirms it. Ask whether meals can be served early and whether a pool has supervision or fencing.</p>
             <p>Walking safaris, night drives and balloon flights can have age or safety limits. Ask the activity provider for its current rules before adding an activity. If something is not included in the written package, treat it as an optional extra.</p>
           </div>
@@ -265,14 +265,14 @@ export default function FamilySafarisPage() {
         <div className="grid gap-6 lg:grid-cols-[1fr_0.9fr]">
           <div className="space-y-4 leading-7 text-muted">
             <p>Family safari prices depend on nights, the vehicle size, accommodation tier, child policies and season. A private vehicle shared within one family can be good value per person compared with separate arrangements, but the total depends on the group and route.</p>
-            <p>The package prices below are from prices per person sharing from the existing package data. They are adult sharing estimates, not children's prices. We quote your family after checking ages, room occupancy and fees for the exact travel dates.</p>
+            <p>The package prices below are from prices per person sharing from the existing package data. They are adult sharing estimates, not children&apos;s prices. We quote your family after checking ages, room occupancy and fees for the exact travel dates.</p>
             <p>Ask what is included before comparing totals. Park fees, transfers, meals, optional activities and room types can differ. The written quote should identify each included service and any extra.</p>
           </div>
           <aside className="rounded-3xl bg-forest p-6 text-white">
             <h3 className="font-heading text-2xl text-white">Lead package, four travellers</h3>
             {fourPersonLow !== undefined ? <p className="mt-4 leading-7 text-white/85">Comfort, low season: US${fourPersonLow.toLocaleString("en-US")} per person sharing for four travellers.</p> : null}
             {fourPersonPeak !== undefined ? <p className="mt-2 leading-7 text-white/85">Comfort, peak season: US${fourPersonPeak.toLocaleString("en-US")} per person sharing for four travellers.</p> : null}
-            <p className="mt-4 text-sm leading-6 text-white/75">These rates are for adult sharing. Children's rates differ; we quote your family exactly.</p>
+            <p className="mt-4 text-sm leading-6 text-white/75">These rates are for adult sharing. Children&apos;s rates differ; we quote your family exactly.</p>
           </aside>
         </div>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{featuredSlugs.slice(0, 3).map((slug) => <article key={slug} className="rounded-2xl border border-earth/10 bg-white p-5"><h3 className="font-semibold text-earth">{slug.replaceAll("-", " ")}</h3><p className="mt-2 text-sm leading-6 text-muted">{getExperienceFromPrice(slug) === null ? "Ask us for current package details." : `From US$${getExperienceFromPrice(slug)?.toLocaleString("en-US")} per person sharing. Children's rates vary.`}</p></article>)}</div>

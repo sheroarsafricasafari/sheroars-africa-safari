@@ -9,7 +9,7 @@ import AnimatedPrice from "@/components/kilimanjaro/route/AnimatedPrice";
 import DayCard from "@/components/kilimanjaro/route/DayCard";
 import { DEPARTURES, GROUP_POLICY, GROUP_ROUTE_ORDER } from "@/data/kilimanjaro-group";
 import { ROUTES } from "@/data/kilimanjaro";
-import { getPrice, PACKAGES, packagesForRoute, profileOf, resolveDays, type RouteSlug } from "@/data/kilimanjaro-packages";
+import { getPrice, PACKAGES, profileOf, resolveDays, type RouteSlug } from "@/data/kilimanjaro-packages";
 
 const routeNames: Record<RouteSlug, string> = {
   marangu: "Marangu",

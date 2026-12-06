@@ -149,7 +149,7 @@ export default function HoneymoonAndRomancePage() {
         <div className="grid gap-8 lg:grid-cols-[1fr_0.85fr]">
           <div className="space-y-4 leading-7 text-muted">
             <p>A Tanzania honeymoon safari is not only a route through parks. It is a chance to decide how you want to share the days: how early to start, how long to stay out, how much time to leave open and what kind of evening feels restful. Starting with those preferences makes it easier to choose a route than choosing a lodge name first.</p>
-            <p>A private vehicle can give a couple more flexibility than a fixed group departure. You can ask your guide to pause at a viewpoint, take time over a landscape or return to camp earlier. The park's rules, road conditions and the day's wildlife activity still shape what is possible, and a private vehicle cannot guarantee a sighting.</p>
+            <p>A private vehicle can give a couple more flexibility than a fixed group departure. You can ask your guide to pause at a viewpoint, take time over a landscape or return to camp earlier. The park&apos;s rules, road conditions and the day&apos;s wildlife activity still shape what is possible, and a private vehicle cannot guarantee a sighting.</p>
             <p>Accommodation can add a sense of place, but privacy is not implied by words such as tented camp or lodge. Before choosing, ask about the exact room category, location, neighbouring spaces, meal arrangements and any private outdoor area. Ask whether a plunge pool, view or special dinner is available for your dates, and make sure any extra is listed in the written quote.</p>
             <p>The rhythm is different from a city break. Morning drives can begin before sunrise, and dusty tracks can make the afternoon tiring. A midday rest, a quiet first evening and a recovery day after a long transfer can matter more than filling every hour with an activity.</p>
             <p>For couples who like slower travel, the contrast can be the point: watch the landscape change from the vehicle, return to camp when the day allows, and spend the evening without a timetable. A special moment such as a sundowner, bush meal or balloon flight needs separate confirmation unless the chosen package lists it as included.</p>
@@ -307,7 +307,7 @@ export default function HoneymoonAndRomancePage() {
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="space-y-4 leading-7 text-muted">
             <p>Tanzania is welcoming to travellers, and local customs vary between places. Keep public affection low-key outside private accommodation, as a simple way to respect local norms.</p>
-            <p>Ask permission before photographing local people. Follow a guide or host's instructions during cultural visits and do not assume that a photograph is welcome.</p>
+            <p>Ask permission before photographing local people. Follow a guide or host&apos;s instructions during cultural visits and do not assume that a photograph is welcome.</p>
             <p>Alcohol is available at some lodges and camps, but what is served varies. If you have a preference, check it with the property before booking.</p>
             <p>You do not need to share personal details you do not want to share. Let the planner know what matters for comfort, accessibility, food or rooming, and ask for the relevant information to be kept private.</p>
           </div>

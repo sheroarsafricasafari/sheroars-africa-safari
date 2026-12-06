@@ -174,7 +174,7 @@ function PriceTable({ item }: { item: TarangirePackage }) {
                   {groups.map((group) => {
                     const amount = item.pricing.standard
                       ? item.pricing.standard[group]
-                      : item.pricing.tiers?.[tier === "standard" ? "comfort" : tier][season][group];
+                      : item.pricing.tiers?.[tier === "standard" ? "comfort" : tier][season]?.[group];
                     return <td key={group} className="px-4 py-3 text-muted">{amount === undefined ? "Ask us" : formatPrice(amount)}</td>;
                   })}
                 </tr>

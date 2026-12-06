@@ -121,11 +121,13 @@ export function getExperiencePackageCard(slug: string) {
   const title = "title" in item ? item.title : item.name;
   const summary = "summary" in item ? item.summary : item.hook;
   const days = "durationDays" in item ? item.durationDays : item.days;
-  const places = "destinations" in item
+  const places: string[] = ("destinations" in item
     ? item.destinations
     : "parks" in item
       ? item.parks
-      : [item.coastFocus];
+      : "coastFocus" in item && typeof item.coastFocus === "string"
+        ? [item.coastFocus]
+        : []) ?? [];
   const href = "prices" in item
     ? `/zanzibar/packages#${item.slug}`
     : "regions" in item

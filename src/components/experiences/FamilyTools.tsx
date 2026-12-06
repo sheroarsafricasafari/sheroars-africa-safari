@@ -50,7 +50,7 @@ export function SpottersChecklist() {
   const [checked, setChecked] = useState<string[]>([]);
   return (
     <fieldset className="printable-checklist rounded-3xl border border-earth/10 bg-white p-5 shadow-card sm:p-7">
-      <legend className="px-2 font-heading text-2xl text-earth">Family spotter's checklist</legend>
+      <legend className="px-2 font-heading text-2xl text-earth">Family spotter&apos;s checklist</legend>
       <p className="mt-2 text-sm leading-6 text-muted">Tick something you hope to look for together. These are ideas, not promised sightings.</p>
       <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {animals.map(([icon, animal]) => {

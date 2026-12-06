@@ -237,7 +237,7 @@ export default function ExperiencesPage() {
 
       <section className="bg-forest py-14 text-white md:py-20">
         <Container className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
-          <div><p className="text-eyebrow text-gold">LET'S MAKE A PLAN</p><h2 className="mt-2 max-w-3xl font-heading text-3xl text-white sm:text-4xl">Tell us who is travelling and we will shape the journey</h2><p className="mt-4 max-w-2xl leading-7 text-cream/85">Share what matters most, and we will help you compare routes, pace and package details. Wildlife sightings and special arrangements are never promised.</p><div className="mt-5"><ReviewedLine date={EXPERIENCES_LAST_REVIEWED} /></div></div>
+          <div><p className="text-eyebrow text-gold">LET&apos;S MAKE A PLAN</p><h2 className="mt-2 max-w-3xl font-heading text-3xl text-white sm:text-4xl">Tell us who is travelling and we will shape the journey</h2><p className="mt-4 max-w-2xl leading-7 text-cream/85">Share what matters most, and we will help you compare routes, pace and package details. Wildlife sightings and special arrangements are never promised.</p><div className="mt-5"><ReviewedLine date={EXPERIENCES_LAST_REVIEWED} /></div></div>
           <div className="flex flex-wrap gap-3"><Link href="/book?type=Safari" className="inline-flex min-h-12 items-center rounded-full bg-gold px-6 font-semibold text-earth">Plan this journey</Link><a href={siteConfig.whatsappUrlWithMessage(siteConfig.defaultWhatsappMessage)} className="inline-flex min-h-12 items-center rounded-full border border-white/40 px-6 font-semibold text-white">Ask a question</a></div>
         </Container>
       </section>

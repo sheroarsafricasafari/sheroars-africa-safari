@@ -87,7 +87,7 @@ export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]) {
   };
 }
 
-export function buildFaqJsonLd(items: { question: string; answer: string }[]) {
+export function buildFaqJsonLd(items: readonly { question: string; answer: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",

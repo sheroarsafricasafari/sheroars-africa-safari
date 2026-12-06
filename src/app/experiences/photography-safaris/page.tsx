@@ -9,7 +9,7 @@ import GoldenHourSlider from "@/components/experiences/GoldenHourSlider";
 import Container from "@/components/ui/Container";
 import SmartImage from "@/components/ui/SmartImage";
 import { experienceFaqs } from "@/data/faqs";
-import { EXPERIENCES, EXPERIENCES_LAST_REVIEWED, getExperienceFromPrice } from "@/data/experiences";
+import { EXPERIENCES_LAST_REVIEWED, getExperienceFromPrice } from "@/data/experiences";
 import { getTarangirePackageBySlug } from "@/data/tarangire-packages";
 import { siteConfig } from "@/data/site";
 import { buildBreadcrumbJsonLd, buildFaqJsonLd, buildMetadata } from "@/lib/seo";
@@ -31,7 +31,6 @@ const breadcrumbs = [
   { title: "Experiences", href: "/experiences" },
   { title: "Photography safaris", href: path },
 ];
-const photoExperience = EXPERIENCES.find((item) => item.slug === "photography-safaris");
 const featuredSlugs = [
   "serengeti-ndutu-calving-photography-safari",
   "serengeti-migration-photography-safari",
@@ -165,7 +164,7 @@ export default function PhotographySafarisPage() {
           </table>
         </div>
         {/* TODO(CONFIRM): Verify the month-by-month timing of wildlife events and seasonal conditions with local safari planners. */}
-        <p className="mt-5 leading-7 text-white/85">The Great Migration moves. We plan around the herds' reported location for your month and are honest that no date can guarantee a river crossing. Read the <Link className="font-semibold text-amber-200 underline" href="/safaris/serengeti/great-migration">Great Migration guide</Link> for more seasonal context.</p>
+        <p className="mt-5 leading-7 text-white/85">The Great Migration moves. We plan around the herds&apos; reported location for your month and are honest that no date can guarantee a river crossing. Read the <Link className="font-semibold text-amber-200 underline" href="/safaris/serengeti/great-migration">Great Migration guide</Link> for more seasonal context.</p>
       </ExperienceSection>
 
       <ExperienceSection id="gear" title="What camera gear should I bring?" eyebrow="A PRACTICAL, BRAND-FREE GUIDE" tone="forest">
@@ -203,14 +202,14 @@ export default function PhotographySafarisPage() {
       <ExperienceSection id="ethics" title="How do I photograph wildlife and people responsibly?" eyebrow="ETHICS COME FIRST" tone="forest">
         <div className="grid gap-6 lg:grid-cols-[1fr_0.8fr]">
           <div className="space-y-4 leading-7 text-white/85">
-            <p>Never ask a driver to approach wildlife closer than is safe or permitted. Do not call, bait or use flash at animals. Keep voices low and do not stand in a way that blocks another vehicle's view.</p>
-            <p>Follow your guide's directions, leave space for other visitors and accept that an animal may move away. A photograph is never more important than the animal's welfare or a safe, lawful viewing distance.</p>
-            <p>Ask permission before photographing people, including during cultural visits. Respect a no, do not photograph children without a parent's permission and follow the host's guidance about cameras and payment.</p>
+            <p>Never ask a driver to approach wildlife closer than is safe or permitted. Do not call, bait or use flash at animals. Keep voices low and do not stand in a way that blocks another vehicle&apos;s view.</p>
+            <p>Follow your guide&apos;s directions, leave space for other visitors and accept that an animal may move away. A photograph is never more important than the animal&apos;s welfare or a safe, lawful viewing distance.</p>
+            <p>Ask permission before photographing people, including during cultural visits. Respect a no, do not photograph children without a parent&apos;s permission and follow the host&apos;s guidance about cameras and payment.</p>
             <p>Tip fairly according to your budget and the service, and ask us for responsible-travel information while planning. Drones should not be flown in national parks without the required permissions.</p>
           </div>
           <div className="rounded-3xl border border-white/15 bg-white/10 p-6">
             <h3 className="font-heading text-2xl text-white">Photography and cultural visits</h3>
-            <p className="mt-3 leading-7 text-white/85">Read our practical pages before including a visit in your itinerary. Ask before every portrait and follow the host's photo rules.</p>
+            <p className="mt-3 leading-7 text-white/85">Read our practical pages before including a visit in your itinerary. Ask before every portrait and follow the host&apos;s photo rules.</p>
             <div className="mt-5 flex flex-col gap-3">
               <Link href="/day-trips/maasai-boma-cultural-tour" className="min-h-11 font-semibold text-amber-200 underline underline-offset-4">Read about the Maasai boma cultural tour</Link>
               <Link href="/day-trips/materuni-waterfalls-and-coffee" className="min-h-11 font-semibold text-amber-200 underline underline-offset-4">Explore Materuni waterfalls and coffee</Link>
@@ -286,7 +285,7 @@ export default function PhotographySafarisPage() {
 
       <ExperienceSection id="people" title="Can I photograph people and culture?" eyebrow="ASK FIRST, EVERY TIME" tone="forest">
         <p className="max-w-3xl leading-7 text-white/85">Yes, when people want to be photographed and the host agrees. Ask before every image, respect a refusal and follow the rules at cultural visits. Learn about the <Link href="/day-trips/maasai-boma-cultural-tour" className="font-semibold text-amber-200 underline">Maasai boma cultural tour</Link> and <Link href="/day-trips/materuni-waterfalls-and-coffee" className="font-semibold text-amber-200 underline">Materuni coffee visit</Link> before adding either to your route.</p>
-        <p className="mt-4 leading-7 text-white/85">For ethical wildlife viewing, never call, bait or flash at animals. Do not block other vehicles, pressure a driver to approach closely or fly a drone without required permission. Read the site's <Link href="/travel-guide/responsible-tourism" className="font-semibold text-amber-200 underline">responsible travel guidance</Link>.</p>
+        <p className="mt-4 leading-7 text-white/85">For ethical wildlife viewing, never call, bait or flash at animals. Do not block other vehicles, pressure a driver to approach closely or fly a drone without required permission. Read the site&apos;s <Link href="/travel-guide/responsible-tourism" className="font-semibold text-amber-200 underline">responsible travel guidance</Link>.</p>
       </ExperienceSection>
 
       <ExperienceSection id="faq" title="Photography safari questions" eyebrow="FREQUENTLY ASKED QUESTIONS" tone="forest">

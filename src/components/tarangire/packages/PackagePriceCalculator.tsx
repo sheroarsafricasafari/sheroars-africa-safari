@@ -206,13 +206,19 @@ export default function PackagePriceCalculator({
                 (["moshi", "arusha"] as const).map((pickupOption) => (
                   <tr key={pickupOption} className="border-t border-earth/10">
                     <th scope="row" className="px-4 py-3 font-semibold capitalize text-earth">{pickupOption}</th>
-                    {groups.map((option) => <td key={option.value} className="px-4 py-3 text-muted">{currency(getPackagePrice(item, tier, season, option.value, pickupOption))}</td>)}
+                    {groups.map((option) => {
+                      const amount = getPackagePriceIfAvailable(item, tier, season, option.value, pickupOption);
+                      return <td key={option.value} className="px-4 py-3 text-muted">{amount === null ? "Not offered" : currency(amount)}</td>;
+                    })}
                   </tr>
                 ))
               ) : (
                 <tr className="border-t border-earth/10">
                   <th scope="row" className="px-4 py-3 font-semibold text-earth">{item.name}</th>
-                  {groups.map((option) => <td key={option.value} className="px-4 py-3 text-muted">{currency(getPackagePrice(item, tier, season, option.value, pickup))}</td>)}
+                  {groups.map((option) => {
+                    const amount = getPackagePriceIfAvailable(item, tier, season, option.value, pickup);
+                    return <td key={option.value} className="px-4 py-3 text-muted">{amount === null ? "Not offered" : currency(amount)}</td>;
+                  })}
                 </tr>
               )}
             </tbody>

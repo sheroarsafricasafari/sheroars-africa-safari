@@ -141,7 +141,7 @@ export function formatDepartureDate(isoDate: string, options: Intl.DateTimeForma
 
 export const DEPARTURES: Departure[] = departureSeeds.map(({ start, route, season }) => {
   const info = routeInfo[route];
-  const [year, month, day] = start.split("-").map(Number);
+  const month = Number(start.slice(5, 7));
   const fullMoon = fullMoonByMonth[month];
   const summit = shiftDate(start, info.days - 2);
   if (!fullMoon || summit !== fullMoon) throw new Error(`Departure ${route} does not summit on its full-moon date.`);

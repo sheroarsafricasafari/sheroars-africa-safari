@@ -78,7 +78,7 @@ export default function TravellerChooser({
           <>
             <p className="text-eyebrow text-gold">A flexible group plan</p>
             <h3 className="mt-2 font-heading text-3xl text-white">Friends can travel together</h3>
-            <p className="mt-4 leading-7 text-cream/85">Group departures and friends' trips are being developed. Ask us for a tailor-made quote and we will confirm what can be arranged for your dates.</p>
+            <p className="mt-4 leading-7 text-cream/85">Group departures and friends&apos; trips are being developed. Ask us for a tailor-made quote and we will confirm what can be arranged for your dates.</p>
             <Link href="/book?interest=Safari" className="mt-5 inline-flex min-h-11 items-center rounded-full bg-gold px-5 font-semibold text-earth">Ask for a group plan</Link>
           </>
         ) : selected ? (
